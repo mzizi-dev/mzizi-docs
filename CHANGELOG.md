@@ -21,6 +21,10 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Added — Server layers page (2026-12-08)
+
+A new page, **Platform → Server layers** (`platform/server-layers`). It explains how the Nyuchi and Mukoko servers are layered: data, workflows, agents, the servers API and surfaces. It uses the move of Kweli's place generation into Fundi Places as a worked example, and lists the `server-*` helpers, including the new `server-problem` and `server-m2m`, with a Worker example for checking a WorkOS machine caller.
+
 ### Changed — release docs describe trunk releases (2026-11-28)
 
 The playbook change loop, the registry contributing page and `AGENTS.md` say every pull request targets `main` and every merge is a release, with no `staging` branch. Links to the registry's `staging` branch now point at `main`.
