@@ -180,7 +180,12 @@
         "groups": [
           {
             "group": "Platform",
-            "pages": ["platform/api-gateway", "platform/data", "console"]
+            "pages": [
+              "platform/api-gateway",
+              "platform/data",
+              "platform/server-layers",
+              "console"
+            ]
           }
         ]
       }

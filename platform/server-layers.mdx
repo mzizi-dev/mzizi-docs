@@ -1,0 +1,146 @@
+---
+title: "Server layers"
+description: "How Nyuchi and Mukoko servers are layered (data, workflows, agents, the servers API, surfaces), and the server helpers Mzizi ships for them: problem responses and machine-token checks."
+sidebarTitle: "Server layers"
+icon: "layer-group"
+---
+
+Mzizi's components stop at the page. This page covers what sits behind the page on the Nyuchi
+and Mukoko platforms: how the servers are layered, and which Mzizi helpers those servers use.
+It describes what was built on 8 December 2026; each claim links to the repository that holds it.
+
+## The layers
+
+Dependencies point down only. A layer may call the layers below it, never the ones above, so
+each lower layer runs, deploys and is tested on its own. The model is written down in
+[`nyuchi/fundi`'s README](https://github.com/nyuchi/fundi#layers), which is the source of truth;
+this is a summary.
+
+```text
+ 4  Surfaces      apps, the Mukoko MCP (mcp.mukoko.com/mcp)
+                  └─ call the servers API only
+ 3  Servers API   api.nyuchiservers.com: auth, scopes, public contract
+                  └─ calls workflows over HTTP (machine-gated)
+ 2  Agents        workers/<domain>-agent: the only workers that call a model
+                  └─ call workflows over service bindings (WorkerEntrypoint RPC)
+ 1  Workflows     workers/<domain>: fixed, deterministic steps; the only writers
+                  └─ own their data
+ 0  Data          Atlas, D1, KV, queues
+```
+
+<AccordionGroup>
+  <Accordion title="Workflows are the foundation">
+    A workflow runs fixed steps with durable retries. It never calls a model and depends on no
+    agent, so switching every agent off leaves it doing its job. It is the only layer that
+    writes data. It has two front doors, both for machines: HTTP routes the servers API calls,
+    and a `WorkerEntrypoint` other workers reach over a service binding. Fundi Places serves
+    `/search` and `/reverse` over HTTP, and its `PlacesService` entrypoint has `createPlace`,
+    `seedRegion`, `seedBulk`, `placesWithoutDescription` and `setDescriptions`.
+  </Accordion>
+  <Accordion title="Agents sit on a workflow">
+    An agent does one judgement job with a model. It reaches its workflow through the service
+    binding and hands its output back for the workflow to write. It holds no database
+    credentials, and it finds work by asking the workflow. A service binding is the
+    capability: the caller needs no token.
+  </Accordion>
+  <Accordion title="Surfaces go through the servers API">
+    Apps and the MCP never call a workflow directly. A new capability reaches people as a
+    servers API route first, then on the surface that needs it.
+  </Accordion>
+</AccordionGroup>
+
+### Worked example: place generation
+
+Until December 2026 the Kweli MCP generated places through two agent workers of its own,
+`kweli-bulk-place-agent` and `kweli-single-place-agent`. Each minted a WorkOS machine token for
+every call. Neither called a model, so by the definition above they were workflows dressed as
+agents. They were folded into Fundi Places
+([`nyuchi/fundi#4`](https://github.com/nyuchi/fundi/pull/4),
+[`mukoko-dev/kweli-mcp#87`](https://github.com/mukoko-dev/kweli-mcp/pull/87)). The MCP now
+calls `PlacesService` over a service binding, and the two workers were deleted.
+
+## The server helpers
+
+The server side of the registry is a set of framework-free TypeScript helpers in
+`components/registry/n4-safety/server-*.ts`. They run on Web APIs alone (Web Crypto, URL,
+Headers), so the same code runs in a Cloudflare Worker, Node and Astro server routes.
+`@bundu/server` packages them for npm, built from the registry at a pinned commit.
+
+| Item              | What it does                                  |
+| ----------------- | --------------------------------------------- |
+| `server-seal`     | Purpose-bound sealed cookies (AES-256-GCM)    |
+| `server-cookies`  | Cookie and `Set-Cookie` parsing and writing   |
+| `server-flash`    | One-shot flash messages                       |
+| `server-theme`    | The theme preference cookie                   |
+| `server-redirect` | Same-origin return paths                      |
+| `server-origin`   | Bare-origin URL checks for configuration      |
+| `server-security` | Security headers                              |
+| `server-table`    | The URL-driven table query and paging core    |
+| `server-problem`  | RFC 9457 `application/problem+json` responses |
+| `server-m2m`      | WorkOS machine-to-machine bearer-token checks |
+
+`server-problem` and `server-m2m` were added on 8 December 2026
+([`mzizi-dev/mzizi-registry#787`](https://github.com/mzizi-dev/mzizi-registry/pull/787),
+[`mzizi-dev/packages-npm#164`](https://github.com/mzizi-dev/packages-npm/pull/164)). They are in
+`@bundu/server` 0.2.0. Check `npm view @bundu/server version` for what is published:
+0.2.0 was merged but not yet on npm when this page was written.
+
+### Checking a machine caller
+
+The servers API, Fundi and the MCPs take calls from other machines. Those callers present a
+WorkOS M2M (client credentials) token. `server-m2m` verifies one with no dependencies:
+
+```ts
+import { createM2MVerifier, m2mConfig, m2mDenied } from "@bundu/server/m2m";
+
+const verifier = createM2MVerifier(); // one per isolate: it caches the signing keys
+
+export default {
+  async fetch(request: Request, env: Record<string, string>) {
+    const config = m2mConfig(env); // WORKOS_AUTHKIT_DOMAIN, WORKOS_M2M_CLIENT_ID
+    if (!config) return new Response("not configured", { status: 503 });
+    const result = await verifier.verifyRequest(request, config);
+    if (!result.ok) return m2mDenied(result);
+    // result.claims.sub is the calling client
+    return new Response("ok");
+  },
+};
+```
+
+What it checks, and what it refuses:
+
+- **RS256 only.** `alg: none`, HS256 and any token with a `crit` header are refused.
+- **Issuer, audience and time.** The issuer must be the AuthKit origin and the audience one of
+  the configured client ids. `exp` is required, and `exp` and `nbf` allow 60 seconds of clock
+  leeway. An optional organisation allowlist answers 403.
+- **Keys are cached and refreshed with care.** The JWKS is cached for ten minutes. An unknown
+  key id refetches at most once every 30 seconds, and so does a failed fetch, so a burst of bad
+  tokens cannot become a burst of requests to WorkOS. If a refresh fails, cached keys keep
+  working for up to 24 hours.
+- **A failure on our side is a 503, not a 401.** Unreachable keys or missing configuration
+  answer 503 with `Retry-After`, so a caller retries instead of discarding a good token.
+  `m2mDenied` turns any refusal into a problem response: 401 or 403 with a bearer challenge, or 503.
+
+### Problem responses
+
+Every refusal is an RFC 9457 problem document, so a caller reads one shape from every server:
+
+```ts
+import { problem } from "@bundu/server/problem";
+
+return problem(422, "Out of scope", "Kweli covers Africa only", {
+  extensions: { field: "lat" },
+});
+// 422, content-type: application/problem+json
+// {"type":"about:blank","title":"Out of scope","status":422,"detail":"Kweli covers Africa only","field":"lat"}
+```
+
+A status outside 400–599 throws. Extensions cannot overwrite `type`, `title`, `status`,
+`detail` or `instance`.
+
+## Rust
+
+The Rust server crates (`mzizi-roots-server`) do not carry these two helpers yet. The Nyuchi
+Servers API verifies the same tokens and returns the same problem documents in its own Rust
+code (`rust/crates/origin` in `nyuchi/nyuchi-servers-api`). A shared crate waits for a second
+Rust caller.
