@@ -21,6 +21,10 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Fixed — the touch floor reads 45px on five pages (2026-12-12)
+
+`primitives`, `syntax`, `foundations/standards-comparison`, `patterns/kweli-address` and `registry/contracts` said 44px or 48px. They now state the registry's 45px touch hit region.
+
 ### Added — Server layers page (2026-12-08)
 
 A new page, **Platform → Server layers** (`platform/server-layers`). It explains how the Nyuchi and Mukoko servers are layered: data, workflows, agents, the servers API and surfaces. It uses the move of Kweli's place generation into Fundi Places as a worked example, and lists the `server-*` helpers, including the new `server-problem` and `server-m2m`, with a Worker example for checking a WorkOS machine caller.
