@@ -25,6 +25,10 @@ entries move under it. Mintlify does not publish this file.
 
 On `patterns/kweli-address`, the `BrandMark` lockup example's tagline reads `Mukoko · Africa`, as the registry's `app/brand-mark` contract 1.4.0 does (mzizi-dev/mzizi-registry#793). It was the last lowercase wordmark on the site that the 2026-11-23 capitalisation pass left.
 
+### Fixed — Published Roots and toolchain versions (2026-12-14)
+
+Update the Roots installation examples to 0.12, the CLI to 0.15.0 and the skills bundle to 0.25.0.
+
 ### Added — Server layers page (2026-12-08)
 
 A new page, **Platform → Server layers** (`platform/server-layers`). It explains how the Nyuchi and Mukoko servers are layered: data, workflows, agents, the servers API and surfaces. It uses the move of Kweli's place generation into Fundi Places as a worked example, and lists the `server-*` helpers, including the new `server-problem` and `server-m2m`, with a Worker example for checking a WorkOS machine caller.
