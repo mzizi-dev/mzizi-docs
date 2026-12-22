@@ -21,6 +21,23 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Changed — the docs look like mzizi.dev: the same menu, footer, logo, icons and button shapes (2026-12-22)
+
+Refs mzizi-dev/mzizi-registry#838. The owner (2026-12-22): "The mzizi site and beta site need to be fully aligned", "Same as the docs site".
+
+- **Menu:** the tabs read The language, CLI, Components, Platform (they were Language, Toolchain, Components, Platform), and the CLI tab opens on the CLI page. The header links to the org on GitHub and to the Registry API. No page moved, so every link still works.
+- **Footer:** the site's three link columns (Explore, For agents, The org) and Contact, in place of two email addresses.
+- **Look:** the tree mark and wordmark, the mineral strip down the left edge, pill buttons at 42px on touch and 36px on a desktop, 14px card corners, and Mzizi's own icons for 47 of the icon names these pages use (`icons.css`, written by `scripts/generate-icons.mjs`). An icon Mzizi has not drawn stays Lucide's.
+
+### Changed — sizes, spacing and icons follow registry 4.53, and the versions are current (2026-12-22)
+
+Refs mzizi-dev/mzizi-registry#838.
+
+- `foundations/` states the Bundu Order sizes: the spacing ladder, the 5px smallest corner, page margins of 17, 28, 35 and 42px, controls at 42 / 45 / 49 / 56px on touch and 28 / 33 / 36 / 42 / 49px on a desktop, and Mzizi's own 205 icons.
+- The registry's count is 698 on every page that states it (it was 693).
+- The MCP server is 0.29.0, the skills bundle 0.27.0 and the Rust crates 0.13.0. `toolchain/overview` says twelve skills, as `toolchain/skills` does.
+- The site description says that four pilots have run, as the pages do. It said two.
+
 ### Changed — the plugins install from mzizi-dev/mzizi-plugin, in Claude Code and Codex (2026-12-22)
 
 `toolchain/skills` and `toolchain/connect` give the plugins' new repository and say what someone who installed from `mzizi-dev/mzizi-registry` should do. The Codex install is documented with the commands that were run, in place of the notes that said to wait for mzizi-registry#520. The top of `toolchain/connect` no longer says that no client was run: the plugin was, in both.

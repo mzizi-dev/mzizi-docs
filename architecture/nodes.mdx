@@ -30,7 +30,7 @@ z-index, icon sizes, touch targets, density. N1 is the only node allowed to _def
 - Must carry a `data-slot` attribute.
 - Must compose classes through `cn()`.
 - Must not reference mineral colours directly — semantic tokens only.
-- A hit region of 45px on touch and 24px on a desktop (56px on touch for the large button), 17px body text on touch and 15px on a desktop, and
+- A hit region of 45px on touch and 24px on a desktop (a standard button is drawn at 42px on touch, and 49px for a hero or call to action), 17px body text on touch and 15px on a desktop, and
   nothing readable under 14px.
 - Pill-shaped categories (button, input, avatar, badge, toggle) use a `9999` radius.
 
@@ -95,8 +95,8 @@ Component source is **files in the repository**, under
 ## Icon rules
 
 - Import icons through the registry's `lib/icons` module rather than reaching for
-  `lucide-react` directly — the indirection is what lets the icon library be swapped, and the
-  icon library is one of the three declared fork seams on the `swappable` strand.
+  `lucide-react` directly. It draws Mzizi's own icons, with Lucide as the fallback, and the
+  indirection is what lets the icon library be swapped: it is one of the three declared fork seams on the `swappable` strand.
 - Size from the token scale rather than ad-hoc values. See [icons](/foundations/icons).
 - Ask for an icon by meaning where a semantic name exists: `<Icon name="success" />` rather than
   importing `CheckCircle`. See [semantic icons](/foundations/icons#semantic-icons).
