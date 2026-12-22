@@ -21,6 +21,12 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Changed — the CLI, skills and Roots pages state today's facts (2026-12-22)
+
+- **Added, CLI:** a row for `0.15.0`, which carries the language commands in the same `mz` binary.
+- **Changed, Mzizi Roots:** ten components render unstyled from `mzizi-roots`, not eight; docs-shell and site-icon are the new two.
+- **Changed, Skills:** npm, the MCP server and the API all serve `0.29.0`, checked today. Refs mzizi-dev/mzizi-registry#838.
+
 ### Changed — registry 4.54.0: Tailwind's steps on the Bundu Order, and current versions (2026-12-22)
 
 - **Changed, Design tokens:** Tailwind's numbered steps follow the Bundu Order from registry 4.54, so `p-4` is 17px. The page said they count in 4s.
