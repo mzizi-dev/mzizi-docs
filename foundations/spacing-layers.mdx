@@ -17,7 +17,8 @@ owner's confirmation. The comparison with WCAG 2.2, Apple, Material 3 and Anthro
 
 ## The number rule
 
-Every Mzizi spacing or size value is a multiple of 3, a multiple of 7, or a prime number.
+Every Mzizi spacing or size value is a multiple of 3, a multiple of 7, or a prime number. This is
+the [Bundu Order](/foundations/bundu-floor#the-bundu-order).
 
 1. Start from the recommended value: WCAG, Apple HIG or Material 3.
 2. Take the nearest Mzizi number at or above it. A little larger is fine. Lower never is.
@@ -62,6 +63,8 @@ badges are their own small layer.
 | ---------- | ------------------------- | ------- | ---------- | ------------------------------- | ----- | ------------ | ------------------------ |
 | Layout     | `--space-page-x`          | 17      | prime      | Apple and Material compact 16   | —     | —            | —                        |
 | Layout     | `--space-page-x-wide`     | 28      | 7 × 4      | Material medium, expanded 24    | 21    | 7 × 3        | 16 to 24                 |
+| Layout     | `--space-page-x-lg`       | 35      | 7 × 5      | From 64rem                      | —     | —            | —                        |
+| Layout     | `--space-page-x-xl`       | 42      | 7 × 6      | From 80rem                      | —     | —            | —                        |
 | Layout     | `--space-section`         | 49      | 7 × 7      | 48                              | 28    | 7 × 4        | 24                       |
 | Containers | `--space-container`       | 28      | 7 × 4      | Material dialog 24              | 21    | 7 × 3        | Material sheet 16        |
 | Containers | `--space-container-gap`   | 21      | 7 × 3      | Material dialog 16              | 14    | 7 × 2        | 12                       |
@@ -76,6 +79,9 @@ badges are their own small layer.
 | Chips      | `--space-chip-x`          | 12      | 3 × 4      | Material chip 12                | 9     | 3 × 3        | Material chip 8          |
 | Pills      | `--space-pill-x`          | 9       | 3 × 3      | 8                               | 5     | prime        | Material badge 4         |
 | Pills      | `--space-pill-gap`        | 5       | prime      | 4                               | 3     | prime, 3 × 1 | 2                        |
+
+The page edge steps 17, 28, 35 and 42px from a phone to a wide desktop. `.container-custom` takes
+all four steps.
 
 Where the dense column reads "—", the default is the floor at every density. Sibling items in a
 list, grid or toolbar take the card gap, `--space-card-gap` (14, dense 7), so no separate token
@@ -95,18 +101,19 @@ asks for 24 on a desktop, and 24 is 3 × 8.
 
 ## Control heights on the rule
 
-Five control heights were off the rule and now round up to the nearest Mzizi number. The other
-heights already on the rule stay as they are.
+Five control heights were off the rule and rounded up to the nearest Mzizi number on 19 November 2026. The owner set the drawn heights again on 22 December 2026, from registry 4.53: on touch 42,
+45, 49 and 56px, and on a desktop 28, 33, 36, 42 and 49px. See
+[the tiers](/foundations/bundu-floor#tiers).
 
 | Token                   | Was | Now | Built from |
 | ----------------------- | --- | --- | ---------- |
 | `spacing-control-sm`    | 32  | 33  | 3 × 11     |
 | `spacing-control-dense` | 32  | 33  | 3 × 11     |
 | `spacing-field-sm`      | 32  | 33  | 3 × 11     |
-| `spacing-control-lg`    | 40  | 41  | prime      |
+| `spacing-control-lg`    | 40  | 42  | 7 × 6      |
 | `--touch-target-sm`     | 40  | 41  | prime      |
 
-Already valid: 36, 28, 48 and 56.
+Already valid: 28, 36 and 56.
 
 ## What changed
 

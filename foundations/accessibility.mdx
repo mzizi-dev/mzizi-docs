@@ -82,26 +82,28 @@ colour-vision deficiency. See [the MCP server](/toolchain/mcp).
 **Every interactive control keeps a hit region of 45px on touch and 24px on a desktop.**
 This is the Bundu floor in two tiers, set by the owner on 19 November 2026. It replaced 49px and
 28px. 45px is 3 × 15, the nearest Mzizi number above the 44 of WCAG 2.5.5 and Apple's 44 pt. 24px is
-WCAG 2.2 SC 2.5.8's minimum. Nothing interactive has a smaller hit region. On touch, controls are
-also drawn at 49px. On a desktop, a control is drawn at 28 to 41px, and its drawn box is the hit
-region. The full rule, the sizes and
+WCAG 2.2 SC 2.5.8's minimum. Nothing interactive has a smaller hit region. On touch, a
+standard control is drawn at 42px and keeps its 45px hit region through a transparent overlay, a
+field is drawn at 45px, and 49px is for hero buttons and calls to action only. On a desktop, a
+control is drawn at 28 to 49px, and its drawn box is the hit region. The full rule, the sizes and
 the migration are on [the Bundu floor](/foundations/bundu-floor). The space around controls is
 layered: 17px of inline padding, 9px between controls, 21px for cards and 28px for containers, on
 [the spacing layers](/foundations/spacing-layers).
 
 | Size role      | Drawn on touch | Drawn on desktop      | Hit region (touch, desktop) |
 | -------------- | -------------- | --------------------- | --------------------------- |
-| `h-control`    | 49px           | 36px                  | 49px, 36px                  |
-| `h-control-sm` | 49px           | 33px                  | 49px, 33px                  |
-| `h-control-lg` | 56px           | 41px                  | 56px, 41px                  |
-| `h-field`      | 49px           | 36px (a native field) | 49px, 36px                  |
-| `h-field-sm`   | 49px           | 33px (a native field) | 49px, 33px                  |
+| `h-control`    | 42px           | 36px                  | 45px, 36px                  |
+| `h-control-sm` | 42px           | 33px                  | 45px, 33px                  |
+| `h-control-lg` | 49px           | 42px                  | 49px, 42px                  |
+| `h-control-xl` | 56px           | 49px                  | 56px, 49px                  |
+| `h-field`      | 45px           | 36px (a native field) | 45px, 36px                  |
+| `h-field-sm`   | 45px           | 33px (a native field) | 45px, 33px                  |
 
 Use the size roles rather than `h-12` or `h-14`:
 
 ```tsx
-<Button>Submit</Button>              {/* 49px on touch */}
-<Button size="sm">Cancel</Button>    {/* 49px on touch */}
+<Button>Submit</Button>              {/* 42px on touch, 45px to tap */}
+<Button size="lg">Get started</Button> {/* 49px, for a hero or call to action */}
 ```
 
 For a small visual element such as a checkbox indicator, extend the clickable area with

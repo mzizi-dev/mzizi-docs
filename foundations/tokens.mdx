@@ -180,7 +180,7 @@ Five numbers, all from a 7px unit, and one identity rule.
 
 | Token         | Value  |
 | ------------- | ------ |
-| `xs`          | 4px    |
+| `xs`          | 5px    |
 | `sm`          | 7px    |
 | `md`          | 12px   |
 | `lg` / `base` | 14px   |
@@ -191,11 +191,9 @@ Five numbers, all from a 7px unit, and one identity rule.
 identity decision rather than a styling preference, and it is why those categories carry
 `borderRadius: 9999` rather than a scale value.
 
-`xs` (the unit less 3) is for the smallest marks: legend swatches, kbd keys and inline tags.
-It was added to the registry in
-[mzizi-registry#544](https://github.com/mzizi-dev/mzizi-registry/pull/544), and reaches
-`/v1/brand` with the next registry release. `2xl` is 17px, the same as `xl`. An older version
-of the design skill said 24px, which was never the registry's value.
+`xs` (the unit less 2) is for the smallest marks: legend swatches, kbd keys and inline tags. It
+was 4px until registry 4.53, and 4 is not on [the Bundu Order](/foundations/bundu-floor#the-bundu-order).
+`2xl` is 17px, the same as `xl`.
 
 ## Spacing
 
@@ -204,26 +202,31 @@ The scale runs from a 2px hairline upward, with names rather than raw numbers:
 | Token       | Value | Usage                                                |
 | ----------- | ----- | ---------------------------------------------------- |
 | `xxs`       | 2px   | Hairline gaps — chip-in-chip, inline meta separators |
-| `xs`        | 4px   | Tight gaps, icon padding                             |
+| `xs`        | 5px   | Tight gaps, icon padding                             |
 | `xs-plus`   | 6px   | Icon-to-text offset                                  |
-| `sm`        | 8px   | Compact spacing, inline gaps                         |
-| `sm-plus`   | 10px  | Dense tag padding                                    |
+| `sm`        | 9px   | Compact spacing, inline gaps                         |
+| `sm-plus`   | 11px  | Dense tag padding                                    |
 | `md`        | 12px  | Compact component padding                            |
-| `base`      | 16px  | Default component padding — cards, inputs            |
-| `base-plus` | 20px  | Comfortable component padding                        |
+| `base`      | 17px  | Default component padding — cards, inputs            |
+| `base-plus` | 21px  | Comfortable component padding                        |
 | `lg`        | 24px  | Section padding, card gaps                           |
-| `xl`        | 32px  | Page margins, large gaps                             |
-| `xl-plus`   | 40px  | Section header to content, large card spacing        |
-| `2xl`       | 48px  | Section margins                                      |
+| `xl`        | 35px  | Large gaps                                           |
+| `xl-plus`   | 42px  | Section header to content, large card spacing        |
+| `2xl`       | 49px  | Section margins                                      |
 | `2xl-plus`  | 56px  | Between major content blocks                         |
-| `3xl`       | 64px  | Page section spacing                                 |
-| `4xl`       | 80px  | Page section spacing on desktop                      |
-| `5xl`       | 96px  | Hero section spacing                                 |
-| `6xl`       | 128px | Page hero spacing, full-viewport feature sections    |
+| `3xl`       | 70px  | Page section spacing                                 |
+| `4xl`       | 84px  | Page section spacing on desktop                      |
+| `5xl`       | 98px  | Hero section spacing                                 |
+| `6xl`       | 133px | Page hero spacing, full-viewport feature sections    |
 
-This is the scale `/v1/brand` publishes, from the 2px hairline to the 128px page hero. It is a
-set of values to reach for, not a floor: the minimum each layer of a screen keeps is on
+This is the scale `/v1/brand` publishes, from the 2px hairline to the 133px page hero. Every value
+is on [the Bundu Order](/foundations/bundu-floor#the-bundu-order) since registry 4.53, a multiple
+of 3, a multiple of 7 or a prime, and the page steps from `xl` up go in 7s. It is a set of values
+to reach for, not a floor: the minimum each layer of a screen keeps is on
 [the spacing layers](/foundations/spacing-layers).
+
+Tailwind's numeric steps count in 4s, so `p-4` is 16px and `gap-2` is 8px, off the Order. Use a
+token class where one fits.
 
 ## Elevation and stacking
 
@@ -235,11 +238,11 @@ stylesheet on 23 November 2026:
 | `--shadow-none`       | `none`                                               |
 | `--shadow-xs`         | `0 1px 2px rgba(20, 20, 19, 0.04)`                   |
 | `--shadow-sm`         | `0 1px 2px rgba(0, 0, 0, 0.15)`                      |
-| `--shadow-md`         | `0 4px 12px rgba(0, 0, 0, 0.2)`                      |
-| `--shadow-lg`         | `0 8px 24px rgba(0, 0, 0, 0.25)`                     |
-| `--shadow-xl`         | `0 20px 60px rgba(0, 0, 0, 0.4)`                     |
-| `--shadow-inner`      | `inset 0 2px 4px rgba(20, 20, 19, 0.06)`             |
-| `--shadow-focus-ring` | `0 0 0 2px var(--background), 0 0 0 4px var(--ring)` |
+| `--shadow-md`         | `0 5px 12px rgba(0, 0, 0, 0.2)`                      |
+| `--shadow-lg`         | `0 9px 24px rgba(0, 0, 0, 0.25)`                     |
+| `--shadow-xl`         | `0 21px 60px rgba(0, 0, 0, 0.4)`                     |
+| `--shadow-inner`      | `inset 0 2px 5px rgba(20, 20, 19, 0.06)`             |
+| `--shadow-focus-ring` | `0 0 0 2px var(--background), 0 0 0 5px var(--ring)` |
 
 Each `--shadow-*` is an alias of an `--elevation-*` token of the same name.
 
@@ -279,13 +282,13 @@ way:
 
 | Component | Default height | Small | Minimum touch target | Radius |
 | --------- | -------------- | ----- | -------------------- | ------ |
-| Button    | 49px           | 49px  | 45px                 | 9999   |
-| Input     | 49px           | 49px  | 45px                 | 9999   |
+| Button    | 42px           | 42px  | 45px                 | 9999   |
+| Input     | 45px           | 45px  | 45px                 | 9999   |
 | Avatar    | 40px           | 32px  | 45px                 | 9999   |
 | Badge     | 22px           | —     | 45px                 | 9999   |
 | Toggle    | 24px           | —     | 45px                 | 9999   |
 | Checkbox  | 20px           | —     | 45px                 | 7      |
-| Tabs      | 49px           | —     | 45px                 | 17     |
+| Tabs      | 42px           | —     | 45px                 | 17     |
 | Card      | auto           | —     | 45px                 | 14     |
 | Dialog    | auto           | —     | 45px                 | 17     |
 
@@ -296,6 +299,8 @@ A card is padded `py-6` and `px-6` (24px) on its header and content, above the c
 (48px) and `xl` (64px) sizes.
 
 The hit region (45px on touch, 24px on a desktop) is not negotiable; see [the Bundu floor](/foundations/bundu-floor). The
-large button is 56px. These are the `componentSpecs` from registry 4.45 and later, with the minimum touch target at the
-Bundu floor of 45px. A desktop control is drawn smaller, and its drawn box (at least the 24px desktop
-floor) is the hit region.
+large button is 49px on touch, for hero buttons and calls to action only, and a 56px extra large
+size exists that no component uses by default. These are the `componentSpecs` from registry 4.53.
+A 42px button is drawn under the 45px hit region on purpose: the `hit-area` rule keeps the region
+at 45px. A desktop control is drawn smaller, and its drawn box (at least the 24px desktop floor) is
+the hit region.

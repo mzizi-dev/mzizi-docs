@@ -6,7 +6,7 @@
  * See https://www.mintlify.com/docs/customize/custom-scripts.
  *
  * THE SOURCE. docs.mzizi.dev wears mzizi.dev's theme (owner decision,
- * 2026-09-30). mzizi.dev's theme is `@bundu/ui` 0.2.0 — `theme.css`,
+ * 2026-09-30). mzizi.dev's theme is `@bundu/ui`, from 0.2.0 on — `theme.css`,
  * `tokens.css`, `color-scheme.css` and the `brand-mzizi.css` overlay — so every
  * value here and in docs.json's `colors` and `background` is read from that
  * package's `tokens.json` (`resolved.light` / `resolved.dark`) or from canon
@@ -109,4 +109,113 @@ html {
   html {
     font-size: 18px;
   }
+}
+
+/*
+ * THE CHROME, matched to mzizi.dev (owner, 2026-12-22: mzizi.dev, its beta and
+ * the docs look the same). The rules below reach Mintlify through the hooks its
+ * docs list for custom CSS (`.nav-tabs-item`, `[data-component-name]`,
+ * `[data-search-item]`, `.card`, `.callout`), so a Mintlify change can only undo
+ * them, not break a page. icons.css swaps the page icons for Mzizi's own.
+ *
+ * Sizes are the registry's (4.53.0, `styles/pattern/tokens.css`), in px here
+ * because this site's root font size is not 16px: a control is drawn at 42px on
+ * a touch screen, inside a 45px hit region, and at 36px with a mouse. A corner
+ * is 14px on a card and 7px on a small part, and every button is a pill.
+ */
+:root {
+  --mz-control: 42px;
+  --mz-hit: 45px;
+  --mz-strip: 6px;
+  --mz-cobalt: #0047ab;
+  --mz-tanzanite: #4b0082;
+  --mz-malachite: #004d40;
+  --mz-gold: #5d4037;
+  --mz-terracotta: #a0522d;
+  --mz-sodalite: #283593;
+  --mz-copper: #bf5a36;
+}
+
+.dark {
+  --mz-cobalt: #00b0ff;
+  --mz-tanzanite: #b388ff;
+  --mz-malachite: #64ffda;
+  --mz-gold: #ffd740;
+  --mz-terracotta: #e1b07e;
+  --mz-sodalite: #3d5afe;
+  --mz-copper: #ff8a65;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --mz-control: 36px;
+    --mz-hit: 36px;
+  }
+}
+
+/* The mineral strip: seven equal bands down the left edge, as mzizi.dev's
+ * `MineralStrip` draws it. Decoration only, so it takes no clicks. */
+body::before {
+  content: "";
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--mz-strip);
+  z-index: 50;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--mz-cobalt) 0 calc(100% / 7),
+    var(--mz-tanzanite) 0 calc(200% / 7),
+    var(--mz-malachite) 0 calc(300% / 7),
+    var(--mz-gold) 0 calc(400% / 7),
+    var(--mz-terracotta) 0 calc(500% / 7),
+    var(--mz-sodalite) 0 calc(600% / 7),
+    var(--mz-copper) 0
+  );
+}
+
+/* Buttons are pills at the standard control height. The "Copy page" button is two
+ * joined halves, so each half rounds its outer side only. */
+[data-component-name="primary-header-button"],
+[data-component-name="primary-header-button"] a,
+[data-search-item="trigger"] {
+  border-radius: 9999px;
+}
+
+a[data-component-name="primary-header-button"],
+[data-component-name="primary-header-button"] a,
+[data-search-item="trigger"] {
+  min-height: var(--mz-control);
+}
+
+#page-context-menu button {
+  min-height: var(--mz-control);
+}
+
+#page-context-menu button:first-of-type {
+  border-start-start-radius: 9999px;
+  border-end-start-radius: 9999px;
+}
+
+#page-context-menu button:last-of-type {
+  border-start-end-radius: 9999px;
+  border-end-end-radius: 9999px;
+}
+
+/* The menu links are drawn at the small control height, with the same tap region. */
+.nav-tabs-item {
+  min-height: var(--mz-hit);
+}
+
+/* Cards and callouts take the card corner, code blocks the same; a chip of
+ * inline code takes the small one. */
+.card,
+.callout,
+.code-block {
+  border-radius: 14px;
+}
+
+:not(pre) > code {
+  border-radius: 7px;
 }

@@ -36,52 +36,57 @@ Write the mobile styles unprefixed, then add breakpoint modifiers:
 ## Spacing
 
 The design system publishes a named spacing scale — see
-[design tokens](/foundations/tokens). In Tailwind these are the values reached for most:
+[design tokens](/foundations/tokens). Reach for these tokens, all on
+[the Bundu Order](/foundations/bundu-floor#the-bundu-order):
 
-| Token | Value | Usage                      |
-| ----- | ----- | -------------------------- |
-| `1`   | 4px   | Tight gaps, icon to text   |
-| `2`   | 8px   | Standard small gap         |
-| `3`   | 12px  | Component internal padding |
-| `4`   | 16px  | Standard gap, card padding |
-| `6`   | 24px  | Section padding on mobile  |
-| `8`   | 32px  | Section padding on desktop |
-| `12`  | 48px  | Large section spacing      |
-| `16`  | 64px  | Page section separation    |
-| `24`  | 96px  | Hero spacing               |
+| Token               | Value | Usage                                |
+| ------------------- | ----- | ------------------------------------ |
+| `--space-xs`        | 5px   | Tight gaps, icon to text             |
+| `--space-sm`        | 9px   | Standard small gap                   |
+| `--space-md`        | 12px  | Compact padding                      |
+| `--space-base`      | 17px  | Default padding, the phone page edge |
+| `--space-base-plus` | 21px  | Card padding                         |
+| `--space-lg`        | 24px  | Large gap                            |
+| `--space-xl`        | 35px  | Heading block to content             |
+| `--space-2xl`       | 49px  | Section spacing                      |
+| `--space-3xl`       | 70px  | Page section separation              |
+| `--space-5xl`       | 98px  | Hero spacing                         |
 
 ### The spacing layers
 
 Whatever the scale offers, each layer of a screen has a floor. A control keeps 17px of inline
 padding (12px for a chip, 9px for a pill), a card keeps 21px and a container keeps 28px, adjacent controls sit 9px
 apart, a label and its field sit 7px apart, a card's title and its body sit 7px apart, sibling items in a list sit 14px apart, and body text has a 1.5
-line height. In the table above, `p-3` (12px) is padding, and it is under the 17px control floor, so give a
-control its layer's padding token instead. `gap-1` (4px) is a gap, and it is under the 9px gap
-between controls, so do not use it between controls. Icon to
+line height. In the table above, `md` (12px) is under the 17px control floor, so give a control its layer's
+padding token instead. `xs` (5px) is under the 9px gap between controls, so do not use it between
+controls. Icon to
 text inside one control is not a gap between controls. The rhythm below is a layout guide, not a
 licence to go under a floor. See [the spacing layers](/foundations/spacing-layers).
 
 ### Rhythm
 
-Keep vertical rhythm on multiples of 4px:
+Keep vertical rhythm on multiples of 7px:
 
 ```tsx
-<section className="px-4 py-12 sm:px-6 sm:py-16 md:py-24">
-  <div className="mx-auto max-w-5xl">
-    <h2 className="mb-4">Section title</h2>
-    <p className="mb-8">Description text</p>
-    <div className="grid gap-4 sm:gap-6">{/* content */}</div>
+<section className="py-(--space-section)">
+  <div className="container-custom">
+    <h2 className="mb-(--space-card-gap)">Section title</h2>
+    <p className="mb-(--space-xl)">Description text</p>
+    <div className="grid gap-(--space-card-gap)">{/* content */}</div>
   </div>
 </section>
 ```
 
 ## Containers
 
-The standard content container:
+The standard content container is `container-custom`. Its page margins step 17, 28, 35 and 42px from
+a phone to a wide desktop, and `container-narrow` and `container-prose` stop at 35px:
 
 ```tsx
-<div className="mx-auto max-w-5xl px-4 sm:px-6">{/* content */}</div>
+<div className="container-custom">{/* content */}</div>
 ```
+
+Where you set a width yourself:
 
 | Class       | Width  | Usage                            |
 | ----------- | ------ | -------------------------------- |
@@ -97,7 +102,7 @@ A section that spans the viewport but keeps its content centred:
 
 ```tsx
 <section className="w-full bg-muted">
-  <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6">{/* content */}</div>
+  <div className="container-custom py-(--space-section)">{/* content */}</div>
 </section>
 ```
 
@@ -106,7 +111,7 @@ A section that spans the viewport but keeps its content centred:
 ### Card grid
 
 ```tsx
-<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+<div className="grid grid-cols-1 gap-(--space-card-gap) sm:grid-cols-2 lg:grid-cols-3">
   <Card>...</Card>
 </div>
 ```
@@ -116,14 +121,14 @@ A section that spans the viewport but keeps its content centred:
 ```tsx
 <div className="flex min-h-screen">
   <aside className="hidden w-64 border-r border-border md:block">{/* sidebar */}</aside>
-  <main className="flex-1 p-4 sm:p-6">{/* main */}</main>
+  <main className="flex-1 p-(--space-page-x)">{/* main */}</main>
 </div>
 ```
 
 ### Stack
 
 ```tsx
-<div className="flex flex-col gap-4">
+<div className="flex flex-col gap-(--space-card-gap)">
   <Component />
   <Component />
 </div>
