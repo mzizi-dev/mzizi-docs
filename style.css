@@ -190,25 +190,36 @@ html {
   text-decoration-color: currentcolor;
 }
 
-/* A callout sets its links to the text's own colour, marked important, so this has
- * to be important too. */
-#content .callout a {
-  color: var(--mz-cobalt) !important;
-  border-bottom-color: currentcolor !important;
-  text-decoration-color: currentcolor !important;
+/* A callout sets its links to the text's own colour. Mintlify marks that important
+ * inside a cascade layer, and an important rule in a layer beats one in this file,
+ * `!important` or not. `color` is therefore out of reach, so this fills the letters
+ * and draws the underline instead. */
+#content :is(.callout, [role="note"]) a {
+  -webkit-text-fill-color: var(--mz-cobalt);
+  border-bottom-color: var(--mz-cobalt);
+  text-decoration-color: var(--mz-cobalt);
 }
 
-/* The cookie notice's buttons are pills too. The notice comes from the c15t
- * library, which draws the corner from `--button-border-radius`, and Mintlify's
- * own classes sit over that, so the corner is set in both places. */
-html:root {
-  --button-border-radius: 9999px !important;
+/* The cookie notice's buttons are pills too. Their corner is important inside a
+ * layer as well, so this sets the variables the corner is drawn from, and clips the
+ * button to a pill in case Mintlify writes the size out. The clip is off while a
+ * button has keyboard focus, because it would hide the focus ring. */
+button[data-testid*="consent"][data-testid$="-button"],
+:is([aria-label="We value your privacy"], [data-testid*="consent-banner"])
+  button {
+  --button-border-radius: 9999px;
+  --radius-md: 9999px;
+  --radius-lg: 9999px;
+  --radius-xl: 9999px;
+  --radius-2xl: 9999px;
+  border-radius: 9999px;
+  min-height: var(--mz-control);
 }
 
-html body button[data-testid*="consent"][data-testid$="-button"],
-html body [aria-label="We value your privacy"] button {
-  border-radius: 9999px !important;
-  min-height: var(--mz-control) !important;
+button[data-testid*="consent"][data-testid$="-button"]:not(:focus-visible),
+:is([aria-label="We value your privacy"], [data-testid*="consent-banner"])
+  button:not(:focus-visible) {
+  clip-path: inset(0 round 9999px);
 }
 
 /* The mineral strip: seven equal bands down the left edge, as mzizi.dev's
