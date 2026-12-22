@@ -216,9 +216,9 @@ the run possible; they are not a result. The gating task families are `ui-spec` 
    ([RFC-0011](/rfcs)): `mz check` checks a `service`, `mz contract` runs it, and `mz build`
    lowers it to an axum package that serves locally. The `mzizi-be` arm exists, with the probe
    crate `mzprobe` and B1 as its first task, whose Mzizi and axum references both hold all 59
-   of its facts. Still open: the runner does not score an episode with probes, tasks B2–B5 and
-   the other-language backend arms do not exist, and nothing has been measured. Until they
-   do, the `backend` family has not passed, and so neither has Phase 0.
+   of its facts. The runner now scores an episode with probes, and tasks B2–B5 and the
+   other-language backend arms exist. Still open: none of them has run, and nothing has been
+   measured. Until they do, the `backend` family has not passed, and so neither has Phase 0.
 
 ### The settings the plan is to register
 

@@ -48,7 +48,7 @@ feedback are designed for that reader (charter §3):
 The honest state of the vision today is on [Status](/status) and in the language's own
 [`LANGUAGE-TRACKER.md`](https://github.com/mzizi-dev/mzizi/blob/main/LANGUAGE-TRACKER.md),
 which is the one list of what Mzizi has and lacks. If a row there is not ✅, Mzizi does not have
-it. As of `v0.12.0` it has the Tier 1 core in a narrow form (expressions, functions, control
+it. As of `v0.24.0` it has the Tier 1 core in a narrow form (expressions, functions, control
 flow, results, text, collections, records with methods), a `service` that lowers to a local Rust
 and axum package, and a `program` that `mz run` lowers to a dependency-free Rust package and
 runs. It has no modules, no standard library, no concurrency, and no component lowers.
@@ -81,7 +81,7 @@ shipped**, and each is gated on the measurement in the next section:
 | The whole stack      | Mzizi builds the backend as well as the interface, including Mzizi's own backend                   | A `service` lowers to a local Rust and axum package. No Mzizi backend is ported; `api.mzizi.dev` is a TypeScript Hono Worker |
 | Two frontend shapes  | Astro with Mzizi UI (Mzizi Roots) underneath, or pure Rust end to end                              | Roots crates are on crates.io; no component lowers to Rust, and nothing renders                                              |
 | Contracts everywhere | Every component, function, handler and service carries a contract the toolchain checks (RFC-0010)  | Components and services carry contracts. A service's run in process, tested over generated requests, not proven              |
-| A wider benchmark    | Mzizi measured against TypeScript, Python, Go, C++ and Rust, on UI and on backend tasks (RFC-0009) | Arms exist for the UI family and for `mzizi-be`; the other-language backend arms are not added yet                           |
+| A wider benchmark    | Mzizi measured against TypeScript, Python, Go, C++ and Rust, on UI and on backend tasks (RFC-0009) | Every UI and backend arm exists; no backend arm has run                                                                      |
 
 ## Phase 0 and the kill criterion
 

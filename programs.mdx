@@ -7,10 +7,9 @@ icon: "play"
 <Info>
   Everything on this page is **built and tested**: cross-checked against the language's
   `compiler/src`, `mz harness definition`, and the example programs CI runs through `mz run`
-  with their output compared, at language `main` `f9bea2b`, tagged `v0.13.0` (the release of 1 November 2026,
-  [mzizi#146](https://github.com/mzizi-dev/mzizi/pull/146); `compiler/`, `examples/` and `primitives/` are unchanged since `v0.12.0`, `9766929`, the release of 29 October,
-  [mzizi#140](https://github.com/mzizi-dev/mzizi/pull/140)). On 29 October each
-  example, run with `mz run` from `v0.12.0`, printed exactly its `.expected` file. The fourth
+  with their output compared, at language `v0.24.0` (`52cc7c0`, the
+  release of 21 December 2026). On 22 December each of the twelve programs in `examples/` with an
+  `.expected` file, run at that commit, printed exactly that file. The fourth
   release of 8 October 2026 (tagged `v0.8.0`, [mzizi#109](https://github.com/mzizi-dev/mzizi/pull/109)) carried the
   rest of the text operations from [mzizi#106](https://github.com/mzizi-dev/mzizi/pull/106).
   The third release of that day ([mzizi#104](https://github.com/mzizi-dev/mzizi/pull/104), tagged
@@ -669,8 +668,9 @@ a "b" + c
   `MZ0963`.
 - **`for each` over a list** iterates the list as it was when the loop began. A map or a set
   is `MZ0711`, with `keys()` or `to_list()` in its fix.
-- **Functions passed to a method** are named `fn`s of the program. A lambda, `x => …`, is
-  `MZ0909`, with no fix.
+- **Functions passed to a method** are named `fn`s of the program. Since `v0.14.0` your own `fn`
+  can take one too, through a parameter with a function type (`examples/fn_values.mz`). A lambda,
+  `x => …`, is `MZ0909`, with no fix.
 - **A collection is a value.** `let b = a` copies it, and a function does not change the list
   its caller holds.
 

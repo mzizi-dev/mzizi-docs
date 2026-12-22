@@ -19,28 +19,38 @@ SHA-256) are fully specified and therefore hand-rollable with verifiable correct
 
 ## Getting it
 
-There is no release, no published crate, and no installer. The crate is `version = "0.0.0"`
-with `publish = false`.
+The language commands are in the Mzizi CLI's `mz` binary, from `0.15.0`:
+
+```bash
+npm i -g @nyuchi/mzizi-cli              # or: cargo install mzizi-cli --locked
+mz harness version                      # the language version this mz carries
+```
+
+The examples below use files from the language repository:
 
 ```bash
 git clone https://github.com/mzizi-dev/mzizi.git
-cd mzizi/compiler
-cargo test                                                          # the compiler's tests
-cargo run --bin mz -- check    ../primitives/button.mz              # does it compile
-cargo run --bin mz -- contract ../primitives/button.mz              # does it do what it says
-cargo run --bin mz -- fix      path/to/file.mz                      # apply every exact fix, check again
-cargo run --bin mz -- check --agent ../examples/connectivity_bar.mz # NDJSON for an agent
-cargo run --bin mz -- outline  ../primitives/alert.mz               # the interface, as valid Mzizi
-cargo run --bin mz -- ir       ../primitives/card.mz                # nodes, hashes, structural paths
-cargo run --bin mz -- build    ../examples/registry.mz --out out    # a service, lowered to Rust + axum
-cargo run --bin mz -- run      ../examples/fib.mz                   # a program: lower, build, run
-cargo run --bin mz -- harness  definition                           # the language as an agent reads it
+cd mzizi
+mz check    primitives/button.mz              # does it compile
+mz contract primitives/button.mz              # does it do what it says
+mz fix      path/to/file.mz                   # apply every exact fix, check again
+mz check --agent examples/connectivity_bar.mz # NDJSON for an agent
+mz outline  primitives/alert.mz               # the interface, as valid Mzizi
+mz ir       primitives/card.mz                # nodes, hashes, structural paths
+mz build    examples/registry.mz --out out    # a service, lowered to Rust + axum
+mz run      examples/fib.mz                   # a program: lower, build, run
+mz harness  definition                        # the language as an agent reads it
 ```
 
-Run `cargo test --workspace` from the repository root for the whole suite: 765 tests in 29
-suites at `f9bea2b`, 634 of them in the compiler crate and the rest in the benchmark harness,
-runner and probe crate. `compiler/src` is 35,315 lines at `00a1f49`. All 765 pass there, and the eight
-example programs run through `mz run` against their `.expected` files.
+To work on the compiler itself, build it from the repository. It has a test driver, `mz-driver`,
+which runs the same commands: `cargo run --features driver --bin mz-driver -- check <file.mz>`,
+from `compiler/`.
+
+At `v0.24.0` (`52cc7c0`) the compiler and benchmark harness crates have 742 tests, 694 of them in
+the compiler crate, and all pass ([how that was counted](/status#what-exists)). The language's
+README still states 765 tests in 29 suites at `52cc7c0`, an older count of the whole workspace.
+`compiler/src` is 35,315 lines. All twelve programs in `examples/` that have an `.expected` file
+print exactly that file.
 
 ## The commands
 
@@ -201,7 +211,7 @@ Each message below is quoted from `compiler/src/lex.rs` or `compiler/src/parse.r
 
 ### Program codes (MZ09xx)
 
-A [program](/programs) is checked with the codes RFC-0013 §16 reserves, `MZ09xx` (53 of them),
+A [program](/programs) is checked with the codes RFC-0013 §16 reserves, `MZ09xx` (54 of them),
 and reuses 27 shared codes (`MZ0101`–`MZ0106`, `MZ0204`–`MZ0208`, `MZ0301`–`MZ0303`, `MZ0306`,
 `MZ0310`, `MZ0407`, `MZ0411`, `MZ0701`, `MZ0704`, `MZ0707`, `MZ0708`, `MZ0710`, `MZ0711`,
 `MZ0712`, `MZ0714` and `MZ0808`). `MZ0301`, `MZ0302`, `MZ0303` and `MZ0704` were registered in the
@@ -210,10 +220,11 @@ pending list. `MZ0960`, `MZ0961`, `MZ0963` and `MZ0964` are new in the third rel
 8 October 2026 (mzizi#99, collections). No component or service diagnostic changed when programs
 landed. The fourth release, tagged `v0.8.0`, adds no code: `MZ0915` also reports a literal empty
 `split` separator, `MZ0919` no longer lists text's methods, which are built, and `MZ0962` reports
-`int(s)` and `float(s)` on text with a guess to `parse_int` and `parse_float`.
+`int(s)` and `float(s)` on text with a guess to `parse_int` and `parse_float`. `MZ0977` is new in
+`v0.14.0`, with function values.
 
 **This table is generated from the [language harness](/language-harness), not written by
-hand:** it is `mz harness definition` at language `v0.12.0` (`9766929`; `compiler/` is unchanged at `main` `f9bea2b`, tagged `v0.13.0`), each `MZ09xx` entry's severity,
+hand:** it is `mz harness definition` at language `v0.24.0` (`52cc7c0`), each `MZ09xx` entry's severity,
 the tool that reports it, its `say` text and the fix kinds it is recorded as raising. "Or none"
 means some reports of that code carry no fix. The `say` text is the entry's own, which the
 harness writes by hand and does not compare with the checker; `mz harness entry <code>` prints
@@ -230,7 +241,7 @@ and `MZ0992` are printed by the running program on standard error.
 | `MZ0906` | error    | `mz check` | a path through a function with a return type that reaches `end fn` without `return`; exact fix when the last line is a value of that type                                                                                                                                                                          | `exact`, or none          |
 | `MZ0907` | error    | `mz check` | a statement after a `return`, `break` or `continue` that every path takes, which can never run; the exact fix deletes it                                                                                                                                                                                           | `exact`                   |
 | `MZ0908` | error    | `mz check` | a `return` that does not fit its function: a value where none is returned, none where one is, or the wrong type                                                                                                                                                                                                    | None                      |
-| `MZ0909` | error    | `mz check` | a `fn` used as a value outside `map`, `filter` and the folds (exact fix `()` when it takes no parameters), a function argument that is not a named `fn` or whose signature does not fit (the say quotes both), or a lambda                                                                                         | `exact`, or none          |
+| `MZ0909` | error    | `mz check` | a `fn` used as a value where no function type is expected (exact fix `()` when it takes no parameters), a function argument that is not a named `fn` or whose signature does not fit (the say quotes both), or a lambda                                                                                            | `exact`, or none          |
 | `MZ0910` | error    | `mz check` | an operator spelt from another language: `==` `===` `!=` `!==` `&&` `\|\|` `!` (exact), `not a is b` without parentheses (exact), Python's `x not in xs` (exact `not x in xs`), a contract predicate in an expression (exact), or `**` (guess `x.pow(n)`; no fix when an operand could not be read)                | `exact`, `guess`, or none |
 | `MZ0911` | error    | `mz check` | a comment Mzizi lacks: a line starting with `//` or `#` (exact `##`; a guess when code follows the marker with no space), `/* … */`, or a comment after code (guess: move it to its own line above); `/* … */` on a line of its own, or an unclosed `/*`, has no fix                                               | `exact`, `guess`, or none |
 | `MZ0912` | error    | `mz check` | operands of the wrong type: `int` with `float` (exact on an `int` literal), `+` on text (fix to interpolation), unlike types compared, `not` or `-` on the wrong type, `in` on another type than the collection holds, `otherwise` on a non-option, `is none` on a non-collection                                  | `exact`, `guess`, or none |
@@ -271,6 +282,7 @@ and `MZ0992` are printed by the running program on standard error.
 | `MZ0971` | error    | `mz check` | a method assigns to `self` or one of its fields. A method reads its receiver: it returns a changed copy with `with`. A method that changes `self` (`changes self`) is designed but not built (MZ0919)                                                                                                              | None                      |
 | `MZ0974` | error    | `mz check` | a `with` that cannot copy a record: on a value that is not a record, with no fields, a field the record does not have (the nearest name is its guess), a field replaced twice, fields out of declaration order, or a value of the wrong type                                                                       | `guess`, or none          |
 | `MZ0975` | error    | `mz check` | an `always` clause that cannot hold or cannot be checked: a literal record that breaks it (it traps every time it runs), or a clause that calls a `fn` or a method, builds or copies a record, or uses `try`                                                                                                       | None                      |
+| `MZ0977` | error    | `mz check` | a function type where it is not allowed yet (as a record's field, a collection's element, the payload of a result, or the return type of a `fn`; it is the type of a parameter or of a `let`), or a function value compared with `is` or an ordering operator                                                      | None                      |
 | `MZ0980` | error    | `mz check` | a print spelt from another language: `print(a, b)` (exact, to one interpolated text), `console.log`, `println!`, `fmt.Println`, `puts`, `print x`                                                                                                                                                                  | `exact`, or none          |
 | `MZ0990` | error    | `mz run`   | the Rust lowered from a program did not compile: a bug in mz, not in the program. It names the program and quotes rustc's first message; exit 3                                                                                                                                                                    | None                      |
 | `MZ0991` | error    | `mz run`   | a trap while the program ran: integer overflow (including `pow` and `abs`), `int` division or remainder by zero, a negative `int` exponent or `repeat` count, a `repeat` or a `range` list too long to hold, or `to_int()` on a float out of range. The line names the `.mz` position and the expression; exit 101 | None                      |
@@ -326,7 +338,7 @@ defect metric unreadable.
 `mz contract <file>` evaluates the component's own `contract` block against its own
 declarations: enum variants and their data columns, defaults, slots and the view. A failed
 clause exits 1, exactly as a compile error does, so a harness can branch on status alone.
-Across the nine primitives there are 29 clauses, and CI evaluates every one.
+Across the twelve primitives there are 67 clauses, and CI evaluates every one.
 
 ```text
 mz: 0 errors (0 exact-fixable), 5 contract clauses, 0 failed, 0ms
@@ -419,7 +431,7 @@ It is emitted as **valid Mzizi**, deliberately: a reader who can read the langua
 already read this, so there is no second format to learn and no second parser to keep in
 step.
 
-Measured over the nine primitives and the two component examples, the worst case is **38% of source**
+Measured at `v0.24.0` over the twelve primitives and the two component examples, the worst case is **38% of source**
 (`spinner.mz`); the test in `compiler/tests/ir_measured.rs` fails above 75%.
 
 ## Compile speed is a protocol property

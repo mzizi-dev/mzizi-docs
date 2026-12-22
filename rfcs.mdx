@@ -1,6 +1,6 @@
 ---
 title: "RFC index"
-description: "Twelve design documents, their status lines as written, what each settles, and what each explicitly leaves open."
+description: "Fifteen design documents, their status lines as written, what each settles, and what each explicitly leaves open."
 icon: "file-text"
 ---
 
@@ -209,9 +209,9 @@ cross-file checking, local state, and lowering.
   **Amends** RFC-0001 §6, CHARTER.md §4 and §6, and RFC-0004 §4.2.
 </Card>
 
-**Built since:** the runner's `arm.toml` and `spec.md` input, the `react` arm (never run, its
-pins from the registry's lockfile) and the `mzizi-be` arm with the probe crate and task B1 (never run)
-(`benchmarks/READINESS.md`). Nothing has been measured.
+**Built since:** the runner's `arm.toml` and `spec.md` input, the `react` arm (run in pilots
+3 and 4), the `mzizi-be` arm with the probe crate, tasks B1 to B5, probe scoring in the runner, and
+the five other-language backend arms (none run). No backend result exists.
 
 Every language arm, every task family, and a gate against the best incumbent. It opens with
 six ways a cross-language comparison goes wrong, such as handing a React arm a React spec to
@@ -282,7 +282,7 @@ the API gateway, such as an `Allow` header nobody updates.
 clauses tested over 61 generated requests); the lowering, so `mz build` writes a local Rust +
 axum package, which CI compiles, tests and serves; and the `mzizi-be` arm, the probe crate
 `mzprobe` and task B1, whose Mzizi and axum references both hold all 59 of its facts. Not built:
-request bodies, and the runner scoring an episode with probes. No component lowers, and there is
+request bodies. No component lowers, and there is
 no Workers, Containers or WebAssembly target.
 
 **Leaves open:** state for B4; the text operations B3 needs; top-level routes once modules
@@ -390,6 +390,32 @@ questions.
 
 **Designed, not built.** `mz check` does not accept `import`, `module`, `public` or `extern` today, and no
 test reads the draft. Its rows on the tracker are still ❌, 🟡 or 📝.
+
+## RFC-0017 — Rendering a component
+
+<Card title="design/RFC-0017-render.md" icon="github" href="https://github.com/mzizi-dev/mzizi/blob/main/design/RFC-0017-render.md" horizontal>
+  **Status as written:** draft for review. Waves 0, 1 and 1b are built; every other wave is design.
+</Card>
+
+The element tree as a value (U1), a render as a test oracle for `mz contract` (U7), typed props
+(U9), attributes that depend on a prop (U10) and integer arithmetic in a view (U11). The built waves
+turn a view into a markup string inside the compiler, for contracts and tests. **Nothing renders in
+a browser or on a server**, and no component lowers to Rust. Children and slots, pass-through
+attributes and raw output are design only.
+
+---
+
+## RFC-0018 — Function values
+
+<Card title="design/RFC-0018-function-values.md" icon="github" href="https://github.com/mzizi-dev/mzizi/blob/main/design/RFC-0018-function-values.md" horizontal>
+  **Status as written:** draft for review. Wave 1 is implemented; every other form is designed, not built.
+</Card>
+
+A function type on a parameter or a `let`, a named `fn` passed by name, and a call through the value
+(K5). Inline functions are not built, and a function that reads a local of the code around it is left
+to a later RFC.
+
+---
 
 ## Reading order
 
