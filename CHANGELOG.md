@@ -21,6 +21,14 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Changed — content fills the page on a desktop (2026-12-22)
+
+No issue: the owner asked (2026-12-22), "Why is content still half only".
+
+- **Every page:** the content column is up to 959px wide, from 688px, so tables, code and cards use the space beside the menu. A line of text stops at 833px, as on mzizi.dev.
+- **Overview:** it shows its contents list on the right, as every other page does.
+- **Logo:** drawn at mzizi.dev's size.
+
 ### Changed — the docs look like mzizi.dev: the same menu, footer, logo, icons and button shapes (2026-12-22)
 
 Refs mzizi-dev/mzizi-registry#838. The owner (2026-12-22): "The mzizi site and beta site need to be fully aligned", "Same as the docs site".
