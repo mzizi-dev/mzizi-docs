@@ -21,6 +21,10 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Changed — the plugins install from mzizi-dev/mzizi-plugin, in Claude Code and Codex (2026-12-22)
+
+`toolchain/skills` and `toolchain/connect` give the plugins' new repository and say what someone who installed from `mzizi-dev/mzizi-registry` should do. The Codex install is documented with the commands that were run, in place of the notes that said to wait for mzizi-registry#520.
+
 ### Fixed — the Kweli lockup example writes Mukoko (2026-12-13)
 
 On `patterns/kweli-address`, the `BrandMark` lockup example's tagline reads `Mukoko · Africa`, as the registry's `app/brand-mark` contract 1.4.0 does (mzizi-dev/mzizi-registry#793). It was the last lowercase wordmark on the site that the 2026-11-23 capitalisation pass left.

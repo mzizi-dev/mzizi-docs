@@ -26,9 +26,8 @@ disagree, the vendor's page wins.
 
 **How the skills arrive.** One of three ways, depending on the client:
 
-- **Natively, from the `mzizi` plugin.** Claude Code installs the skills and connects the MCP
-  server in one step. Codex and ChatGPT will through the same plugin once mzizi-registry#520
-  reaches the registry's `main`; until then `codex plugin marketplace add` finds nothing.
+- **Natively, from the `mzizi` plugin.** Claude Code and Codex install the skills and connect the
+  MCP server together, from [`mzizi-dev/mzizi-plugin`](https://github.com/mzizi-dev/mzizi-plugin).
 - **Natively, from npm.** `npm install -D @nyuchi/mzizi-skills`, then
   `npx skills experimental_sync`, links the skills into `.agents/skills/`, which Codex, Cursor,
   VS Code, Gemini CLI, Antigravity, Zed, OpenCode and Devin Desktop all read. Cline reads
@@ -55,7 +54,7 @@ disagree, the vendor's page wins.
 | Claude Code                   | The `mzizi` plugin, or `claude mcp add`                     | Natively with the plugin; over MCP otherwise                 | `claude mcp add` for `/mcp/signin`, then `/mcp`     |
 | The Claude API                | The MCP connector (`mcp_servers`)                           | Over MCP                                                     | `/mcp/signin` with an `authorization_token`         |
 | ChatGPT                       | A custom MCP server under Plugins                           | Over MCP                                                     | A second server at `/mcp/signin`                    |
-| OpenAI Codex                  | `config.toml` or `codex mcp add` (a plugin after #520)      | Natively from `.agents/skills/`; over MCP otherwise          | A `/mcp/signin` table, then `codex mcp login`       |
+| OpenAI Codex                  | The `mzizi` plugin, `config.toml` or `codex mcp add`        | Natively with the plugin or `.agents/skills/`; or over MCP   | A `/mcp/signin` table, then `codex mcp login`       |
 | The OpenAI API and Agents SDK | A `type: "mcp"` tool                                        | Over MCP                                                     | `/mcp/signin` with `authorization`                  |
 | Z.ai's GLM Coding Plan        | Claude Code (or another tool it supports)                   | As that tool gets them                                       | As that tool does                                   |
 | OpenCode                      | `opencode.json`                                             | Natively from `.agents/skills/`, or over MCP                 | A second `remote` entry, then `opencode mcp auth`   |
@@ -79,7 +78,7 @@ documented" means the page checked does not say, not that the tool lacks it.
 | ----------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | Claude Code             | `.claude/skills/`, `~/.claude/skills/`, plugins                                      | `CLAUDE.md`; `AGENTS.md` is not mentioned on the page               | `.claude-plugin/marketplace.json`; this project publishes one                                                  |
 | Claude.ai, Desktop      | An uploaded ZIP of one skill folder                                                  | Project instructions                                                | Org-provisioned skills on Team and Enterprise                                                                  |
-| Codex                   | `.agents/skills/` up to the repo root, `~/.agents/skills/`                           | `AGENTS.md`, 32 KiB by default                                      | Root `plugin.json` or `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`; ours waits on #520      |
+| Codex                   | `.agents/skills/` up to the repo root, `~/.agents/skills/`                           | `AGENTS.md`, 32 KiB by default                                      | Root `plugin.json` or `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`; this project has one    |
 | Cursor                  | `.agents/skills/`, `.cursor/skills/`, `.claude/skills/`, `.codex/skills/`            | `.cursor/rules/*.mdc`, `AGENTS.md`                                  | `.cursor-plugin/plugin.json` and `marketplace.json`; this project does not publish one                         |
 | VS Code, Copilot        | `.github/skills/`, `.claude/skills/`, `.agents/skills/`, `~/.copilot/skills/`        | `.github/copilot-instructions.md`, `AGENTS.md`, `*.instructions.md` | Customization Marketplace (preview)                                                                            |
 | Antigravity             | `.agents/skills/`, `~/.gemini/config/skills/`, plugin `skills/`                      | `AGENTS.md`, `GEMINI.md`, `.agents/rules/*.md`                      | Plugins under `~/.gemini/config/plugins/`, with their own `mcp_config.json`; this project does not publish one |
@@ -159,18 +158,16 @@ servers](https://modelcontextprotocol.io/docs/develop/connect-local-servers).
 
 ### Claude Code
 
-**The plugin** carries the twelve skills and connects the server:
+**The plugin** carries the seven public skills and connects the server:
 
 ```text
-/plugin marketplace add mzizi-dev/mzizi-registry
+/plugin marketplace add mzizi-dev/mzizi-plugin
 /plugin install mzizi@mzizi
 ```
 
-From a shell, the same is `claude plugin marketplace add mzizi-dev/mzizi-registry` and
-`claude plugin install mzizi@mzizi`. It lives in the `plugin/` directory of
-[`mzizi-dev/mzizi-registry`](https://github.com/mzizi-dev/mzizi-registry/tree/main/plugin); see
-[the skills bundle](/toolchain/skills#as-a-claude-code-plugin) for which skills version it
-carries.
+From a shell, the same is `claude plugin marketplace add mzizi-dev/mzizi-plugin` and
+`claude plugin install mzizi@mzizi`. See [the skills bundle](/toolchain/skills#as-a-plugin) for
+which skills version it carries, and for what to do if you installed it from the registry.
 
 **Or the server alone**, with skills over MCP:
 
@@ -244,27 +241,15 @@ plugin](https://developers.openai.com/plugins/deploy/connect-chatgpt).
 
 ### OpenAI Codex
 
-**The plugin.** The registry's `plugin/` carries a portable Agent Plugins manifest
-(`plugin/plugin.json` and `plugin/mcp.json`) beside the Claude one, and a repo marketplace at
-`.agents/plugins/marketplace.json`:
+**The plugin** carries the seven public skills and connects the server:
 
 ```bash
-codex plugin marketplace add mzizi-dev/mzizi-registry
+codex plugin marketplace add mzizi-dev/mzizi-plugin
+codex plugin add mzizi@mzizi
 ```
 
-Then install `mzizi` from the Plugins directory in the ChatGPT desktop app. OpenAI's plugin
-guide documents `codex plugin marketplace add`, `list`, `upgrade` and `remove` for the
-marketplace source, and the desktop app for installing from it; it documents no CLI install
-command.
-
-Start a new session after installing. The plugin's `mcp.json` connects `/mcp` over
-`streamable-http`.
-
-<Note>
-  The Codex and ChatGPT manifests arrive in `mzizi-dev/mzizi-registry` with its pull request
-  #520. Until that reaches the registry's `main` branch, `codex plugin marketplace add` finds no
-  plugin there: use the server alone, below.
-</Note>
+Start a new session after installing. Both commands were run on 22 December 2026 with Codex
+0.179.0; `codex plugin list` then showed `mzizi@mzizi` as installed and enabled.
 
 **Or the server alone**, in `~/.codex/config.toml` (or a trusted project's
 `.codex/config.toml`), which the Codex CLI, the IDE extension and the ChatGPT desktop app share:
@@ -302,8 +287,7 @@ skills are discovered in `skills/` and the MCP server in `mcp.json`, typed
 (`url`, `bearer_token_env_var`, `http_headers`; `--url` is in its `codex mcp add` example),
 [Build skills](https://learn.chatgpt.com/docs/build-skills) and [Custom instructions with
 AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md). The manifests validate
-against the Agent Plugins schemas at `agent-plugins.org/schemas/1.0.0`. Not run here: the
-Codex CLI was not installed.
+against the Agent Plugins schemas at `agent-plugins.org/schemas/1.0.0`.
 
 ### The OpenAI API and Agents SDK
 
@@ -682,16 +666,15 @@ A client that only speaks stdio, or cannot reach a remote server, runs
 
 ## What is not verified here
 
-- **Every client above, run.** No client was installed or run for this page. Config paths, keys
-  and skill folders are what each vendor's page says, read on the date given in its section.
+- **Every client above, run.** Only the plugin installs in Claude Code and Codex were run for
+  this page. Every other config path, key and skill folder is what each vendor's page says, read on the date given in its section.
 - **JetBrains and Kiro on the details.** Junie's Streamable HTTP support, and `.junie/skills/`,
   rest on a vendor page that does not say, and a third-party source. Kiro's page does not name
   an instruction-file format.
 - **Gemini CLI's extension format,** and Antigravity's and Cursor's plugin manifests: read as
   existing, not read in full, and this project publishes none of them.
-- **The Codex plugin in a live Codex CLI or ChatGPT desktop app.** The manifests follow
-  OpenAI's packaging guide and validate against the Agent Plugins schemas, but no Codex install
-  ran, and they are not yet on the registry's `main` (mzizi-registry#520).
+- **The plugin in the ChatGPT desktop app.** It installs in the Codex CLI. The desktop app reads
+  the same marketplace file, but no install was tried there.
 - **Per-server sign-in in the portable `mcp.json`.** OpenAI's guide puts OAuth settings under a
   server's `extensions["com.openai"].auth`, but the Agent Plugins MCP schema allows no
   `extensions` key on a server. The plugin's `mcp.json` connects the anonymous `/mcp` and
