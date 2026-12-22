@@ -25,7 +25,7 @@ entries move under it. Mintlify does not publish this file.
 
 Refs mzizi-dev/mzizi-registry#838.
 
-- **The cookie notice's buttons** are drawn as pills. The rule added earlier today was overridden by Mintlify's own styles.
+- **The cookie notice's buttons** are drawn as pills. Mintlify's own styles override a plain corner rule, so `style.css` sets the variables the corner is drawn from and clips the button.
 - **Links inside a note, tip or warning** are cobalt, like the links in the rest of the page.
 
 ### Changed — language figures measured at v0.24.0, Mzizi's own icons, and mzizi.dev's link colour (2026-12-22)
