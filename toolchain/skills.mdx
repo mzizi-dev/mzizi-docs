@@ -84,8 +84,7 @@ Four ways, serving the same bundle once each has caught up; each says which vers
 serves. On 12 November 2026 npm, the MCP server, the API (`/v1/skills/summary`) and the plugins
 all served `0.20.0`, each with all twelve skills (seven in the `mzizi` plugin, five in
 `mzizi-dev`). They can
-disagree after a release, because the API and the plugin move only when the registry's
-dependency is bumped (see [how each copy stays current](#how-each-copy-stays-current)).
+disagree after a release, because the API moves only when the registry's dependency is bumped (see [how each copy stays current](#how-each-copy-stays-current)).
 
 [Connect a client](/toolchain/connect) says which of these each AI client can use.
 
@@ -118,37 +117,38 @@ which cannot install a package, included. Each skill's `source` names where it i
 `GET /v1/skills/<name>` returns one. `GET /v1/skills/summary` is the cheap way to check which
 version a surface is serving: its `meta` carries `version` and `count`.
 
-### As a Claude Code plugin
+### As a plugin
 
-There are two plugins, both from the `mzizi` marketplace in
-[`mzizi-dev/mzizi-registry`](https://github.com/mzizi-dev/mzizi-registry). The public `mzizi`
-plugin carries seven Markdown skills (`mzizi-language`, `mzizi-roots`, `mzizi-design`,
-`mukoko-design`, `mzizi-backend`, `mzizi-architecture` and `discoverability`) and connects the
-Mzizi MCP server. It has no scripts and no hooks, which is what the Claude plugin directory
-accepts without a verified organisation. The `mzizi-dev` plugin carries the five dev skills
-(`digital-hygiene`, `progress-report`, `ship-release`, `registry-propagation` and `pr-gates`),
-the shell scripts three of them ship, and the Mzizi house-rules hooks. On 12 November 2026 the
-manifests were at `1.10.0` (`mzizi`) and `0.1.0` (`mzizi-dev`), both naming the skills of `0.20.0`:
+There are two plugins, both in [`mzizi-dev/mzizi-plugin`](https://github.com/mzizi-dev/mzizi-plugin).
+The public `mzizi` plugin carries seven Markdown skills (`mzizi-language`, `mzizi-roots`,
+`mzizi-design`, `mukoko-design`, `mzizi-backend`, `mzizi-architecture` and `discoverability`) and
+connects the Mzizi MCP server. It has no scripts and no hooks. The `mzizi-dev` plugin carries the
+five dev skills (`digital-hygiene`, `progress-report`, `ship-release`, `registry-propagation` and
+`pr-gates`), the shell scripts three of them ship, and the Mzizi house-rules hooks.
+
+In Claude Code:
 
 ```text
-/plugin marketplace add mzizi-dev/mzizi-registry
+/plugin marketplace add mzizi-dev/mzizi-plugin
 /plugin install mzizi@mzizi
 /plugin install mzizi-dev@mzizi
 ```
 
 The first install line is the one most people need; add `mzizi-dev` only to work on Mzizi's own
-repositories. They live in the `plugin/` and `plugin-dev/` directories of
-[`mzizi-dev/mzizi-registry`](https://github.com/mzizi-dev/mzizi-registry/tree/main/plugin),
-which hold byte-for-byte copies of the bundle's `skills/` (the public copy leaves out one
-favicon the directory cannot read), and the `mzizi` manifest points the MCP connection at
-`https://mcp.mzizi.dev/mcp`.
+repositories. In Codex, which gets the public plugin:
 
-Codex and ChatGPT do not have the plugin yet. mzizi-registry #520 adds OpenAI's portable
-manifest (`plugin.json` and `mcp.json`) beside the Claude one in `plugin/`, and a repo
-marketplace at `.agents/plugins/marketplace.json`. Until that reaches the registry's `main`,
-`codex plugin marketplace add mzizi-dev/mzizi-registry` finds no plugin: connect the server with
-`codex mcp add` and link the skills into `.agents/skills/` instead. See
-[Connect a client](/toolchain/connect#openai-codex).
+```bash
+codex plugin marketplace add mzizi-dev/mzizi-plugin
+codex plugin add mzizi@mzizi
+```
+
+Both plugins hold byte-for-byte copies of the bundle's `skills/` (the public copy leaves out one
+favicon the Claude plugin directory cannot read).
+
+If you installed them from `mzizi-dev/mzizi-registry`, where they lived until 22 December 2026, you
+can leave them: that marketplace points to the new repository, so updates keep coming. To switch to
+the new address, remove the old marketplace first, because both are called `mzizi`:
+`/plugin marketplace remove mzizi`, or `codex plugin marketplace remove mzizi`.
 
 <Note>
   The plugin and the `mzizi-tools` marketplace that used to live in the private tooling
@@ -164,11 +164,11 @@ marketplace at `.agents/plugins/marketplace.json`. Until that reaches the regist
 | npm                       | Published from the bundle's source on every merge that bumps its version                                          |
 | `get_skills` (MCP)        | The MCP server bundles the skills from the same source when it is built                                           |
 | `api.mzizi.dev/v1/skills` | The registry depends on the npm package and inlines it at build time; the gateway serves a pinned registry commit |
-| The plugins               | The registry's `plugin/skills/` and `plugin-dev/skills/`, regenerated from the npm package it depends on          |
+| The plugins               | `mzizi-dev/mzizi-plugin` copies each npm release in by itself, once its checks pass                               |
 
-The API and the plugin can lag the newest npm release: a release reaches them only when the
-registry's dependency is bumped and, for the API, the gateway is re-pinned. Check the
-versions rather than assuming they agree.
+The API can lag the newest npm release: a release reaches it only when the registry's dependency is
+bumped and the gateway is re-pinned. The plugins follow within hours. Check the versions rather than
+assuming they agree.
 
 ## Git is the source of truth
 
@@ -201,6 +201,6 @@ For maintainers, the rules the bundle's own gate enforces:
 3. The offline validator checks the version, the index, the frontmatter and the `exports`
    map before publish, and needs no credentials.
 4. A merge without a version bump publishes nothing.
-5. Then bump the bundle version the registry depends on, and regenerate its skills and the
-   plugin's copy, so the API and the plugin serve it. The MCP server builds its copy from the
+5. Then bump the bundle version the registry depends on, and regenerate its skills, so the API
+   serves it. The plugins need no step. The MCP server builds its copy from the
    same repository as the bundle, so it picks the change up on its next deploy.

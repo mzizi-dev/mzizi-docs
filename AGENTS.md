@@ -83,9 +83,9 @@ Facts that inherited prose often gets wrong:
   `digital-hygiene`, 0.10.0 (6 October) added `progress-report` and categories, 0.14.0 added
   `mzizi-architecture`, 0.15.0 restored `mukoko-design`, and 0.18.0 (4 November) is the latest:
   it added the `dev` skills `ship-release`, `registry-propagation` and `pr-gates`, for twelve
-  (`dev` five, `design` two, `language` one, `build` four). The API and the plugin can lag npm
-  (on 4 November 2026 both carried 0.18.0). The Claude Code plugin is the
-  public one in `mzizi-dev/mzizi-registry` (`/plugin install mzizi@mzizi`); the private
+  (`dev` five, `design` two, `language` one, `build` four). The API can lag npm; the plugins follow
+  it by themselves. They live in the public `mzizi-dev/mzizi-plugin`
+  (`/plugin install mzizi@mzizi`); the private
   `mzizi-tools` marketplace is retired.
   `npx skills add @nyuchi/mzizi-skills` does not work.
 - **Mzizi's brand mineral is hematite**, a heritage tone, not one of the Seven African
