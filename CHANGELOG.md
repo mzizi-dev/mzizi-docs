@@ -12,7 +12,14 @@ keeps its old URL working.
 
 **The rule (owner, 2026-09-30):** every pull request that changes a page, a
 documented fact, the navigation, a redirect or a default adds an entry under
-`## [Unreleased]` in the same pull request, saying what a reader of the docs
+`## [Unreleased]`
+### Changed — the last seven borrowed page icons are Mzizi's own (2026-12-22)
+
+Refs mzizi-dev/mzizi-registry#839.
+
+- **Icons:** the brain, chef's hat, chip, DNA, flask, ruler and scale on these pages are Mzizi's drawings. Only the GitHub, Apple and Google marks come from elsewhere.
+- **Icons page:** it says 212 glyphs; it said 205.
+ in the same pull request, saying what a reader of the docs
 will find differently. The `changelog / entry required` check fails a pull
 request that doesn't. Pull requests that touch only `.github/`, lockfiles or
 lint config pass without one, and pure CI, lint or typo pull requests can carry
