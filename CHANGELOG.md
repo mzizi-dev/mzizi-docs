@@ -21,6 +21,10 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Fixed — the Kweli lockup example writes Mukoko (2026-12-13)
+
+On `patterns/kweli-address`, the `BrandMark` lockup example's tagline reads `Mukoko · Africa`, as the registry's `app/brand-mark` contract 1.4.0 does (mzizi-dev/mzizi-registry#793). It was the last lowercase wordmark on the site that the 2026-11-23 capitalisation pass left.
+
 ### Fixed — Published Roots and toolchain versions (2026-12-14)
 
 Update the Roots installation examples to 0.12, the CLI to 0.15.0 and the skills bundle to 0.25.0.
