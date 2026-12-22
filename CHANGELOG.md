@@ -23,7 +23,7 @@ entries move under it. Mintlify does not publish this file.
 
 ### Changed — the plugins install from mzizi-dev/mzizi-plugin, in Claude Code and Codex (2026-12-22)
 
-`toolchain/skills` and `toolchain/connect` give the plugins' new repository and say what someone who installed from `mzizi-dev/mzizi-registry` should do. The Codex install is documented with the commands that were run, in place of the notes that said to wait for mzizi-registry#520.
+`toolchain/skills` and `toolchain/connect` give the plugins' new repository and say what someone who installed from `mzizi-dev/mzizi-registry` should do. The Codex install is documented with the commands that were run, in place of the notes that said to wait for mzizi-registry#520. The top of `toolchain/connect` no longer says that no client was run: the plugin was, in both.
 
 ### Fixed — the Kweli lockup example writes Mukoko (2026-12-13)
 
