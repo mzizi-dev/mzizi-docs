@@ -21,6 +21,17 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Changed — language figures measured at v0.24.0, Mzizi's own icons, and mzizi.dev's link colour (2026-12-22)
+
+Refs mzizi-dev/mzizi-registry#838.
+
+- **The language's figures** come from a build of `v0.24.0` (`52cc7c0`), run on 22 December 2026: 742 tests in the compiler and benchmark harness crates, 199 language harness entries with 81 diagnostic codes, twelve primitives with 67 contract clauses, and the IR's sharing over 14 files. They were `v0.12.0` and `v0.13.0` figures.
+- **The compiler, language harness and cookbook pages** use the released `mz` in their commands. The `cargo run --bin mz` commands stopped working when the binary moved to the Mzizi CLI.
+- **The benchmark pages** say every backend arm exists and none has run.
+- **Added:** RFC-0017 (rendering) and RFC-0018 (function values) in the RFC index, `MZ0977` in the compiler's code table, and what changed in the language since 14 November on Status.
+- **Icons:** 23 more page icons are Mzizi's own. Seven have no Mzizi drawing yet and stay Lucide's.
+- **Links in a page's text** are cobalt, as on mzizi.dev, and the cookie notice's buttons are pills.
+
 ### Changed — the CLI, skills and Roots pages state today's facts (2026-12-22)
 
 - **Added, CLI:** a row for `0.15.0`, which carries the language commands in the same `mz` binary.

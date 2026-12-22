@@ -9,7 +9,7 @@ icon: "list-checks"
   **Mzizi is not yet a working programming language.** Mzizi has no modules, standard library
   or concurrency yet. A [`program`](/programs) has expressions, bindings, functions, control
   flow, numbers, results, text, lists, maps, sets and records with methods, in a narrow form.
-  C1–C10 are ✅ in the file as of the fourth release of 8 October 2026 (`550826a`, tagged
+  C1–C10 are ✅ in the file since the fourth release of 8 October 2026 (`550826a`, tagged
   `v0.8.0`), so M1 is met; M2 is not reached. A `service` lowers to a local
   Rust + axum package and a program to a dependency-free Rust package; no component lowers, and
   there is no Workers, Containers or WebAssembly target.
@@ -20,7 +20,7 @@ the root of `mzizi-dev/mzizi`, is the one list of what Mzizi still needs before 
 called a working programming language, stacked against the languages it aims to replace. By
 the owner's decision of 30 September 2026 it is the ultimate tracker: **if a capability is not
 ✅ there, Mzizi does not have it, whatever any other page says.** These docs take every
-capability claim from it. This page summarises it at language `main` `00a1f49`;
+capability claim from it. This page summarises it at language `v0.24.0` (`52cc7c0`);
 read the file for the evidence behind each row.
 
 Status in the tracker is what the code on `main` does, never what an RFC designs:
@@ -42,13 +42,13 @@ What exists is the front end of a language whose first domain is UI components:
 - **Toolchain:** `mz check` (with `--agent`), `mz fix`, `mz contract`, `mz outline`,
   `mz build`, `mz run` and `mz harness`; a recovering parser (blocks nest at most 64 deep, past
   which one `MZ0411`), a resolver and a content-addressed IR. See [the compiler](/compiler).
-- **Written in Mzizi:** nine [primitives](/primitives), two component examples and one
+- **Written in Mzizi:** twelve [primitives](/primitives), two component examples and one
   service, `examples/registry.mz`.
 - **The backend slice** ([RFC-0011](/rfcs), language PRs #29–#33): a
   `service` with HTTP routes and handlers, checked by `mz check`, run in process by
   `mz contract`, and lowered by `mz build` to a local Rust + axum package, which CI compiles,
-  tests and serves. The `mzizi-be` benchmark arm, the probe crate `mzprobe` and backend task
-  B1 exist; no backend episode has run.
+  tests and serves. The `mzizi-be` benchmark arm, the probe crate `mzprobe` and backend tasks
+  B1 to B5 exist; no backend episode has run.
 
 **The core language, in a `program`** ([RFC-0013](/rfcs), released to `main` on 8 October
 2026): `fn main`, functions with typed parameters and recursion, `let`, `var` and assignment,
@@ -56,7 +56,7 @@ What exists is the front end of a language whose first domain is UI components:
 when`, `match`, `for each` over a list or `range`, `while`, `break`, `continue`, enums with
 columns, `list`, `map` and `set` with their methods, records with methods and `always`
 invariants, `result(T, E)` with `error` and `try`, and `print`. `mz run` lowers it to a
-dependency-free Rust package, builds it and runs it, and CI runs eight example programs against
+dependency-free Rust package, builds it and runs it, and CI runs twelve example programs against
 their committed output. See [Programs](/programs).
 
 The tracker marks every Tier 1 row, C1–C10, ✅ as of the fourth release. C6 came last: its
@@ -193,7 +193,7 @@ Phase 0's goal cannot be tested beyond what the language can express
 | Task family                                                                | Needs                 | Status                                                                                                                                                                                                            |
 | -------------------------------------------------------------------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | UI components against Dioxus, Leptos and React                             | What exists today     | Runnable now. Two pilots on 2026-09-27, against Dioxus only, and two on 2026-10-29, against React, showed no advantage                                                                                            |
-| Backend handlers (B1 routing) against TypeScript, Python, Go, C++ and Rust | A `service`           | Not yet runnable: the runner does not score an episode with probes, and B2–B5 and the other-language arms do not exist. Nothing measured                                                                          |
+| Backend handlers (B1 routing) against TypeScript, Python, Go, C++ and Rust | A `service`           | Runnable, never run. The runner scores with probes, and B1–B5 and every arm exist; B4 and B5 have no Mzizi reference. Nothing measured                                                                            |
 | Public suites (MultiPL-E, EvalPlus)                                        | C1–C10 and part of P2 | **Blocked: a standard library (P2) does not exist yet.** Functions, floats, loops, `match`, results, collections (C7), records (C8) and text (C6, slicing, search, split and parsing included) run in a `program` |
 | Aider polyglot, BaxBench                                                   | Tier 1, P1, P2, P8    | Blocked                                                                                                                                                                                                           |
 | Runtime performance against hand-written Rust (`benchmarks/perf/`)         | A `program` (C10, P4) | **Runnable; CI gates output agreement only.** Timings are per machine, not committed, and never a claim                                                                                                           |
