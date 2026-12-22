@@ -35,7 +35,7 @@ Refs mzizi-dev/mzizi-registry#838.
 
 - `foundations/` states the Bundu Order sizes: the spacing ladder, the 5px smallest corner, page margins of 17, 28, 35 and 42px, controls at 42 / 45 / 49 / 56px on touch and 28 / 33 / 36 / 42 / 49px on a desktop, and Mzizi's own 205 icons.
 - The registry's count is 698 on every page that states it (it was 693).
-- The MCP server is 0.29.0, the skills bundle 0.27.0 and the Rust crates 0.13.0. `toolchain/overview` says twelve skills, as `toolchain/skills` does.
+- The MCP server is 0.29.0, the skills bundle 0.28.0 and the Rust crates 0.13.0. `toolchain/overview` says twelve skills, as `toolchain/skills` does.
 - The site description says that four pilots have run, as the pages do. It said two.
 
 ### Changed — the plugins install from mzizi-dev/mzizi-plugin, in Claude Code and Codex (2026-12-22)
