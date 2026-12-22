@@ -21,6 +21,11 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Changed — registry 4.54.0: Tailwind's steps on the Bundu Order, and current versions (2026-12-22)
+
+- **Changed, Design tokens:** Tailwind's numbered steps follow the Bundu Order from registry 4.54, so `p-4` is 17px. The page said they count in 4s.
+- **Changed, versions:** crates 0.14.0, skills 0.29.0 and MCP 0.30.0. Refs mzizi-dev/mzizi-registry#838.
+
 ### Changed — content fills the page on a desktop (2026-12-22)
 
 No issue: the owner asked (2026-12-22), "Why is content still half only".
