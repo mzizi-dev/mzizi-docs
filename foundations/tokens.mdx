@@ -225,8 +225,10 @@ of 3, a multiple of 7 or a prime, and the page steps from `xl` up go in 7s. It i
 to reach for, not a floor: the minimum each layer of a screen keeps is on
 [the spacing layers](/foundations/spacing-layers).
 
-Tailwind's numeric steps count in 4s, so `p-4` is 16px and `gap-2` is 8px, off the Order. Use a
-token class where one fits.
+From registry 4.54 Tailwind's numbered steps are on the Order too. The theme raises each step
+that was off it to the next value on it: `1` is 5px, `2` 9px, `4` 17px, `5` 21px, `8` 33px, `10`
+41px and `16` 66px, so `p-4` is 17px and `gap-2` 9px. A step already on the Order, like `3` (12px)
+or `6` (24px), keeps its value. Use a token class where one fits.
 
 ## Elevation and stacking
 
