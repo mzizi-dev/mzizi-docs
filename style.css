@@ -153,6 +153,32 @@ html {
   }
 }
 
+/* Content fills the space between the menu and the page's contents list
+ * (owner, 2026-12-22: "Why is content still half only"). The column is 959px,
+ * 7 x 137, for tables, code and cards. A line of text stops at mzizi.dev's
+ * 833px. Mintlify's own column is 688px. */
+:root {
+  --content-width: 959px;
+}
+
+#content > :is(span[data-as="p"], ul, ol, blockquote),
+[data-layout-item="page-header"] > :not(:has(h1)) {
+  max-width: 833px;
+}
+
+/* The logo at the size mzizi.dev draws it: the mark is 29px on a phone and 35px
+ * on a desktop, inside a lockup with a margin of its own. */
+:is([data-layout-item="topbar"], [data-layout-item="mobile-nav"]) .nav-logo {
+  height: 35px;
+  width: auto;
+}
+
+@media (min-width: 1024px) {
+  [data-layout-item="topbar"] .nav-logo {
+    height: 42px;
+  }
+}
+
 /* The mineral strip: seven equal bands down the left edge, as mzizi.dev's
  * `MineralStrip` draws it. Decoration only, so it takes no clicks. */
 body::before {
