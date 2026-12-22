@@ -22,9 +22,8 @@ if (!registry) {
 
 /**
  * The Lucide names these pages use, and the Mzizi glyph for each. Where Mzizi has no drawing of
- * the same thing, the nearest meaning is used. Mzizi has nothing near these, so they stay
- * Lucide's until it draws them: brain, chef-hat, cpu, dna, flask-conical, ruler, scale-balanced.
- * The github, apple and google marks are those companies' own.
+ * the same thing, the nearest meaning is used. The github, apple and google marks are those
+ * companies' own, and the only icons here that Mzizi does not draw.
  */
 const ICONS = {
   accessibility: "user",
@@ -35,23 +34,28 @@ const ICONS = {
   "book-open-check": "book-open",
   box: "package",
   braces: "code",
+  brain: "brain",
   cable: "link",
   "chart-area": "line-chart",
   "chart-column": "chart",
   "chart-line": "line-chart",
   "chart-pie": "pie-chart",
   check: "check",
+  "chef-hat": "chef-hat",
   "circle-check": "check-circle",
   "circle-dashed": "loader",
   "clipboard-list": "clipboard",
   code: "code",
   compass: "compass",
   component: "grid",
+  cpu: "cpu",
   database: "database",
+  dna: "dna",
   download: "download",
   eye: "eye",
   "file-text": "file",
   flag: "flag",
+  "flask-conical": "flask",
   gauge: "activity",
   "git-branch": "workflow",
   "git-pull-request": "workflow",
@@ -79,6 +83,8 @@ const ICONS = {
   play: "play",
   plug: "link",
   radar: "target",
+  ruler: "ruler",
+  "scale-balanced": "scale",
   scroll: "file",
   "scroll-text": "file",
   search: "search",

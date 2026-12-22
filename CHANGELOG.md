@@ -21,6 +21,13 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Changed — the last seven borrowed page icons are Mzizi's own (2026-12-22)
+
+Refs mzizi-dev/mzizi-registry#839.
+
+- **Icons:** the brain, chef's hat, chip, DNA, flask, ruler and scale on these pages are Mzizi's drawings. Only the GitHub, Apple and Google marks come from elsewhere.
+- **Icons page:** it says 212 glyphs; it said 205.
+
 ### Fixed — the cookie notice's buttons and links in notes (2026-12-22)
 
 Refs mzizi-dev/mzizi-registry#838.
