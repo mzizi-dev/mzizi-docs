@@ -190,11 +190,25 @@ html {
   text-decoration-color: currentcolor;
 }
 
-/* The cookie notice's buttons are pills too. */
-button[data-testid^="consent-"],
-[aria-label="We value your privacy"] button {
-  border-radius: 9999px;
-  min-height: var(--mz-control);
+/* A callout sets its links to the text's own colour, marked important, so this has
+ * to be important too. */
+#content .callout a {
+  color: var(--mz-cobalt) !important;
+  border-bottom-color: currentcolor !important;
+  text-decoration-color: currentcolor !important;
+}
+
+/* The cookie notice's buttons are pills too. The notice comes from the c15t
+ * library, which draws the corner from `--button-border-radius`, and Mintlify's
+ * own classes sit over that, so the corner is set in both places. */
+html:root {
+  --button-border-radius: 9999px !important;
+}
+
+html body button[data-testid*="consent"][data-testid$="-button"],
+html body [aria-label="We value your privacy"] button {
+  border-radius: 9999px !important;
+  min-height: var(--mz-control) !important;
 }
 
 /* The mineral strip: seven equal bands down the left edge, as mzizi.dev's

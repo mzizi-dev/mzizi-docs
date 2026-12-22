@@ -21,6 +21,13 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Fixed — the cookie notice's buttons and links in notes (2026-12-22)
+
+Refs mzizi-dev/mzizi-registry#838.
+
+- **The cookie notice's buttons** are drawn as pills. The rule added earlier today was overridden by Mintlify's own styles.
+- **Links inside a note, tip or warning** are cobalt, like the links in the rest of the page.
+
 ### Changed — language figures measured at v0.24.0, Mzizi's own icons, and mzizi.dev's link colour (2026-12-22)
 
 Refs mzizi-dev/mzizi-registry#838.
