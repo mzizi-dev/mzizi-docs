@@ -95,6 +95,32 @@ fields per step that `/v1/brand` does not serve yet:
   positive tracking on Caption (0.02em).
 - **Font features.** Code sets `tabular-nums`, so numbers line up in columns and tables.
 
+## Website headings
+
+A website is often read outdoors, on a phone in the sun, so it can take bigger headings than an
+app screen. From registry 4.55 and `@bundu/ui` 0.23, put `data-mzizi-headings="site"` on the
+`<html>` element and keep using the same classes (`text-h1`, `text-display`). It also works on
+one part of a page.
+
+```html
+<html lang="en" data-mzizi-headings="site">
+```
+
+| Step          | App, phone | Website, phone | App, desktop | Website, tablet and up |
+| ------------- | ---------- | -------------- | ------------ | ---------------------- |
+| Display       | 42px       | 39px           | 48px         | 57px                   |
+| Display Small | 35px       | 35px           | 41px         | 48px                   |
+| H1            | 35px       | 35px           | 33px         | 48px                   |
+| H2            | 28px       | 30px           | 24px         | 36px                   |
+| H3            | 23px       | 27px           | 21px         | 30px                   |
+| H4            | 21px       | 24px           | 18px         | 24px                   |
+| H5            | 17px       | 21px           | 17px         | 21px                   |
+| H6            | 17px       | 17px           | 17px         | 17px                   |
+
+Display is 39px on a phone, not 42, so that a long word still fits a screen 320px wide. Only
+headings change: body text, captions, controls and spacing stay the same. Don't set it on an app
+screen, where dense headings leave more room for the work.
+
 ## Serif or sans
 
 **Noto Serif** for page titles and hero headlines, brand-level messaging, and section headings
