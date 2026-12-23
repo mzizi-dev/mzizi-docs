@@ -166,6 +166,44 @@ html {
   max-width: 833px;
 }
 
+/* Headings take Mzizi's website sizes, as mzizi.dev draws them (owner, 2026-12-22:
+ * "Headings need to be a bit bigger outdoor readable", for sites only; registry
+ * 4.55.0, `data-mzizi-headings="site"`). First a phone, then 768px and up. The line
+ * heights are the registry's. A heading inside a card or a step keeps its size. */
+#page-title {
+  font-size: 35px;
+  line-height: 1.15;
+}
+
+#content > h2 {
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+#content > h3 {
+  font-size: 27px;
+  line-height: 1.25;
+}
+
+#content > h4 {
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+@media (min-width: 768px) {
+  #page-title {
+    font-size: 48px;
+  }
+
+  #content > h2 {
+    font-size: 36px;
+  }
+
+  #content > h3 {
+    font-size: 30px;
+  }
+}
+
 /* The logo at the size mzizi.dev draws it: the mark is 29px on a phone and 35px
  * on a desktop, inside a lockup with a margin of its own. */
 :is([data-layout-item="topbar"], [data-layout-item="mobile-nav"]) .nav-logo {
