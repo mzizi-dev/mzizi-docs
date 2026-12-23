@@ -23,7 +23,7 @@ entries move under it. Mintlify does not publish this file.
 
 ### Fixed — the Discover Standard example names Mukoko Circles with a capital (2026-12-23)
 
-- **Changed:** on the Discover Standard page, the Astro example's brand slot and home label read `Mukoko Circles` (were `mukoko circles`), as every brand wordmark takes an initial capital (owner, 2026-11-23). Matches mzizi-registry#862.
+- **Changed:** on the Discover Standard page, the Astro example's brand slot and home label read `Mukoko Circles` (were `mukoko circles`), as every brand wordmark takes an initial capital (owner, 2026-11-23). The registry's discover-shell contract example and doc comment got the same fix in mzizi-registry#862, merged on 2026-12-23.
 
 ### Changed — the last seven borrowed page icons are Mzizi's own (2026-12-22)
 
