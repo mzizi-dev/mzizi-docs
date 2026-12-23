@@ -27,7 +27,7 @@ Refs mzizi-dev/mzizi-registry#838.
 
 - **Typography:** a new section, Website headings, gives the bigger heading sizes a website turns on with `data-mzizi-headings="site"`, beside the app sizes.
 - **Every page:** the page title and the headings in the text take those sizes, as on mzizi.dev: the title is 48px on a desktop and 35px on a phone.
-- **Versions:** `@nyuchi/mzizi-skills` 0.30.0, `@nyuchi/mzizi-mcp` 0.31.0 and the Mzizi Roots crates 0.15.0.
+- **Versions:** `@nyuchi/mzizi-skills` 0.31.0, `@nyuchi/mzizi-mcp` 0.31.0 and the Mzizi Roots crates 0.15.0.
 - **Icons page:** the 212 glyphs are in registry release 4.55.
 
 ### Changed — the last seven borrowed page icons are Mzizi's own (2026-12-22)
