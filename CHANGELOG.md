@@ -25,6 +25,15 @@ entries move under it. Mintlify does not publish this file.
 
 - **Changed:** on the Discover Standard page, the Astro example's brand slot and home label read `Mukoko Circles` (were `mukoko circles`), as every brand wordmark takes an initial capital (owner, 2026-11-23). The registry's discover-shell contract example and doc comment got the same fix in mzizi-registry#862, merged on 2026-12-23.
 
+### Added — headings for websites, and registry 4.55 (2026-12-23)
+
+Refs mzizi-dev/mzizi-registry#838.
+
+- **Typography:** a new section, Website headings, gives the bigger heading sizes a website turns on with `data-mzizi-headings="site"`, beside the app sizes.
+- **Every page:** the page title and the headings in the text take those sizes, as on mzizi.dev: the title is 48px on a desktop and 35px on a phone.
+- **Versions:** `@nyuchi/mzizi-skills` 0.31.0, `@nyuchi/mzizi-mcp` 0.31.0 and the Mzizi Roots crates 0.15.0.
+- **Icons page:** the 212 glyphs are in registry release 4.55.
+
 ### Changed — the last seven borrowed page icons are Mzizi's own (2026-12-22)
 
 Refs mzizi-dev/mzizi-registry#839.
