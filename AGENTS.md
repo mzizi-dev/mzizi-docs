@@ -70,12 +70,14 @@ Facts that inherited prose often gets wrong:
   (`mzizi-dev/mzizi-api`, formerly `mzizi-api-gateway`, a **Rust** (`workers-rs`) Worker since 17 November 2026; a **Hono** Worker before that) and `mcp.mzizi.dev` bundle those files
   at build time from a pinned registry commit. Only `mzizi-console` uses Supabase.
 - **One MCP server**, at `mcp.mzizi.dev/mcp`. `mzizi.dev/mcp` is a 308 to it. It is free
-  as three tools (`mzizi_search`, `mzizi_execute`, `mzizi_feedback`). Sign-in is needed only for the
-  `fundi` operation and for filing an issue; an anonymous `tools/list` answered three tools on
-  17 November 2026. Its MCP Registry name is
+  as three tools (`mzizi_search`, `mzizi_execute`, `mzizi_feedback`). Sign-in (a free account) is
+  needed for `mzizi_feedback`, docs feedback included, and for the `fundi`,
+  `docs_query_docs_filesystem_mzizi` and `docs_submit_feedback` operations; `describe` lists them
+  (read 24 December 2026). Its MCP Registry name is
   `io.github.mzizi-dev/mzizi-mcp`.
 - **The CLI is free.** `mz add` is published from `@nyuchi/mzizi-cli` and
-  `cargo install mzizi-cli` (0.14.1 on 23 November 2026; the Rust CLI, whose spacing check is
+  `cargo install mzizi-cli` (0.16.0 on 24 December 2026; the Rust CLI in the public
+  `mzizi-dev/mzizi-cli`, whose spacing check is
   `mz floor`). 0.14.0's npm binaries were not executable, so pages say "0.14.1 or later".
 - **Twelve skills, in four categories.** `@nyuchi/mzizi-skills` 0.8.0 cut the bundle to five,
   `mzizi-language`, `mzizi-roots`, `mzizi-design`, `mzizi-backend` and `discoverability`, with
@@ -91,7 +93,7 @@ Facts that inherited prose often gets wrong:
 - **Mzizi's brand mineral is hematite**, a heritage tone, not one of the Seven African
   Minerals. It is the default `--primary` of the registry's `mzizi-tokens-globals.css`;
   `/v1/brand`'s semantic `--primary` is still tanzanite.
-- **The Roots crates are on crates.io**: fourteen crates at 0.8.0 (read on 17 November 2026),
+- **The Roots crates are on crates.io**: sixteen crates at 0.15.0 (read on 24 December 2026),
   installed with `cargo add mzizi-roots`.
 - **`nyuchi-*` components are `mzizi-*`**, and the old names 308 to the new ones.
 
