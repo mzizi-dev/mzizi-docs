@@ -21,6 +21,12 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Changed — tables that read on a phone (2026-12-24)
+
+Refs mzizi-dev/mzizi-registry#838.
+
+- **Kweli Address, Discover detail, Doctrine and Pilots:** the tables with a long last column have fewer columns. On a phone, that column started off the screen, so the rows looked empty. No fact changed.
+
 ### Fixed — every page checked against what is live, and the CLI's 0.16.0 (2026-12-24)
 
 Refs mzizi-dev/mzizi-registry#838. All 79 pages were compared with registry 4.55.0, the npm and crates.io packages, the MCP server's own `describe`, the published standards and the language at `v0.24.0`.
