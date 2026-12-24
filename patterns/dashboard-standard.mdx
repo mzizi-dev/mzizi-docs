@@ -11,16 +11,16 @@ same shell and the same components. Only the brand changes: its mineral colour a
 mark. In the owner's words, "the components should also be updated, same as the mzizi
 language — every component should have a contract."
 
-This page is the standard. The components are the 31 app components of
+This page is the standard. The components are the 35 app components of
 [`@bundu/ui`](https://www.npmjs.com/package/@bundu/ui) (`@bundu/ui/app/*`, pure Astro, no
 framework under them). Their contracts live in the registry, in
 [`mzizi-dev/mzizi-registry` `contracts/`](https://github.com/mzizi-dev/mzizi-registry/tree/main/contracts).
 
 <Note>
-  The standard is new. `@bundu/ui` 0.3.0 carries it, and npm serves an older
-  release until the owner publishes the next one. React (`.tsx`) and Rust
-  (`.rs`) builds exist for seven primitives only; the shell and page patterns
-  are Astro-only today ([coverage](#contracts)).
+  The standard is on npm: `@bundu/ui` has carried it since 0.3.0 (5 October
+  2026), and the newest release, 0.23.0, is built from registry 4.55. Every
+  component has an Astro and a React (`.tsx`) build. In Rust, only the badge
+  has one ([coverage](#contracts)).
 </Note>
 
 ## The reference
@@ -71,13 +71,14 @@ actions with the brand mineral (Nyuchi gold) instead of the deep text variant sh
 | Frame                  | `AppShell`                                                                 | A fixed 16.25rem sidebar (a 3.5rem icon rail when collapsed) and a main column that fills the rest of the viewport. No centred page container.                                                                                                   |
 | Sidebar head           | `WorkspaceSwitcher` + `BrandMark`                                          | The product's mark and wordmark over the current workspace or organisation. With nothing to switch to, it is a plain link home.                                                                                                                  |
 | Sidebar search         | `QuickSearch` → `CommandPalette`                                           | "Quick search…" with a ⌘K / Ctrl+K hint, opening a palette of every navigation item.                                                                                                                                                             |
-| Sidebar groups         | `SideNav`                                                                  | Quiet group labels (Overview, Identity & people, Content, Commerce, Platform…), one 32px row per item with an icon, nested items under a disclosure, the current item filled with the brand indicator. Descriptions are tooltips, never printed. |
+| Sidebar groups         | `SideNav`                                                                  | Quiet group labels (Overview, Identity & people, Content, Commerce, Platform…), one 33px row per item with an icon, nested items under a disclosure, the current item filled with the brand indicator. Descriptions are tooltips, never printed. |
 | Sidebar foot           | `AppShell`                                                                 | The collapse toggle.                                                                                                                                                                                                                             |
 | Top bar                | `TopBarAction`, `AccountMenu`                                              | A 48px bar: the menu button and the mark below 64rem, then actions ("Ask Nyuchi AI", "Support") and the account menu, right-aligned.                                                                                                             |
 | Page header            | `PageHeader`                                                               | Breadcrumbs, the page's one `<h1>` (20px), a "View docs" pill, one line of description, page actions.                                                                                                                                            |
 | Toolbar                | `Toolbar`, `ToolbarMenu`, or `FilterBar`                                   | Search and filters as a GET form, so every filtered view is a URL.                                                                                                                                                                               |
 | Stat tiles             | `StatTiles`, `StatTile`, `InfoTip`                                         | Headline figures as a description list. Trends in words ("Up 12.5% on the previous 30 days") with a short badge; a missing value reads "Not available", never 0.                                                                                 |
 | Content cards          | `Card`, `DataTable`, `DetailPanel`, `FormLayout` + `FormField`, `BarChart` | Tables become one card per row on phones; charts carry their figures in a real table.                                                                                                                                                            |
+| Account and money      | `PlanSummary`, `TierStatus`, `Money`, `ConfirmAction`                      | The plan an account is on, where it stands in the trust model, an amount formatted for a locale, and a destructive action that asks before it acts. Added in `@bundu/ui` 0.6.0.                                                                  |
 | Empty and other states | `EmptyState`, `StateMessage`, `Skeleton`, `Toast`                          | Empty, error, not configured, unavailable and loading, worded once; flash messages in a polite live region that waits to be dismissed.                                                                                                           |
 | Footer                 | `AppShell` `footerLinks`                                                   | Support, status, documentation, security, copyright.                                                                                                                                                                                             |
 
@@ -87,25 +88,24 @@ Dashboards are dense on a mouse and generous on touch. Every interactive control
 both heights, and its contract checks them. Every control needs a hit region of 45px on touch and 24px on a mouse. A button-like control is drawn
 at the heights below on a mouse, and its drawn box is the hit region. See [the Bundu floor](/foundations/bundu-floor).
 
-The table shows the drawn heights the contracts record. Contract rows that predate the floor
-are pinned in the registry as gaps until they move onto a size role: 38 rows across the app,
-Discover, site and `ui` components at registry 4.23.0 (19 of them app components, among them
-the side nav row, the command-palette result and search box, the toolbar search box, form-field
-input and select, and the pagination link). A new row under 45px on a coarse pointer, or 24px on a fine one, fails the registry's checks.
+The table shows the drawn heights the contracts record at registry 4.55. No row is under the
+floor any more: the registry used to pin the rows that predated it as gaps, and that list is now
+empty. A new row whose hit region is under 45px on a coarse pointer, or 24px on a fine one, fails
+the registry's checks.
 
-| Control                                                                      | Fine pointer          | Coarse pointer (touch)                       |
-| ---------------------------------------------------------------------------- | --------------------- | -------------------------------------------- |
-| Nav row, quick search, toolbar menu, top-bar action, account menu, page link | 32px                  | 44px                                         |
-| Button `md` / input / select                                                 | 36px                  | 48px                                         |
-| Button `sm`                                                                  | 32px                  | 44px                                         |
-| Command palette result                                                       | 36px                  | 44px                                         |
-| Top bar                                                                      | 48px                  | 48px                                         |
-| Text                                                                         | 14px (`text-body-sm`) | 17px (`text-body`; iOS never zooms an input) |
+| Control                                                                                 | Fine pointer          | Coarse pointer (touch)                       |
+| --------------------------------------------------------------------------------------- | --------------------- | -------------------------------------------- |
+| Nav row, quick search, toolbar search and menu, top-bar action, account menu, page link | 33px                  | 45px                                         |
+| Button `md` / input / select                                                            | 36px                  | 48px                                         |
+| Button `sm`                                                                             | 33px                  | 42px, inside a 45px hit region               |
+| Command palette result                                                                  | 36px                  | 45px                                         |
+| "View docs" pill, info tip                                                              | 28px                  | 45px                                         |
+| Top bar                                                                                 | 48px                  | 48px                                         |
+| Text                                                                                    | 14px (`text-body-sm`) | 17px (`text-body`; iOS never zooms an input) |
 
-Corners use the small radius, not the marketing pill. Three controls are under the touch hit
-region today and are recorded as gaps in their contracts: the sidebar collapse toggle
-(32px), the "View docs" pill (24px) and the info tip (32px). All three meet WCAG 2.2's 24px
-minimum, and none meets the Bundu floor on touch.
+App controls use the small radius, not the marketing pill; the "View docs" link is a pill. The
+sidebar collapse toggle, the "View docs" pill and the info tip used to be under the touch hit
+region. All three are 45px on touch now, so the whole shell meets the Bundu floor.
 
 ## Brand overlays
 
@@ -165,8 +165,7 @@ WCAG 2.2 criteria it is built to meet. Across the standard:
 - **Meaning is never colour alone.** Trends are written out; badges carry text; charts have
   a figures table.
 - **No timeouts.** Toasts wait to be dismissed (WCAG 2.2.3).
-- **Touch targets** with a 45px hit region on touch and 24px on a mouse, with the recorded gaps above
-  pinned until they move.
+- **Touch targets** with a 45px hit region on touch and 24px on a mouse, with no recorded gaps.
 
 ## Without JavaScript
 
@@ -200,7 +199,7 @@ contract states:
 contract
   slot is "side-nav"
   label is "Sections"
-  a "Home" min_height 32
+  a "Home" min_height 33
   when default shows a "News"
   when default shows summary "Content"
   when flat shows a "B"
@@ -209,20 +208,19 @@ end
 
 How each implementation is tested against its contract:
 
-| Implementation | Where                                                 | What runs                                                                                                                                                                                                        |
-| -------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Astro, all 31  | `mzizi-dev/packages-npm`, `src/app/contracts.test.ts` | Every component rendered in every state: each clause, check and density row, the brand-overlay rule, the no-JS rule, and props and slots against the `.astro` source. A clause the runner cannot evaluate fails. |
-| React `.tsx`   | `mzizi-dev/mzizi-registry`, `__tests__/contracts`     | The seven primitives that have one are rendered and must carry the contract's slot, and its variants or role.                                                                                                    |
-| Rust `.rs`     | the same, plus each crate's `tests/contract.rs`       | Five primitives (`badge`, `button`, `card`, `input`, `label`) must emit the same slot and variants.                                                                                                              |
+| Implementation       | Where                                                                                                     | What runs                                                                                                                                                                                                        |
+| -------------------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Astro, all 35        | `mzizi-dev/mzizi-registry`, `__tests__/astro`, then `mzizi-dev/packages-npm`, `src/app/contracts.test.ts` | Every component rendered in every state: each clause, check and density row, the brand-overlay rule, the no-JS rule, and props and slots against the `.astro` source. A clause the runner cannot evaluate fails. |
+| React `.tsx`, all 35 | `mzizi-dev/mzizi-registry`, `__tests__/contracts`                                                         | 34 are held to the whole contract by the same runner. The badge shares its slot and variants.                                                                                                                    |
+| Rust `.rs`           | the same, plus the crates' own `tests/contract.rs`                                                        | The badge must emit the same slot and variants.                                                                                                                                                                  |
 
 These are package test suites, not the language's `mz contract`: no component is written in
 Mzizi yet. The contract text uses the language's grammar so that it can be checked by `mz
 contract` once components are.
 
-The 24 shell and page patterns have no React or Rust build yet. That work is tracked in
-[mzizi-registry#397](https://github.com/mzizi-dev/mzizi-registry/issues/397) (an Astro
-target in the registry) and [#401](https://github.com/mzizi-dev/mzizi-registry/issues/401)
-(Rust ports); a port is done when it passes the same contract. The full coverage table is
+Rust ports of the rest are tracked in
+[mzizi-registry#401](https://github.com/mzizi-dev/mzizi-registry/issues/401); a port is done when
+it passes the same contract. The full coverage table is
 in [`contracts/README.md`](https://github.com/mzizi-dev/mzizi-registry/blob/main/contracts/README.md).
 
 ## How to adopt
@@ -232,8 +230,9 @@ in [`contracts/README.md`](https://github.com/mzizi-dev/mzizi-registry/blob/main
     ```bash
     pnpm add @bundu/ui
     ```
-    Use 0.3.0 or later once it is published. Astro 7 is the host; no framework integration is
-    needed for the app components.
+    Any release from 0.3.0 has the standard; take the newest for the sizes on this page. Astro 7 is
+    the host; no framework integration is needed for the app components. On React, install each
+    part from the registry instead, for example `mz add app-data-table --type tsx`.
   </Step>
   <Step title="Import the tokens and your brand's overlay">
     ```css

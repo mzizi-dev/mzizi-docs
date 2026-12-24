@@ -25,7 +25,7 @@ Mzizi's frontend architecture is a **DNA double helix**: two entwined backbones 
 | **rung**   | A base pair bridging both backbones, bound to no single strand |
 
 The model is served, not written down. `GET https://api.mzizi.dev/v1/architecture` returns the
-live set, and the tables below are a snapshot of it taken on 29 September 2026 — orientation,
+live set, and the tables below are a snapshot of it taken on 24 December 2026 — orientation,
 not the contract.
 
 ```bash
@@ -40,12 +40,12 @@ registry held at the time of the snapshot; read the endpoint for the current num
 | #   | `sub_label`  | Node                | Strand         | Covenant                                            | Components |
 | --- | ------------ | ------------------- | -------------- | --------------------------------------------------- | ---------- |
 | N1  | `tokens`     | Design tokens       | swappable      | Design decisions are data, not code.                | 20         |
-| N2  | `primitive`  | Primitives          | core-guarantee | A primitive does one thing well.                    | 371        |
-| N3  | `brand`      | Brand components    | shipped        | A brand component is a primitive with Ubuntu in it. | 68         |
-| N4  | `safety`     | Safety rails        | core-guarantee | Nothing harmful reaches the user.                   | 14         |
+| N2  | `primitive`  | Primitives          | core-guarantee | A primitive does one thing well.                    | 413        |
+| N3  | `brand`      | Brand components    | shipped        | A brand component is a primitive with Ubuntu in it. | 84         |
+| N4  | `safety`     | Safety rails        | core-guarantee | Nothing harmful reaches the user.                   | 25         |
 | N5  | `resilience` | Resilience patterns | core-guarantee | Failure in one part never breaks the whole.         | 14         |
-| N6  | `pages`      | Pages               | shipped        | A page is a composition, not an implementation.     | 52         |
-| N7  | `shell`      | Shell               | shipped        | The shell holds the product.                        | 16         |
+| N6  | `pages`      | Pages               | shipped        | A page is a composition, not an implementation.     | 95         |
+| N7  | `shell`      | Shell               | shipped        | The shell holds the product.                        | 25         |
 | N8  | `assurance`  | Assurance           | core-guarantee | What breaks is seen before users feel it.           | 14         |
 
 The node layout is visible on disk as well as over the API: registry components live under

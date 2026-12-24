@@ -87,6 +87,20 @@ All in the [`mzizi-dev`](https://github.com/mzizi-dev) org.
     _Live._
 
   </Card>
+  <Card title="mzizi-cli" icon="square-terminal" href="https://github.com/mzizi-dev/mzizi-cli">
+    **`mz`, the one Mzizi command line.** Rust. It installs components, checks the spacing floor and
+    carries the language's own commands. Published to npm and crates.io.
+
+    _Live. See [the CLI](/toolchain/cli)._
+
+  </Card>
+  <Card title="mzizi-plugin" icon="plug" href="https://github.com/mzizi-dev/mzizi-plugin">
+    **The agent plugins.** The public `mzizi` plugin (seven skills and the MCP server) and the
+    `mzizi-dev` plugin for work on Mzizi's own repositories.
+
+    _Live. See [the skills](/toolchain/skills#as-a-plugin)._
+
+  </Card>
   <Card title="mzizi-console" icon="layout-dashboard" href="https://github.com/mzizi-dev/mzizi-console">
     **`app.mzizi.dev`.** Astro, with Rust (WebAssembly) islands over the registry API today, behind
     AuthKit sign-in. It keeps no database of its own today. Decided, not built: one Rust Worker serving Astro's output, and Cloudflare D1 for any state it keeps. **Run under Nyuchi.**
@@ -97,7 +111,7 @@ All in the [`mzizi-dev`](https://github.com/mzizi-dev) org.
 </CardGroup>
 
 The org also holds a private tooling repository, `mzizi-dev/agent-tools`. It builds the MCP
-server (`mzizi-mcp`, at `mcp.mzizi.dev`), the CLI and the skills bundle, which are
+server (`mzizi-mcp`, at `mcp.mzizi.dev`) and the skills bundle, which are
 documented under [the toolchain](/toolchain/overview) by their published npm packages.
 `mzizi-roadmap` is archived; the plans live in
 [`design/ROADMAP.md`](https://github.com/mzizi-dev/mzizi/blob/main/design/ROADMAP.md).
@@ -134,7 +148,7 @@ Mukoko and the other projects sit inside it.
 
 For anything about Mzizi that is not a security report, write to
 [`support@bundu.org`](mailto:support@bundu.org): questions, the docs, the API, the MCP server,
-the CLI and the components. To report a problem with a docs page, you can also use `mzizi_feedback` with `target: "docs"` on [the MCP server](/toolchain/mcp), which needs no account.
+the CLI and the components. To report a problem with a docs page, you can also use `mzizi_feedback` with `target: "docs"` on [the MCP server](/toolchain/mcp), once you sign in with a free account.
 
 ### Reporting a security problem
 

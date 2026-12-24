@@ -22,14 +22,14 @@ CLI, the MCP server and `fundi` are its clients. It is not the Phase 0 benchmark
 
 ## What is in it
 
-| Tool                             | What it is                                                                                                                               | Where it comes from                                  | Cost              |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ----------------- |
-| [`mz`, the compiler](/compiler)  | `mz check --agent`, `mz fix`, `mz contract`, `mz outline`, `mz build`, `mz run`, `mz harness`, `mz hash`, `mz ir`                        | `mzizi-dev/mzizi`, built from source                 | Free, open source |
-| [The benchmark](/benchmark)      | `mzbench`, the scorer, the Dioxus, Leptos, React and `mzizi-be` arms, the probe crate, the kill-criterion driver, the pilot results      | `mzizi-dev/mzizi`, under `benchmarks/`               | Free, open source |
-| [The MCP server](/toolchain/mcp) | `mcp.mzizi.dev/mcp`: registry, tokens, doctrine, skills and the docs                                                                     | `@nyuchi/mzizi-mcp`                                  | Free, no sign-in  |
-| [The CLI](/toolchain/cli)        | `mz add`, `mz floor`, and `mz explore`, `plan` and `chat`                                                                                | `@nyuchi/mzizi-cli`                                  | Free, no gate     |
-| [The skills](/toolchain/skills)  | Twelve agent skills: the language, Mzizi Roots, the design system, backends, discoverability, and the two `dev` skills every agent loads | `@nyuchi/mzizi-skills`                               | Free              |
-| [The API](/platform/api-gateway) | `api.mzizi.dev/v1`: the registry over plain HTTP                                                                                         | `mzizi-dev/mzizi-api` (formerly `mzizi-api-gateway`) | Free, no sign-in  |
+| Tool                             | What it is                                                                                                                                                     | Where it comes from                                  | Cost                     |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ------------------------ |
+| [`mz`, the compiler](/compiler)  | `mz check --agent`, `mz fix`, `mz contract`, `mz outline`, `mz build`, `mz run`, `mz harness`, `mz hash`, `mz ir`                                              | `mzizi-dev/mzizi`, shipped in the CLI's `mz`         | Free, open source        |
+| [The benchmark](/benchmark)      | `mzbench`, the scorer, the Dioxus, Leptos, React and `mzizi-be` arms, the probe crate, the kill-criterion driver, the pilot results                            | `mzizi-dev/mzizi`, under `benchmarks/`               | Free, open source        |
+| [The MCP server](/toolchain/mcp) | `mcp.mzizi.dev/mcp`: registry, tokens, doctrine, skills and the docs                                                                                           | `@nyuchi/mzizi-mcp`                                  | Free, no sign-in to read |
+| [The CLI](/toolchain/cli)        | `mz add`, `mz floor`, and `mz explore`, `plan` and `chat`                                                                                                      | `@nyuchi/mzizi-cli`                                  | Free, no gate            |
+| [The skills](/toolchain/skills)  | Twelve agent skills: the language, Mzizi Roots, the design system, backends, architecture, discoverability, and the five `dev` skills for work on Mzizi itself | `@nyuchi/mzizi-skills`                               | Free                     |
+| [The API](/platform/api-gateway) | `api.mzizi.dev/v1`: the registry over plain HTTP                                                                                                               | `mzizi-dev/mzizi-api` (formerly `mzizi-api-gateway`) | Free, no sign-in         |
 
 `mz` implements the language, and the benchmark measures it against the best existing
 language for each kind of task. The rest put the language, its components and its docs
@@ -40,7 +40,7 @@ write for them.
 ## Free, until Fundi
 
 The owner decided on 29 September 2026 that **the MCP server and the CLI are free, with no
-gate.** Gating starts at **Fundi**, which ties into the console at `app.mzizi.dev`. The sign-in operations (the `fundi` operation, and filing an issue with `mzizi_feedback`, which files into the Fundi issue desk) need a signed-in console user. Everything else is served without auth.
+gate.** Gating starts at **Fundi**, which ties into the console at `app.mzizi.dev`. The `fundi` operation, and anything that writes or runs a command on the MCP server (`mzizi_feedback`, and two of the docs operations), need sign-in with a free account. Everything else is served without auth.
 
 On 17 November 2026 an anonymous `tools/list` on `mcp.mzizi.dev/mcp` returned three tools: `mzizi_search`, `mzizi_execute` and `mzizi_feedback`. Calling the `fundi` operation, or filing an issue, without sign-in answers with how to sign in.
 See [the MCP server](/toolchain/mcp).
@@ -54,6 +54,6 @@ is the console's. See [where data lives](/platform/data).
 
 ## Where the source is
 
-`mzizi-dev/mzizi` and `mzizi-dev/mzizi-api` (formerly `mzizi-api-gateway`) are public. The MCP server, the CLI and
-the skills bundle are built in a private tooling repository, `mzizi-dev/agent-tools`, so
-these docs link their published npm packages rather than their source.
+`mzizi-dev/mzizi`, `mzizi-dev/mzizi-cli` and `mzizi-dev/mzizi-api` (formerly `mzizi-api-gateway`)
+are public. The MCP server and the skills bundle are built in a private tooling repository,
+`mzizi-dev/agent-tools`, so these docs link their published npm packages rather than their source.

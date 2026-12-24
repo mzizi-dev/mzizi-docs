@@ -97,8 +97,8 @@ core of the [Agent Skills specification](https://agentskills.io/specification): 
 `when_to_use` at 1,536 characters; Cline, VS Code, OpenCode, Kiro and Zed state the 1,024 limit
 (Zed loads a longer one with a warning); Codex, Cursor, Antigravity and Devin Desktop state no
 limit. Claude.ai uploads and the Skills API reject any frontmatter key outside `name`,
-`description`, `license`, `compatibility`, `metadata` and `allowed-tools`, and the skills
-carried `user-invocable: true` until the next `@nyuchi/mzizi-skills` release removes it. Read
+`description`, `license`, `compatibility`, `metadata` and `allowed-tools`. The skills carried
+`user-invocable: true` up to `0.17.0`; every release since is clean. Read
 on 3 November 2026 from [Create custom skills](https://claude.com/docs/skills/how-to) and
 [Extend Claude with skills](https://code.claude.com/docs/en/skills).
 
@@ -123,7 +123,7 @@ the server from Anthropic's cloud, not from your device; `mcp.mzizi.dev` is publ
 You can also upload a skill: zip one skill folder (the folder itself at the top of the ZIP, its
 name matching `name` in `SKILL.md`) and add it under **Customize > Skills** (code execution
 must be on). Upload accepts only the portable frontmatter keys, so use `@nyuchi/mzizi-skills`
-from the release after `0.17.0`, which removes `user-invocable`.
+`0.18.0` or later, which carries only those.
 
 Checked on 3 November 2026 against [Get started with custom connectors using remote
 MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp),

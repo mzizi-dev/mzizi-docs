@@ -30,9 +30,10 @@ served over the public API at [`api.mzizi.dev`](/platform/api-gateway) and the
 
 Every primitive with a Rust sibling has a contract test in the registry asserting that the
 `.tsx` and the `.rs` agree on variants, `data-slot` names and classes. Where both exist,
-present the Rust one first. The components of the
-[Mzizi Dashboard Standard](/patterns/dashboard-standard) also carry a versioned JSON contract
-each, in the registry's `contracts/`: see [Component contracts](/registry/contracts).
+present the Rust one first. 79 components also carry a versioned JSON contract
+each, in the registry's `contracts/`, among them the whole of the
+[Dashboard Standard](/patterns/dashboard-standard) and the
+[Discover Standard](/patterns/discover-standard): see [Component contracts](/registry/contracts).
 
 The React build installs with the shadcn CLI, one command per component:
 
@@ -45,7 +46,7 @@ project as a file you own. See [consuming the registry](/registry/consuming).
 
 ## What it holds
 
-Read from `GET https://api.mzizi.dev/v1/ui` on 22 December 2026:
+Read from `GET https://api.mzizi.dev/v1/ui` on 24 December 2026:
 
 | Item type        | Count   | Installs to                            |
 | ---------------- | ------- | -------------------------------------- |

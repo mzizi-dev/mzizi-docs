@@ -21,6 +21,21 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Fixed — every page checked against what is live, and the CLI's 0.16.0 (2026-12-24)
+
+Refs mzizi-dev/mzizi-registry#838. All 79 pages were compared with registry 4.55.0, the npm and crates.io packages, the MCP server's own `describe`, the published standards and the language at `v0.24.0`.
+
+- **Dashboard Standard:** 35 components, not 31. `@bundu/ui` 0.3.0 and later are on npm (the page said to wait for them), every component has a React build, and the density table gives the live heights: 33px on a mouse and 45px on touch for rows and menus. No control is under the Bundu floor any more.
+- **Discover Standard:** the components are on npm since `@bundu/ui` 0.3.0, the React builds exist, and the links' real heights replace the note not to copy them.
+- **Component contracts:** 79 contracts in four families (`app/`, `discover/`, `site/`, `ui/`) and seven library contracts in `lib/`. The three hit-region gaps are closed.
+- **Kweli Address:** live on the API and in `@bundu/ui` 0.6.0 and later; its links are 45px on touch, not 44.
+- **The MCP server:** docs feedback and reading the docs' files need sign-in with a free account. The page, the toolchain overview and the ecosystem page said they did not.
+- **Mzizi Roots:** sixteen crates, not fourteen; `mzizi-resilience` and `mzizi-chaos-engine` were missing. The Astro Markdown renderer is on npm, and `/v1/rs/markdown-renderer` names `mzizi-roots`.
+- **The CLI:** the latest version is 0.16.0, with Homebrew among the ways to install it. The ecosystem page lists `mzizi-cli` and `mzizi-plugin`, and no longer says the CLI is built in a private repository.
+- **Server layers:** `@bundu/server` 0.2.0 is on npm.
+- **The Bundu floor:** the published standard is at 1.1.1, and the number rule links its own standard, the Bundu Order 5.1.0.
+- **Counts, sizes and dates:** the item types on the schema page, the components per node on the helix page, the API bundle's size, the page edge on the standards comparison (17 to 42px), and the read dates on the token and type pages.
+
 ### Fixed — the Discover Standard example names Mukoko Circles with a capital (2026-12-23)
 
 - **Changed:** on the Discover Standard page, the Astro example's brand slot and home label read `Mukoko Circles` (were `mukoko circles`), as every brand wordmark takes an initial capital (owner, 2026-11-23). The registry's discover-shell contract example and doc comment got the same fix in mzizi-registry#862, merged on 2026-12-23.
