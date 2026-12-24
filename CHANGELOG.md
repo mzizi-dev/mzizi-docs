@@ -21,6 +21,12 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Fixed — the Connect page names everything that needs sign-in (2026-12-24)
+
+Refs mzizi-dev/mzizi-registry#838.
+
+- **Connect:** docs reports and the docs file search (`docs_query_docs_filesystem_mzizi`) need sign-in with a free account. The page named only `fundi` and issue reports.
+
 ### Changed — tables that read on a phone (2026-12-24)
 
 Refs mzizi-dev/mzizi-registry#838.
