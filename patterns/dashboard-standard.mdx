@@ -88,7 +88,7 @@ Dashboards are dense on a mouse and generous on touch. Every interactive control
 both heights, and its contract checks them. Every control needs a hit region of 45px on touch and 24px on a mouse. A button-like control is drawn
 at the heights below on a mouse, and its drawn box is the hit region. See [the Bundu floor](/foundations/bundu-floor).
 
-The table shows the drawn heights the contracts record at registry 4.55. No row is under the
+The table shows the drawn heights the contracts record at registry 4.62. No row is under the
 floor any more: the registry used to pin the rows that predated it as gaps, and that list is now
 empty. A new row whose hit region is under 45px on a coarse pointer, or 24px on a fine one, fails
 the registry's checks.
@@ -122,16 +122,17 @@ The layout never varies by brand. A brand changes colour and mark, and nothing e
 The mineral is the brand's row in the ecosystem table (`get_tokens` (through `mzizi_execute`) with family
 `ecosystem`, or `GET https://api.mzizi.dev/v1/brand` `.ecosystem`):
 
-| Brand            | Mineral                    | Overlay                                   |
-| ---------------- | -------------------------- | ----------------------------------------- |
-| Nyuchi           | gold                       | `brand-nyuchi.css`, `accent="gold"`       |
-| Mukoko           | tanzanite                  | `brand-mukoko.css`, `accent="tanzanite"`  |
-| Bundu            | copper                     | `brand-bundu.css`, `accent="copper"`      |
-| Shamwari         | sodalite                   | `brand-shamwari.css`, `accent="sodalite"` |
-| Mzizi            | hematite (a heritage tone) | `brand-mzizi.css`                         |
-| Events, Campfire | malachite                  | `brand-events.css`, `brand-campfire.css`  |
-| lingo            | cobalt                     | `brand-lingo.css`                         |
-| bushtrade        | gold                       | `brand-bushtrade.css`                     |
+| Brand            | Mineral                    | Overlay                                    |
+| ---------------- | -------------------------- | ------------------------------------------ |
+| Nyuchi           | gold                       | `brand-nyuchi.css`, `accent="gold"`        |
+| Mukoko           | tanzanite                  | `brand-mukoko.css`, `accent="tanzanite"`   |
+| Bundu            | copper                     | `brand-bundu.css`, `accent="copper"`       |
+| Shamwari         | sodalite                   | `brand-shamwari.css`, `accent="sodalite"`  |
+| Mzizi            | hematite (a heritage tone) | `brand-mzizi.css`                          |
+| Events, Campfire | malachite                  | `brand-events.css`, `brand-campfire.css`   |
+| lingo            | cobalt                     | `brand-lingo.css`                          |
+| bushtrade        | gold                       | `brand-bushtrade.css`                      |
+| Bundu Family     | baobab (a heritage tone)   | None yet; the registry's stylesheet has it |
 
 The sub-app overlays shipped in
 [mzizi-dev/packages-npm#24](https://github.com/mzizi-dev/packages-npm/pull/24), with Mukoko

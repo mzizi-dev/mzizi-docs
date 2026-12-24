@@ -1,0 +1,74 @@
+---
+title: "Reading page"
+description: "One page shape for everything people read or fill in from top to bottom: guides, support, privacy and forms."
+sidebarTitle: "Reading page"
+icon: "book-open"
+---
+
+Help, privacy, installing and long forms are pages people reach when they need something. They
+deserve one title, one way back and lines short enough to read. `mzizi-reading-page` is that page,
+the same in every product. It came to the registry on 24 December 2026.
+
+## Install
+
+```bash
+npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-reading-page
+```
+
+The component carries structure and no styling. Copy its sheet,
+[`mzizi-reading-page.css`](https://github.com/mzizi-dev/mzizi-registry/blob/main/styles/pattern/mzizi-reading-page.css),
+into your project and load it once, in the global stylesheet. Without it the page is plain.
+
+```css
+@import "./mzizi-reading-page.css";
+```
+
+## A whole page
+
+```tsx
+import { MziziPageSection, MziziReadingPage } from "@/components/ui/mzizi-reading-page"
+
+export function SupportPage() {
+  return (
+    <MziziReadingPage
+      title="Support"
+      intro="Most questions are answered here. If yours isn't, write to us."
+      back={{ label: "Home", href: "/" }}
+      header={<Header />}
+      nav={<Menu />}
+    >
+      <MziziPageSection title="I can't sign in">
+        <p>Check the email address first, then ask for a new code.</p>
+      </MziziPageSection>
+    </MziziReadingPage>
+  )
+}
+```
+
+`header` and `nav` take the product's own header and phone menu. The page leaves room for a floating
+menu at its foot.
+
+## Inside a shell
+
+When the [product shell](/patterns/product-shell) is already around the page, use `MziziPageBody`
+alone. It has the title, the way back and the reading width, and no second `main`.
+
+```tsx
+<DashboardLayout {...shell}>
+  <MziziPageBody title="Privacy" back={{ label: "Settings", onSelect: goBack }}>
+    …
+  </MziziPageBody>
+</DashboardLayout>
+```
+
+## Choices
+
+| Prop      | What it does                                                                    |
+| --------- | ------------------------------------------------------------------------------- |
+| `back`    | A link with `href`, or an action with `onSelect`. Name the page it goes back to |
+| `intro`   | One or two lines under the title                                                |
+| `spacing` | `sections` for text, which is the default, or `cards` to set cards closer       |
+| `screen`  | `tv` for text that is read from a sofa. See [Television](/patterns/television)  |
+
+Each page has one `h1`, and each `MziziPageSection` is named by its own heading, so a screen reader
+can move from section to section.
