@@ -1,6 +1,6 @@
 ---
 title: "The DNA double helix"
-description: "The frontend architecture the Mzizi registry serves — eight nodes on two backbones, six strands, and four cross-cutting rungs. No axes, no layers, no 3D."
+description: "The frontend architecture the Mzizi registry serves — eight nodes on two backbones, six strands, and five cross-cutting rungs. No axes, no layers, no 3D."
 sidebarTitle: "The helix"
 icon: "dna"
 ---
@@ -40,12 +40,12 @@ registry held at the time of the snapshot; read the endpoint for the current num
 | #   | `sub_label`  | Node                | Strand         | Covenant                                            | Components |
 | --- | ------------ | ------------------- | -------------- | --------------------------------------------------- | ---------- |
 | N1  | `tokens`     | Design tokens       | swappable      | Design decisions are data, not code.                | 20         |
-| N2  | `primitive`  | Primitives          | core-guarantee | A primitive does one thing well.                    | 413        |
-| N3  | `brand`      | Brand components    | shipped        | A brand component is a primitive with Ubuntu in it. | 84         |
+| N2  | `primitive`  | Primitives          | core-guarantee | A primitive does one thing well.                    | 414        |
+| N3  | `brand`      | Brand components    | shipped        | A brand component is a primitive with Ubuntu in it. | 80         |
 | N4  | `safety`     | Safety rails        | core-guarantee | Nothing harmful reaches the user.                   | 25         |
 | N5  | `resilience` | Resilience patterns | core-guarantee | Failure in one part never breaks the whole.         | 14         |
-| N6  | `pages`      | Pages               | shipped        | A page is a composition, not an implementation.     | 95         |
-| N7  | `shell`      | Shell               | shipped        | The shell holds the product.                        | 25         |
+| N6  | `pages`      | Pages               | shipped        | A page is a composition, not an implementation.     | 94         |
+| N7  | `shell`      | Shell               | shipped        | The shell holds the product.                        | 26         |
 | N8  | `assurance`  | Assurance           | core-guarantee | What breaks is seen before users feel it.           | 14         |
 
 The node layout is visible on disk as well as over the API: registry components live under
@@ -54,7 +54,7 @@ The node layout is visible on disk as well as over the API: registry components 
 
 ## The rungs
 
-Four. A rung bridges both backbones and belongs to no strand, so `strand` is `null` on every
+Five. A rung bridges both backbones and belongs to no strand, so `strand` is `null` on every
 one of them.
 
 | #   | `sub_label`     | Rung          | Covenant                                                                                           |
@@ -63,12 +63,15 @@ one of them.
 | N10 | `documentation` | Documentation | Every document lives here — documents, instructions, docs, documentation. One rung, no exceptions. |
 | N11 | `discovery`     | Discovery     | If the machine can't see it, it doesn't exist.                                                     |
 | N12 | `skills`        | Skills        | What the system knows how to do is teachable, not tribal.                                          |
+| N13 | `identity`      | Identity      | A person is the same person in every app, and what others see is theirs to choose.                 |
 
 N9 is the self-healing rung: it consumes N8 assurance signals and remediates the root cause.
 N10 is the single home for anything document-shaped. N11 is the machine-facing surface —
 preview images, structured data, `llms.txt`, `robots`, agent-readiness — and a page with no
 preview image fails N11 the way an unvalidated input fails N4. N12 holds agent skills,
-authored in git and generated into the registry at build time.
+authored in git and generated into the registry at build time. N13 holds what is a person's own:
+their profile, their settings and the rules for who can see them, the same in every product. See
+[Profile and settings](/patterns/profile-and-settings).
 
 ## The strands
 
@@ -89,13 +92,13 @@ icons and framework, and inherit everything else unchanged.
 
 ## Node numbers are labels, not a sequence
 
-`N9` is not "above" `N8`, and `N12` is not the top. The numbers are stable identifiers and
+`N9` is not "above" `N8`, and `N13` is not the top. The numbers are stable identifiers and
 nothing more. Two consequences follow:
 
 - **Nothing consumes the model in numeric order.** A node reads from the strand below it _on
   the same backbone_; a rung bridges both and is never imported by a node.
-- **The node set is not capped.** More nodes and rungs get added — N12 is itself newer than
-  much of the prose written about this model. Any code, prompt, schema or sentence that
+- **The node set is not capped.** More nodes and rungs get added — N13 arrived on 24 December 2026,
+  after much of the prose written about this model. Any code, prompt, schema or sentence that
   hardcodes an upper bound is wrong the moment the next one lands. Read the endpoint instead.
 
 ## Rules that follow from the shape

@@ -64,7 +64,7 @@ Facts that inherited prose often gets wrong:
 
 - **Seven African Minerals in a palette of 21 colour families.** Cobalt, tanzanite,
   malachite, gold, terracotta, sodalite, copper; plus seven heritage and seven experimental.
-- **The DNA helix, not axes or layers.** Eight nodes, six strands, four rungs.
+- **The DNA helix, not axes or layers.** Eight nodes, six strands, five rungs.
   `/v1/architecture/frontend/axes` and `/layers` answer **410 Gone**, deliberately.
 - **No database outside the console.** The registry is files; `api.mzizi.dev`
   (`mzizi-dev/mzizi-api`, formerly `mzizi-api-gateway`, a **Rust** (`workers-rs`) Worker since 17 November 2026; a **Hono** Worker before that) and `mcp.mzizi.dev` bundle those files
@@ -93,7 +93,7 @@ Facts that inherited prose often gets wrong:
 - **Mzizi's brand mineral is hematite**, a heritage tone, not one of the Seven African
   Minerals. It is the default `--primary` of the registry's `mzizi-tokens-globals.css`;
   `/v1/brand`'s semantic `--primary` is still tanzanite.
-- **The Roots crates are on crates.io**: sixteen crates at 0.15.0 (read on 24 December 2026),
+- **The Roots crates are on crates.io**: sixteen crates at 0.19.0 (read on 24 December 2026),
   installed with `cargo add mzizi-roots`.
 - **`nyuchi-*` components are `mzizi-*`**, and the old names 308 to the new ones.
 

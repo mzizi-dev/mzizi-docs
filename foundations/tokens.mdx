@@ -54,14 +54,15 @@ dark — for hover states, selected rows and soft highlights.
 Each brand in the Bundu ecosystem has a brand mineral, listed in the `ecosystem` array of
 `GET /v1/brand`. It sets that brand's `--primary`. Read on 24 December 2026:
 
-| Brand    | Brand mineral | Family           |
-| -------- | ------------- | ---------------- |
-| Mzizi    | Hematite      | Heritage         |
-| Bundu    | Copper        | African Minerals |
-| Nyuchi   | Gold          | African Minerals |
-| Mukoko   | Tanzanite     | African Minerals |
-| Shamwari | Sodalite      | African Minerals |
-| Events   | Malachite     | African Minerals |
+| Brand        | Brand mineral | Family           |
+| ------------ | ------------- | ---------------- |
+| Mzizi        | Hematite      | Heritage         |
+| Bundu        | Copper        | African Minerals |
+| Nyuchi       | Gold          | African Minerals |
+| Mukoko       | Tanzanite     | African Minerals |
+| Shamwari     | Sodalite      | African Minerals |
+| Events       | Malachite     | African Minerals |
+| Bundu Family | Baobab        | Heritage         |
 
 The Mukoko mini-apps and the other brands carry their own rows in the same array. Each row
 has an `adopterType`; every row in the registry's source is `ecosystem_brand`, a brand that picks
@@ -71,6 +72,10 @@ primary and icons) and keeps the `core-guarantee` nodes unchanged; see
 [the helix](/architecture/overview). `events` is
 Mukoko Events: the row was `nhimbe` until the brand was retired on 4 October 2026, and canon
 keeps `nhimbe` as a deprecated alias of it.
+
+**Bundu Family is baobab**, a heritage tone, by the owner's decision of 24 December 2026. Set
+`data-brand="bundu-family"` and buttons and text take its readable tone: `#4E342E` in light mode and
+`#D9CFCC` in dark.
 
 **Mzizi's brand mineral is hematite**, by the owner's decision of 30 September 2026. Hematite
 is one of the seven heritage tones, not one of the Seven African Minerals: `--color-hematite`,
@@ -100,13 +105,13 @@ light mode, which already clears the bar, and `#C9D2D7` in dark mode.
 ## Semantic colours
 
 Components reference semantic names, never minerals directly. Fourteen are published; these
-are the ones components reach for most. The `--primary` value here is the one `/v1/brand`
-publishes, tanzanite; the stylesheet sets it per brand, as [brand minerals](#brand-minerals)
-describes.
+are the ones components reach for most. The `--primary` and `--ring` values here are the ones `/v1/brand`
+publishes, ink, from registry 4.56. The stylesheet sets both for the brand you choose: the brand's
+own colour for `--primary`, as [brand minerals](#brand-minerals) describes, and cobalt for `--ring`.
 
 | Token       | Light     | Dark      | Meaning                                             |
 | ----------- | --------- | --------- | --------------------------------------------------- |
-| `--primary` | `#4B0082` | `#B388FF` | Primary brand action — tanzanite in `/v1/brand`     |
+| `--primary` | `#141413` | `#F5F5F4` | Primary action — ink in `/v1/brand`                 |
 | `--success` | `#004D40` | `#64FFDA` | Success, positive actions                           |
 | `--warning` | `#7A5C00` | `#FFD866` | Caution                                             |
 | `--error`   | `#B3261E` | `#F2B8B5` | Errors, destructive actions                         |
@@ -115,7 +120,7 @@ describes.
 | `--syncing` | `#1C5962` | `#36ABBA` | In-progress sync, pending                           |
 | `--offline` | `#674C32` | `#BA9570` | Offline, disconnected                               |
 | `--border`  | `#E7E5E0` | `#2A2927` | Cards, inputs, dividers — warm stone, not cool grey |
-| `--ring`    | `#0047AB` | `#00B0FF` | Focus ring — cobalt, 2px with 2px offset            |
+| `--ring`    | `#141413` | `#F5F5F4` | Focus ring — ink in `/v1/brand`                     |
 
 ### The `--status-*` aliases
 

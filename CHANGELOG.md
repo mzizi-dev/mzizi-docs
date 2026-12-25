@@ -21,6 +21,27 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Added — the product shell, reading page, profile and settings, and television pages (2026-12-25)
+
+Refs mzizi-dev/mzizi-registry#838. Registry 4.56 to 4.62 gave every product one header, one phone menu and one Profile and Settings page, and no page here showed how to use them.
+
+- **[Product shell](/patterns/product-shell):** the header, the sidebar, the floating phone menu and the layout that holds them, with a page to copy.
+- **[Reading page](/patterns/reading-page):** one page shape for guides, support, privacy and forms.
+- **[Profile and settings](/patterns/profile-and-settings):** N13 identity: the card, the tabs, the parts, and the rules for who can see a profile.
+- **[Television](/patterns/television):** the menu, settings and focus for a remote.
+- **Icons:** the page icons `circle-user` and `monitor` are Mzizi's own.
+
+### Changed — the docs follow registry 4.62 (2026-12-25)
+
+Refs mzizi-dev/mzizi-registry#838.
+
+- **The helix:** five rungs, with N13 identity, and the new number of components in each node. The placing guide says where a person's own pages go.
+- **Counts:** 706 items in the registry (was 698), with a fourth hook, and 247 of Mzizi's own icons (was 212). The semantic icons gain an Economy group.
+- **Tokens:** `/v1/brand` publishes ink for `--primary` and `--ring`, not tanzanite and cobalt. Bundu Family joins the brands, in baobab.
+- **Mzizi Roots:** the crates are at 0.19.0, and the page says what each release since 0.15.0 carried.
+- **Skills and the MCP server:** 0.32.0.
+- **Mobile-first:** the phone menu places itself, so the example no longer wraps it in a fixed box, and each item has its `id`.
+
 ### Fixed — the Connect page names everything that needs sign-in (2026-12-24)
 
 Refs mzizi-dev/mzizi-registry#838.

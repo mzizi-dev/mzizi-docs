@@ -1,0 +1,126 @@
+---
+title: "Product shell"
+description: "The header, sidebar and phone menu around every signed-in product, so people find their way in one app because they know another."
+sidebarTitle: "Product shell"
+icon: "layout-dashboard"
+---
+
+Someone who knows one product in the ecosystem already knows the next. The header, the sidebar and
+the phone menu look and behave the same everywhere. A product brings its own name, mark, colour and
+sections, and nothing else changes.
+
+These components came to the registry in 4.56 to 4.62, on 24 December 2026. They are part of
+[the React build](/registry/overview#two-builds-of-the-same-components). In Rust, only the phone
+menu has a build, in [`mzizi-shell`](/roots/overview).
+
+## The parts
+
+| Component                                                                       | What people see                                                                     |
+| ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| [`mzizi-header`](https://mzizi.dev/components/mzizi-header)                     | The mark and name, the sections, and one group of icons that is always in one place |
+| [`mzizi-bottom-nav`](https://mzizi.dev/components/mzizi-bottom-nav)             | The main menu on a phone: a pill that floats above the foot of the screen           |
+| [`mzizi-sidebar`](https://mzizi.dev/components/mzizi-sidebar)                   | Everything the product holds, in named groups                                       |
+| [`mzizi-dashboard-layout`](https://mzizi.dev/components/mzizi-dashboard-layout) | All of the above around a page                                                      |
+| [`app-brand-mark`](https://mzizi.dev/components/app-brand-mark)                 | The brand's own mark beside the name                                                |
+
+## Install
+
+```bash
+npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-dashboard-layout
+```
+
+This brings the header, the sidebar, the menu and the brand mark with it. The marks are image files:
+copy the registry's
+[`assets/` folder](https://github.com/mzizi-dev/mzizi-registry/tree/main/components/registry/assets)
+to sit beside `app-brand-mark.tsx`.
+
+## Put a page in the shell
+
+```tsx
+import { DashboardLayout } from "@/components/ui/mzizi-dashboard-layout"
+import { Calendar, Home, Plus, Ticket, User } from "@/lib/icons"
+
+export function Shell({ children }) {
+  return (
+    <DashboardLayout
+      appName="Mukoko Events"
+      brand="mukoko"
+      sidebarSections={[
+        {
+          label: "Discover",
+          items: [
+            { label: "Home", href: "/", icon: Home },
+            { label: "Events", href: "/events", icon: Calendar, badge: 7 },
+          ],
+        },
+      ]}
+      navItems={[
+        { label: "Events", href: "/events" },
+        { label: "Venues", href: "/venues" },
+      ]}
+      icons={{
+        search: { href: "/search" },
+        action: { icon: Plus, label: "Create an event", href: "/create" },
+        profile: { href: "/profile", unread: 3 },
+      }}
+      bottomNav={[
+        { id: "home", label: "Home", href: "/", icon: Home },
+        { id: "events", label: "Events", href: "/events", icon: Calendar },
+        { id: "tickets", label: "Tickets", href: "/tickets", icon: Ticket },
+        { id: "profile", label: "Profile", href: "/profile", icon: User },
+      ]}
+    >
+      {children}
+    </DashboardLayout>
+  )
+}
+```
+
+The layout holds the page's one `main` landmark, and `#main-content` inside it for a skip link. Don't
+add another `main`.
+
+## The header
+
+- **The icon group never changes order.** Search comes first, then the one thing this product does,
+  then the profile. The product chooses only the middle one, through `icons.action`.
+- **The unread count sits on the profile button**, and a screen reader hears it with the button's
+  name.
+- **The mineral strip** runs down the page's left edge.
+- It is 63px tall on a phone and 70px from a tablet up. Once the page scrolls, it takes the page's
+  own surface.
+- Set `showBack` and `onBack` for a page that belongs to another one.
+
+## The phone menu
+
+- Five items at most. The names stay on one line, down to a screen 320px wide.
+- Give the one thing people create `isFab`, and it becomes the button in the middle.
+- The menu floats by default: 70px tall, 17px in from the sides and 21px off the bottom, clear of the
+  phone's home bar. `variant="docked"` draws a full-width bar.
+- From a tablet up the sidebar takes over. `hideFrom` moves that point.
+- When you use the menu without the layout, give the page `BOTTOM_NAV_CLEARANCE`, so that its last
+  row is never behind the menu.
+
+```tsx
+import { BOTTOM_NAV_CLEARANCE, MziziBottomNav } from "@/components/ui/mzizi-bottom-nav"
+
+;<main className={BOTTOM_NAV_CLEARANCE}>{children}</main>
+```
+
+## The sidebar
+
+It stands beside the page by default. Set `sidebar="over"` on the layout for a page that needs its
+full width, such as a map: the sidebar then slides over the page at every size.
+
+## Whose mark it carries
+
+`brand` takes `nyuchi`, `mukoko`, `kweli`, `bundu` or `bundu-family`. A product with a mark of its own
+passes it as `logo`, 28px square.
+
+## Which shell to use
+
+| You are building                                | Use                                                              |
+| ----------------------------------------------- | ---------------------------------------------------------------- |
+| A signed-in product in React                    | This page                                                        |
+| An admin or operator console                    | The [Dashboard Standard](/patterns/dashboard-standard), in Astro |
+| Public pages where people look for things to do | The [Discover Standard](/patterns/discover-standard)             |
+| An app for a television                         | [Television](/patterns/television)                               |

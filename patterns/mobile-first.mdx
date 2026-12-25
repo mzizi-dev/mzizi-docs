@@ -22,19 +22,20 @@ Put app-level navigation in the thumb zone on mobile, and in a sidebar on deskto
 
 ```tsx
 <div className="hidden md:block">
-  <MziziSidebar />
+  <MziziSidebar sections={sections} />
 </div>
-<div className="fixed inset-x-0 bottom-0 md:hidden">
-  <MziziBottomNav
-    items={[
-      { label: "Home", href: "/", icon: Home },
-      { label: "Search", href: "/search", icon: Search },
-      { label: "Events", href: "/events", icon: Calendar },
-      { label: "Profile", href: "/profile", icon: User },
-    ]}
-  />
-</div>
+<MziziBottomNav
+  items={[
+    { id: "home", label: "Home", href: "/", icon: Home },
+    { id: "search", label: "Search", href: "/search", icon: Search },
+    { id: "events", label: "Events", href: "/events", icon: Calendar },
+    { id: "profile", label: "Profile", href: "/profile", icon: User },
+  ]}
+/>
 ```
+
+The menu places itself, floats above the foot of the screen, and gives way to the sidebar from a
+tablet up. [The product shell](/patterns/product-shell) puts both around a page for you.
 
 Four or five items maximum. Beyond that the targets get too small, which defeats the reason
 for putting them there.

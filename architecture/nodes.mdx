@@ -57,14 +57,20 @@ DID and chain gates; the post-quantum crypto gate; the offline gate.
 
 **Is it navigation, routing or app lifecycle?** → **N7 shell**
 
+**Is it a person's own — their profile, their settings, their name or who can see them?** → **N13
+identity**
+
+N13 is a rung, and the one rung that holds components. An app never draws its own profile or settings
+page: it uses [these](/patterns/profile-and-settings).
+
 **Is it monitoring, testing, observability or conformity validation?** → **N8 assurance**
 
 Live examples: `mzizi-a11y-audit`, `mzizi-conformity-check`, `mzizi-api-probe`,
 `mzizi-alert-engine`, `mzizi-chaos`. The shape is a TypeScript module exporting typed
 functions plus a React hook for continuous monitoring.
 
-**None of the above?** It is probably a rung, not a node — and rungs are not components you
-place in an application. Self-healing is N9, prose is N10, machine-facing metadata is N11,
+**None of the above?** It is probably one of the other rungs, not a node — and those are not components
+you place in an application. Self-healing is N9, prose is N10, machine-facing metadata is N11,
 agent skills are N12. See [the helix](/architecture/overview).
 
 ## Where source lives
