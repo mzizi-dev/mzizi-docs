@@ -10,7 +10,9 @@ the phone menu look and behave the same everywhere. A product brings its own nam
 sections, and nothing else changes.
 
 These components came to the registry in 4.56 to 4.62, on 24 December 2026. They are part of
-[the React build](/registry/overview#two-builds-of-the-same-components). In Rust, only the phone
+[the React build](/registry/overview#two-builds-of-the-same-components). A site with no React gets the
+header and the phone menu from [`@bundu/ui`](https://www.npmjs.com/package/@bundu/ui) 1.0.0 or later,
+as `@bundu/ui/app/Header.astro` and `@bundu/ui/app/BottomNav.astro`. In Rust, only the phone
 menu has a build, in [`mzizi-shell`](/roots/overview).
 
 ## The parts

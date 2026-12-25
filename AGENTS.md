@@ -76,7 +76,7 @@ Facts that inherited prose often gets wrong:
   (read 24 December 2026). Its MCP Registry name is
   `io.github.mzizi-dev/mzizi-mcp`.
 - **The CLI is free.** `mz add` is published from `@nyuchi/mzizi-cli` and
-  `cargo install mzizi-cli` (0.16.0 on 24 December 2026; the Rust CLI in the public
+  `cargo install mzizi-cli` (0.17.0 on 25 December 2026; the Rust CLI in the public
   `mzizi-dev/mzizi-cli`, whose spacing check is
   `mz floor`). 0.14.0's npm binaries were not executable, so pages say "0.14.1 or later".
 - **Twelve skills, in four categories.** `@nyuchi/mzizi-skills` 0.8.0 cut the bundle to five,
@@ -93,7 +93,7 @@ Facts that inherited prose often gets wrong:
 - **Mzizi's brand mineral is hematite**, a heritage tone, not one of the Seven African
   Minerals. It is the default `--primary` of the registry's `mzizi-tokens-globals.css`;
   `/v1/brand`'s semantic `--primary` is still tanzanite.
-- **The Roots crates are on crates.io**: sixteen crates at 0.19.0 (read on 24 December 2026),
+- **The Roots crates are on crates.io**: sixteen crates at 0.20.0 (read on 25 December 2026),
   installed with `cargo add mzizi-roots`.
 - **`nyuchi-*` components are `mzizi-*`**, and the old names 308 to the new ones.
 
