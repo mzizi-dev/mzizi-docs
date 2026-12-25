@@ -18,7 +18,7 @@ menu has a build, in [`mzizi-shell`](/roots/overview).
 | Component                                                                       | What people see                                                                     |
 | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | [`mzizi-header`](https://mzizi.dev/components/mzizi-header)                     | The mark and name, the sections, and one group of icons that is always in one place |
-| [`mzizi-bottom-nav`](https://mzizi.dev/components/mzizi-bottom-nav)             | The main menu on a phone: a pill that floats above the foot of the screen           |
+| [`mzizi-bottom-nav`](https://mzizi.dev/components/mzizi-bottom-nav)             | The main menu on a phone: four places in a pill, a fifth as a round button beside it |
 | [`mzizi-sidebar`](https://mzizi.dev/components/mzizi-sidebar)                   | Everything the product holds, in named groups                                       |
 | [`mzizi-dashboard-layout`](https://mzizi.dev/components/mzizi-dashboard-layout) | All of the above around a page                                                      |
 | [`app-brand-mark`](https://mzizi.dev/components/app-brand-mark)                 | The brand's own mark beside the name                                                |
@@ -92,10 +92,15 @@ add another `main`.
 
 ## The phone menu
 
-- Five items at most. The names stay on one line, down to a screen 320px wide.
-- Give the one thing people create `isFab`, and it becomes the button in the middle.
-- The menu floats by default: 70px tall, 17px in from the sides and 21px off the bottom, clear of the
-  phone's home bar. `variant="docked"` draws a full-width bar.
+- Four places sit in the pill, in equal slots; the current one fills its slot. A fifth place is its own
+  round button to the pill's right, showing its icon only, with its name kept for screen readers.
+  Five places at most. The names stay on one line, down to a screen 320px wide: a long name, such as
+  "My events", widens its own slot a little and the others give way.
+- Give the one thing people create `isFab`, and it becomes the button in the middle; then every place
+  stays in the pill.
+- The menu floats by default: 62px tall, 18px in from the sides (8px under 360px) and 16px off the
+  bottom, on a solid strip in the page's own colour, so no row shows through or beside it.
+  `variant="docked"` draws a full-width bar.
 - From a tablet up the sidebar takes over. `hideFrom` moves that point.
 - When you use the menu without the layout, give the page `BOTTOM_NAV_CLEARANCE`, so that its last
   row is never behind the menu.
