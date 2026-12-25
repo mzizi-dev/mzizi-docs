@@ -21,6 +21,13 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Fixed — which version each copy of the skills serves (2026-12-25)
+
+Refs mzizi-dev/mzizi-registry#838.
+
+- **Skills:** npm and the MCP server serve 0.32.0. The API still serves 0.31.0 until the next registry release.
+- **Tokens:** the values are from brand version 4.2.0.
+
 ### Changed — the helix tables read on a phone (2026-12-25)
 
 Refs mzizi-dev/mzizi-registry#838.
