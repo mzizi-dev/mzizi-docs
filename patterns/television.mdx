@@ -36,14 +36,18 @@ and
 ```tsx
 import { MziziTvNav } from "@/components/ui/mzizi-tv-nav"
 
-;<MziziTvNav
-  items={mainSections}
-  sidebarItems={everything}
-  activeId="weather"
-  paused={settingsOpen}
->
-  {screen}
-</MziziTvNav>
+export function TvApp({ screen, settingsOpen }) {
+  return (
+    <MziziTvNav
+      items={mainSections}
+      sidebarItems={everything}
+      activeId="weather"
+      paused={settingsOpen}
+    >
+      {screen}
+    </MziziTvNav>
+  )
+}
 ```
 
 - **Five sections at most** in the bar, the same ones as on the phone. Left past its first item opens

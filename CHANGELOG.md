@@ -21,6 +21,13 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Changed — the helix tables read on a phone (2026-12-25)
+
+Refs mzizi-dev/mzizi-registry#838.
+
+- **The helix:** the node and rung tables have fewer columns, so that each covenant shows on a phone. On a phone the covenant started off the screen. No fact changed.
+- **Product shell and Television:** two code samples are whole components that you can paste.
+
 ### Added — the product shell, reading page, profile and settings, and television pages (2026-12-25)
 
 Refs mzizi-dev/mzizi-registry#838. Registry 4.56 to 4.62 gave every product one header, one phone menu and one Profile and Settings page, and no page here showed how to use them.
