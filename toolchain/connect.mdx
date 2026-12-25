@@ -232,6 +232,14 @@ authentication, review the warning, and select **Create as a plugin**. Install i
 conversation, and type `@` to pick it. Account and workspace policies decide whether you can
 add a custom server. Skills arrive over MCP.
 
+If you connect with sign-in and it stops:
+
+- **"Unknown client_id" (`invalid_client`):** the server no longer has ChatGPT's registration. Remove
+  Mzizi from ChatGPT, then add it again. The server used to drop registrations after 90 days.
+- **"Missing OAuth callback data":** ChatGPT's return page did not find the sign-in it started. Connect
+  again in another browser, and stay in the window it opens. On 25 December 2026 this happened in
+  Firefox on an iPhone, and the same phone then connected in Safari.
+
 The `mzizi` plugin also packages the skills for ChatGPT, in the portable layout below. The
 ChatGPT desktop app reads a repository's `.agents/plugins/marketplace.json`, but installing it
 from GitHub has not been tested here.

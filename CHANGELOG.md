@@ -21,6 +21,10 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Added — what to do when a ChatGPT sign-in stops (2026-12-25)
+
+- **[Connect a client](/toolchain/connect#chatgpt):** the ChatGPT section says what "Unknown client_id" and "Missing OAuth callback data" mean, and what to do about each.
+
 ### Fixed — which version each copy of the skills serves (2026-12-25)
 
 Refs mzizi-dev/mzizi-registry#838.
