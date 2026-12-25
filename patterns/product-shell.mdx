@@ -103,7 +103,14 @@ add another `main`.
 ```tsx
 import { BOTTOM_NAV_CLEARANCE, MziziBottomNav } from "@/components/ui/mzizi-bottom-nav"
 
-;<main className={BOTTOM_NAV_CLEARANCE}>{children}</main>
+export function Page({ children, menu }) {
+  return (
+    <>
+      <main className={BOTTOM_NAV_CLEARANCE}>{children}</main>
+      <MziziBottomNav items={menu} />
+    </>
+  )
+}
 ```
 
 ## The sidebar

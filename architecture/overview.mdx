@@ -34,19 +34,20 @@ curl https://api.mzizi.dev/v1/architecture
 
 ## The nodes
 
-Eight, all on the engineering backbone today. The `component_count` column is what the
-registry held at the time of the snapshot; read the endpoint for the current number.
+Eight, all on the engineering backbone today. The word in code is
+the node's `sub_label`, and the last column is its `component_count`, what the registry held at the time
+of the snapshot; read the endpoint for the current number.
 
-| #   | `sub_label`  | Node                | Strand         | Covenant                                            | Components |
-| --- | ------------ | ------------------- | -------------- | --------------------------------------------------- | ---------- |
-| N1  | `tokens`     | Design tokens       | swappable      | Design decisions are data, not code.                | 20         |
-| N2  | `primitive`  | Primitives          | core-guarantee | A primitive does one thing well.                    | 414        |
-| N3  | `brand`      | Brand components    | shipped        | A brand component is a primitive with Ubuntu in it. | 80         |
-| N4  | `safety`     | Safety rails        | core-guarantee | Nothing harmful reaches the user.                   | 25         |
-| N5  | `resilience` | Resilience patterns | core-guarantee | Failure in one part never breaks the whole.         | 14         |
-| N6  | `pages`      | Pages               | shipped        | A page is a composition, not an implementation.     | 94         |
-| N7  | `shell`      | Shell               | shipped        | The shell holds the product.                        | 26         |
-| N8  | `assurance`  | Assurance           | core-guarantee | What breaks is seen before users feel it.           | 14         |
+| #   | Node                               | Covenant                                            | Strand         | Components |
+| --- | ---------------------------------- | --------------------------------------------------- | -------------- | ---------- |
+| N1  | Design tokens (`tokens`)           | Design decisions are data, not code.                | swappable      | 20         |
+| N2  | Primitives (`primitive`)           | A primitive does one thing well.                    | core-guarantee | 414        |
+| N3  | Brand components (`brand`)         | A brand component is a primitive with Ubuntu in it. | shipped        | 80         |
+| N4  | Safety rails (`safety`)            | Nothing harmful reaches the user.                   | core-guarantee | 25         |
+| N5  | Resilience patterns (`resilience`) | Failure in one part never breaks the whole.         | core-guarantee | 14         |
+| N6  | Pages (`pages`)                    | A page is a composition, not an implementation.     | shipped        | 94         |
+| N7  | Shell (`shell`)                    | The shell holds the product.                        | shipped        | 26         |
+| N8  | Assurance (`assurance`)            | What breaks is seen before users feel it.           | core-guarantee | 14         |
 
 The node layout is visible on disk as well as over the API: registry components live under
 `components/registry/n1-tokens/`, `n2-primitives/`, `n3-brand/` and so on in
@@ -57,13 +58,13 @@ The node layout is visible on disk as well as over the API: registry components 
 Five. A rung bridges both backbones and belongs to no strand, so `strand` is `null` on every
 one of them.
 
-| #   | `sub_label`     | Rung          | Covenant                                                                                           |
-| --- | --------------- | ------------- | -------------------------------------------------------------------------------------------------- |
-| N9  | `fundi`         | Fundi         | Failure is a learning event, not a user-facing incident.                                           |
-| N10 | `documentation` | Documentation | Every document lives here — documents, instructions, docs, documentation. One rung, no exceptions. |
-| N11 | `discovery`     | Discovery     | If the machine can't see it, it doesn't exist.                                                     |
-| N12 | `skills`        | Skills        | What the system knows how to do is teachable, not tribal.                                          |
-| N13 | `identity`      | Identity      | A person is the same person in every app, and what others see is theirs to choose.                 |
+| #   | Rung                            | Covenant                                                                                           |
+| --- | ------------------------------- | -------------------------------------------------------------------------------------------------- |
+| N9  | Fundi (`fundi`)                 | Failure is a learning event, not a user-facing incident.                                           |
+| N10 | Documentation (`documentation`) | Every document lives here — documents, instructions, docs, documentation. One rung, no exceptions. |
+| N11 | Discovery (`discovery`)         | If the machine can't see it, it doesn't exist.                                                     |
+| N12 | Skills (`skills`)               | What the system knows how to do is teachable, not tribal.                                          |
+| N13 | Identity (`identity`)           | A person is the same person in every app, and what others see is theirs to choose.                 |
 
 N9 is the self-healing rung: it consumes N8 assurance signals and remediates the root cause.
 N10 is the single home for anything document-shaped. N11 is the machine-facing surface —
