@@ -21,6 +21,12 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Added — a place card with a photo, its credit and facts with an icon (2026-12-26)
+
+Refs mzizi-dev/mzizi-registry#866, mzizi-dev/mzizi-registry#894.
+
+- **The Discover Standard:** the page says how to draw a city or a place with `DiscoverCard`: a photo across the top or in a square on the right, the photographer's credit inside it, and facts with an icon, one to a line. It has an example.
+
 ### Changed — the phone menu holds four places in its pill, with a fifth as a round button beside it (2026-12-25)
 
 Refs mzizi-dev/mzizi-registry#890.
