@@ -21,6 +21,10 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Changed — the CLI is at 0.17.0 (2026-12-26)
+
+- **Changed, `/toolchain/cli`:** the latest published version is 0.17.0, on npm and crates.io, and the version table says what it brings: `mz plan` and `mz chat` plan with skills 0.33.0.
+
 ### Changed — the language is at v0.28.0, with the owner's first decisions on modules (2026-12-26)
 
 Refs mzizi-dev/mzizi#110.
