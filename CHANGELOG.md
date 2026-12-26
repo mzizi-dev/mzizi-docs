@@ -21,16 +21,17 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
-### Changed — the pages describe Mzizi 4.65.0 (2026-12-25)
+### Changed — the pages describe Mzizi 4.67.0 (2026-12-26)
 
 Refs mzizi-dev/mzizi-registry#866.
 
 - **Component registry:** 710 components, 28 of them in the shell node, and 89 component contracts, 45 of them for the Dashboard Standard.
 - **Product shell, Profile and settings:** a site with no React can use the same header, phone menu, Profile and Settings, from `@bundu/ui`. The pages name the components and the first version of each.
-- **Dashboard Standard:** the newest `@bundu/ui` is 1.3.0, and app buttons, one-line fields and the quick search are pills.
+- **Product shell:** in Astro, each place in the phone menu can say for itself whether it is the current one.
+- **Dashboard Standard:** the newest `@bundu/ui` is 1.4.0, and app buttons, one-line fields and the quick search are pills.
 - **Mzizi Roots:** the crates are at 0.20.0. That release is breaking for Rust code that builds a `BottomNavItem`, and the page says what to change.
-- **MCP server, skills and CLI:** the MCP server and the skills are at 0.33.0, and the CLI is at 0.17.0.
-- **Icons on these pages** are drawn from registry 4.65.0. None changed its shape.
+- **MCP server, skills and API:** the MCP server is at 0.33.0, and npm, the MCP server and the API all serve skills 0.33.0.
+- **Icons on these pages** are drawn from registry 4.67.0. None changed its shape.
 
 ### Added — what to do when a ChatGPT sign-in stops (2026-12-25)
 

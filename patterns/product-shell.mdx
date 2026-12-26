@@ -104,6 +104,10 @@ add another `main`.
   bottom, on a solid strip in the page's own colour, so no row shows through or beside it.
   `variant="docked"` draws a full-width bar.
 - From a tablet up the sidebar takes over. `hideFrom` moves that point.
+- In Astro, a place can say for itself whether it is the current one, from `@bundu/ui` 1.4.0:
+  `current: true` marks it, `false` leaves it plain, and a string is written as it is, for a page
+  built once whose server fills the value in. Leave `current` out and the menu reads the page's
+  address.
 - When you use the menu without the layout, give the page `BOTTOM_NAV_CLEARANCE`, so that its last
   row is never behind the menu.
 
