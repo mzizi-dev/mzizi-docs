@@ -28,6 +28,7 @@ Refs mzizi-dev/mzizi-registry#866, mzizi-dev/mzizi-registry#894.
 - **A deck of cards:** the same page says when to use `card-deck`, how, and what to use on a page without scripts (mzizi-dev/mzizi-registry#897).
 - **Counts:** 711 items in the registry, 415 of them in N2, at registry 4.69.
 - **[Dashboard Standard](/patterns/dashboard-standard):** the newest `@bundu/ui` is 1.6.0, built from registry 4.69.
+- **[Tracker](/tracker):** four designs join Tier 2, from RFC-0016: the container, bare-metal and Workers targets, and connectivity (P13 to P16). None is built.
 - **Compiler size:** 35,331 lines on `main`. The other measured figures stay at `v0.24.0`.
 - **The Discover Standard:** the page says how to draw a city or a place with `DiscoverCard`: a photo across the top or in a square on the right, the photographer's credit inside it, and facts with an icon, one to a line. It has an example.
 
