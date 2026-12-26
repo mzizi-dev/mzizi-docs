@@ -21,6 +21,10 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Fixed — the connectivity bar example uses the 45px touch floor (2026-12-26, #137)
+
+- **[Syntax](/syntax):** the Retry button in the example is `min-h-[45px]`, not 48px. It was the last page that still showed the old floor.
+
 ### Changed — the newest `@bundu/ui` is 1.5.0 (2026-12-26)
 
 Refs mzizi-dev/mzizi-registry#866.
