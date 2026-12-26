@@ -109,6 +109,65 @@ actions sit above it and stay separately focusable. `external` marks a link to a
 (`rel="external noopener"`). Badge tones are `neutral`, `brand`, `info`, `success`, `warning` and
 `danger`; the status tones use the status minerals, so they mean the same in every brand.
 
+### A place card with a photo
+
+From contract version 1.1.0 the card has four more parts. They work with every variant, and
+together they make the card for a city or a place:
+
+| Slot or prop    | What it does                                                                                                                                                                    |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mediaPosition` | Where the picture goes: `top`, across the card, or `end`, a 96px square on the right. Left out, each variant keeps the place it has in the table above.                         |
+| `credit`        | Who took the picture, in a badge inside it. Its links sit above the card's own link, so they can be followed.                                                                   |
+| `facts`         | Facts with an icon, one to a line, such as "24 events" and "24°, partly cloudy". An empty one keeps its line's room, so a fact that is read after the card shows moves nothing. |
+| `as`            | `li`, the default, for a `ResultGrid`, or `div` where the card isn't in a list.                                                                                                 |
+
+```tsx
+<DiscoverCard
+  variant="place"
+  href="/events?city=Harare"
+  title="Harare"
+  image="/cities/harare.jpg"
+  mediaPosition="top"
+  credit={
+    <>
+      Photo: <a href={photo.authorUrl}>{photo.author}</a> on <a href={photo.url}>Unsplash</a>
+    </>
+  }
+  facts={
+    <>
+      <p>
+        <Calendar aria-hidden /> 24 events
+      </p>
+      <p>
+        <CloudSun aria-hidden /> 24°, partly cloudy
+      </p>
+    </>
+  }
+/>
+```
+
+The card fetches nothing: the page passes in every fact. Icons are decorative, so the words beside
+them carry the meaning.
+
+## A deck of cards
+
+`CardDeck` (`card-deck`, React) puts a few cards in a stack, such as cities beside a page's heading.
+A finger, a mouse, two buttons or the arrow keys turn it. It goes round and never moves by itself,
+a finger that goes up or down scrolls the page, and a swipe never opens the card. Give the cards
+`as="div"`, since a deck isn't a list.
+
+```tsx
+<CardDeck label="Cities to explore">
+  {cities.map((city) => (
+    <DiscoverCard key={city.name} as="div" variant="place" title={city.name} href={city.href} />
+  ))}
+</CardDeck>
+```
+
+It carries no styling class: load `styles/pattern/card-deck.css` once in the app's stylesheet. A
+deck needs a script to turn, so a page that ships none uses a `ResultGrid` with the `rail` layout,
+which scrolls sideways by itself.
+
 ## Behaviour every Discover page shares
 
 - **URLs, not client state.** Search is `?q=`, a category is a path or `?category=`, paging is
