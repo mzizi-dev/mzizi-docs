@@ -28,6 +28,10 @@ Refs mzizi-dev/mzizi-registry#866, mzizi-dev/mzizi-registry#894.
 - **A deck of cards:** the same page says when to use `card-deck`, how, and what to use on a page without scripts (mzizi-dev/mzizi-registry#897).
 - **The Discover Standard:** the page says how to draw a city or a place with `DiscoverCard`: a photo across the top or in a square on the right, the photographer's credit inside it, and facts with an icon, one to a line. It has an example.
 
+### Fixed — the connectivity bar example uses the 45px touch floor (2026-12-26, #137)
+
+- **[Syntax](/syntax):** the Retry button in the example is `min-h-[45px]`, not 48px. It was the last page that still showed the old floor.
+
 ### Changed — the newest `@bundu/ui` is 1.5.0 (2026-12-26)
 
 Refs mzizi-dev/mzizi-registry#866.
