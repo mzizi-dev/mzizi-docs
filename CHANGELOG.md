@@ -21,6 +21,12 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Changed — the newest `@bundu/ui` is 1.5.0 (2026-12-26)
+
+Refs mzizi-dev/mzizi-registry#866.
+
+- **[Dashboard Standard](/patterns/dashboard-standard):** the newest `@bundu/ui` is 1.5.0, built from registry 4.68. It gives the Profile and Settings pages and the update prompt a little more room, and removes nothing.
+
 ### Changed — the CLI is at 0.17.0 (2026-12-26)
 
 - **Changed, `/toolchain/cli`:** the latest published version is 0.17.0, on npm and crates.io, and the version table says what it brings: `mz plan` and `mz chat` plan with skills 0.33.0.
