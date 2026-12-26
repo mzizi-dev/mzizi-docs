@@ -32,7 +32,8 @@ The table below is the language's front end, which lives in its toolchain, the `
 compiler. The compiler implements the language; it is not the language.
 
 Checked against [`mzizi-dev/mzizi`](https://github.com/mzizi-dev/mzizi) at `52cc7c0`, tagged
-`v0.24.0` on 21 December 2026, by building it on Linux on 22 December. The sections below keep
+`v0.24.0` on 21 December 2026, by building it on Linux on 22 December. The newest release is
+[`v0.28.0`](#released-to-main-on-25-december-2026). The sections below keep
 the earlier releases, each with its own date and commit. Every row below can be checked
 in the repository; that is why it is a table and not a paragraph. The language's own list of what is missing, against Python, Go,
 C++, TypeScript and Rust, is
@@ -98,6 +99,16 @@ The language's `mz` commands are released inside the Mzizi CLI: `npm i -g @nyuch
 or `cargo install mzizi-cli --locked`. The compiler library is on crates.io as
 `mzizi-lang-compiler`. Each release of the repository to `main` is tagged; the tag names the
 repository, and the crate carries its own version. See [the compiler](/compiler#getting-it).
+
+## Released to `main` on 25 December 2026
+
+`v0.25.0` to `v0.28.0` change one line of the compiler, so the figures on this page stay as measured
+at `v0.24.0`.
+
+- **The smallest `int` may carry leading zeros.** `-09223372036854775808` is now read as the smallest
+  `int`. It was reported as `MZ0103` ([mzizi#201](https://github.com/mzizi-dev/mzizi/pull/201)).
+- **First decisions on modules and Rust crates.** The owner answered seven of the nineteen questions in
+  [RFC-0014](/rfcs). Nothing in it is built.
 
 ## Released to `main` since 14 November 2026
 
