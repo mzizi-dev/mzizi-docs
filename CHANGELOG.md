@@ -21,6 +21,13 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Changed — the phone menu holds five places evenly (2026-12-26)
+
+Refs mzizi-dev/mzizi-registry#901.
+
+- **The product shell** and **Mobile first:** up to five places share the phone menu's pill evenly, each with its icon and its name. A place stands outside as a round button only when it has `aside: true`. The pages say when to use four places, when five, and what larger text does.
+- **The product shell:** the header's icons are plain on one capsule, each can be left out, and a product's own mark is 33px, with a `logo` slot in Astro.
+
 ### Added — a place card with a photo, its credit and facts with an icon (2026-12-26)
 
 Refs mzizi-dev/mzizi-registry#866, mzizi-dev/mzizi-registry#894.

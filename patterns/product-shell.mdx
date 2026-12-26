@@ -20,7 +20,7 @@ menu has a build, in [`mzizi-shell`](/roots/overview).
 | Component                                                                       | What people see                                                                     |
 | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | [`mzizi-header`](https://mzizi.dev/components/mzizi-header)                     | The mark and name, the sections, and one group of icons that is always in one place |
-| [`mzizi-bottom-nav`](https://mzizi.dev/components/mzizi-bottom-nav)             | The phone menu: four places in a pill, and a fifth as a round button beside it      |
+| [`mzizi-bottom-nav`](https://mzizi.dev/components/mzizi-bottom-nav)             | The phone menu: up to five places in a pill, and a round button beside it if asked  |
 | [`mzizi-sidebar`](https://mzizi.dev/components/mzizi-sidebar)                   | Everything the product holds, in named groups                                       |
 | [`mzizi-dashboard-layout`](https://mzizi.dev/components/mzizi-dashboard-layout) | All of the above around a page                                                      |
 | [`app-brand-mark`](https://mzizi.dev/components/app-brand-mark)                 | The brand's own mark beside the name                                                |
@@ -84,7 +84,8 @@ add another `main`.
 ## The header
 
 - **The icon group never changes order.** Search comes first, then the one thing this product does,
-  then the profile. The product chooses only the middle one, through `icons.action`.
+  then the profile, as plain icons on one capsule. The product chooses the middle one, through
+  `icons.action`, and leaves out any it doesn't have: a product with no sign-in gives no `profile`.
 - **The unread count sits on the profile button**, and a screen reader hears it with the button's
   name.
 - **The mineral strip** runs down the page's left edge.
@@ -94,13 +95,18 @@ add another `main`.
 
 ## The phone menu
 
-- Four places sit in the pill, in equal slots; the current one fills its slot. A fifth place is its own
-  round button to the pill's right, showing its icon only, with its name kept for screen readers.
-  Five places at most. The names stay on one line, down to a screen 320px wide: a long name, such as
-  "My events", widens its own slot a little and the others give way.
+- Up to five places share the pill evenly, however many there are, and each is one button that holds
+  its icon and its name. The current one is filled. The names stay on one line, down to a screen
+  320px wide: a long name, such as "My events", takes a little room from the others.
+- Use four places, or five when each is a main part of the product.
+- A place with `aside: true` stands to the right of the pill as its own round button, showing its icon
+  only, with its name kept for screen readers. It is for something that is not like the others, such
+  as search. Before registry 4.70.0 and `@bundu/ui` 1.7.0, a fifth place stood there by itself.
+- When someone sets larger text on their phone, the other places show only their icons and the current
+  one keeps its name.
 - Give the one thing people create `isFab`, and it becomes the button in the middle; then every place
   stays in the pill.
-- The menu floats by default: 62px tall, 18px in from the sides (8px under 360px) and 16px off the
+- The menu floats by default: 68px tall, 18px in from the sides (8px under 360px) and 16px off the
   bottom, on a solid strip in the page's own colour, so no row shows through or beside it.
   `variant="docked"` draws a full-width bar.
 - From a tablet up the sidebar takes over. `hideFrom` moves that point.
@@ -132,7 +138,7 @@ full width, such as a map: the sidebar then slides over the page at every size.
 ## Whose mark it carries
 
 `brand` takes `nyuchi`, `mukoko`, `kweli`, `bundu` or `bundu-family`. A product with a mark of its own
-passes it as `logo`, 28px square.
+passes it as `logo`, 33px square. In Astro it goes in the header's `logo` slot, from `@bundu/ui` 1.7.0.
 
 ## Which shell to use
 
