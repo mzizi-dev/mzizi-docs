@@ -19,13 +19,16 @@ both held to the whole contract by the registry's tests. `@bundu/ui` ships the A
 
 ## The parts
 
-| Part                   | Registry name             | `@bundu/ui` export                            | What it is                                                                                                                                                                                         |
-| ---------------------- | ------------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **DetailHero**         | `discover-detail-hero`    | `@bundu/ui/discover/DetailHero.astro`         | The page's only `<h1>`, an eyebrow, a "when and where" line with `<time datetime>`, a lead, and the item's image (loaded eagerly) or a `media` slot. With media it becomes two columns from 64rem. |
-| **DiscoverBreadcrumb** | `discover-breadcrumb`     | `@bundu/ui/discover/DiscoverBreadcrumb.astro` | A named `<nav>` with an `<ol>`. The current page is plain text with `aria-current="page"`, and the same trail is emitted as BreadcrumbList JSON-LD with absolute URLs.                             |
-| **MetaList**           | `discover-meta-list`      | `@bundu/ui/discover/MetaList.astro`           | A `<dl>` of the item's facts. Each row can have an icon, a link or a `<time>`, in one to three responsive columns.                                                                                 |
-| **DetailActions**      | `discover-detail-actions` | `@bundu/ui/discover/DetailActions.astro`      | **Open in Mukoko** first, as the primary action, then secondary links and share links. Sharing uses share URLs, never a script.                                                                    |
-| **RelatedRail**        | `discover-related-rail`   | `@bundu/ui/discover/RelatedRail.astro`        | [DiscoverCards](/patterns/discover-standard) in a scroll-snap row on phones and a grid from 48rem. It disappears entirely when nothing is related.                                                 |
+Under each part's name is its registry name. The package export is the part's name:
+`@bundu/ui/discover/DetailHero.astro`, and so on.
+
+| Part                                              | What it is                                                                                                                                                                                         |
+| ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **DetailHero**<br />`discover-detail-hero`        | The page's only `<h1>`, an eyebrow, a "when and where" line with `<time datetime>`, a lead, and the item's image (loaded eagerly) or a `media` slot. With media it becomes two columns from 64rem. |
+| **DiscoverBreadcrumb**<br />`discover-breadcrumb` | A named `<nav>` with an `<ol>`. The current page is plain text with `aria-current="page"`, and the same trail is emitted as BreadcrumbList JSON-LD with absolute URLs.                             |
+| **MetaList**<br />`discover-meta-list`            | A `<dl>` of the item's facts. Each row can have an icon, a link or a `<time>`, in one to three responsive columns.                                                                                 |
+| **DetailActions**<br />`discover-detail-actions`  | **Open in Mukoko** first, as the primary action, then secondary links and share links. Sharing uses share URLs, never a script.                                                                    |
+| **RelatedRail**<br />`discover-related-rail`      | [DiscoverCards](/patterns/discover-standard) in a scroll-snap row on phones and a grid from 48rem. It disappears entirely when nothing is related.                                                 |
 
 DiscoverBreadcrumb, MetaList and RelatedRail render nothing when their list is empty; each
 contract checks that with an `empty` state.
@@ -66,7 +69,7 @@ https://mukoko.com/open/<service>/<id>
 
 `openInMukokoUrl(service, id)` builds it (`discover-open-link.ts` in the registry,
 `@bundu/ui/discover/open`). `service` is one of `news`, `events`, `weather` or `circles`, and
-the id is one encoded path segment. `discover/open-in-app` 1.1.0 and DetailActions take
+the id is one encoded path segment. `discover/open-in-app` (from 1.1.0) and DetailActions take
 `service` and `id`. An explicit `href` is kept only as an override, for example in a
 server-filled shell that fills the whole URL.
 

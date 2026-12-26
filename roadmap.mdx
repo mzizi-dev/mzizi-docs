@@ -32,8 +32,8 @@ icon: "compass"
   Held-out task texts are published when a task set is retired; their scores are published
   immediately.
 - **The benchmark widens.** RFC-0009 extends it to React, and to TypeScript, Python, Go, C++
-  and Rust backends. The React arm and the Mzizi backend arm (`mzizi-be`) are added and have
-  never run; the Hono, FastAPI, Go, C++ and axum arms are not added yet
+  and Rust backends. Every arm exists. React ran in pilots 3 and 4; the Mzizi backend arm
+  (`mzizi-be`) and the Hono, FastAPI, Go, C++ and axum arms have never run
   ([the benchmark](/benchmark)).
 
 Both RFCs are merged in
@@ -140,8 +140,8 @@ output, diagnostics for React idioms, a height derived from its class, `mz fix`,
 larger public task set. The runner now reads `arm.toml` and a language-neutral `spec.md`,
 and has a React arm. The React arm's pins now come from the registry's lockfile. Phase 0 is
 still not complete. The run waits on: held-out tasks in a private repository, a
-pre-registered `PLAN.md`, first Leptos and React runs, and for the backend family, probe
-scoring in the runner, tasks B2–B5 and the other-language arms. See
+pre-registered `PLAN.md`, a first Leptos run, and for the backend family a first run of any
+arm. Probe scoring in the runner, tasks B2–B5 and the other-language arms now exist. See
 [what remains](/pilots#what-remains-before-the-run-counts).
 
 [RFC-0007](https://github.com/mzizi-dev/mzizi/blob/main/design/RFC-0007-gap-register.md) is
@@ -154,4 +154,4 @@ type resolution, `list(T)`, `record`, `option(T)` and `for each`.
 [`design/ROADMAP.md`](https://github.com/mzizi-dev/mzizi/blob/main/design/ROADMAP.md) in
 `mzizi-dev/mzizi` is the index of every plan in the project. It holds pointers and gates,
 not work items: plans live next to the code they plan. The separate `mzizi-roadmap`
-repository is archived and points there.
+repository is superseded and points there.

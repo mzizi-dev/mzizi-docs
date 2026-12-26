@@ -155,22 +155,22 @@ component's identity.
 
 ## Measured
 
-From `compiler/tests/ir_measured.rs`, over the nine primitives and the two component
-examples, run at `9a88e1d` (services have no IR yet, so the example service is left out).
+From `compiler/tests/ir_measured.rs`, over the twelve primitives and the two component
+examples, run at `v0.24.0` (`52cc7c0`) on 22 December 2026 (services have no IR yet, so the example service is left out).
 They are reproducible rather than asserted:
 
 | Claim                    | Measured                                                                                                   |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------- |
-| Structural sharing       | 242 shared nodes vs 248 isolated — 6 saved across 11 files                                                 |
+| Structural sharing       | 295 shared nodes vs 301 isolated — 6 saved across 14 files                                                 |
 | Outline cost             | Worst case 38% of source (`spinner.mz`); the test fails above 75%                                          |
-| Parse + lower, whole set | About 10 ms for 11 files in a debug build; budget 400 ms                                                   |
+| Parse + lower, whole set | About 7 ms for 14 files in a debug build; budget 400 ms                                                    |
 | Identity stability       | Same source → same root hash; blank-line changes do not alter it; a variant column change reaches the root |
 | Rename cost              | Renaming every component in the store changes **zero** nodes                                               |
 
 <Note>
-  The sharing number is small, and smaller than when the corpus had ten files. RFC-0003
-  labels it as such: eleven files is a tiny corpus, and sharing pays in proportion to
-  repetition. At the scale of the 693-component registry
+  The sharing number is small. RFC-0003
+  labels it as such: fourteen files is a tiny corpus, and sharing pays in proportion to
+  repetition. At the scale of the 710-component registry
   the ratio should improve substantially — *"but that is a prediction, and it stays labelled
   as one until the registry is lowered."*
 </Note>
@@ -182,4 +182,4 @@ They are reproducible rather than asserted:
    patching the same node must not silently pick a winner.
 3. **Store persistence.** In-memory today.
 4. **Contract evaluation semantics** — the subject language for assertions like
-   `every button_size height at_least 48`.
+   `every button_size height at_least 45`.

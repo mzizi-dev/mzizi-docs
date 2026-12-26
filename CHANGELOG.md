@@ -21,9 +21,197 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
-### Fixed — the touch floor reads 45px on five pages (2026-12-12)
+### Fixed — the connectivity bar example uses the 45px touch floor (2026-12-26, #137)
 
-`primitives`, `syntax`, `foundations/standards-comparison`, `patterns/kweli-address` and `registry/contracts` said 44px or 48px. They now state the registry's 45px touch hit region.
+- **[Syntax](/syntax):** the Retry button in the example is `min-h-[45px]`, not 48px. It was the last page that still showed the old floor.
+
+### Changed — the newest `@bundu/ui` is 1.5.0 (2026-12-26)
+
+Refs mzizi-dev/mzizi-registry#866.
+
+- **[Dashboard Standard](/patterns/dashboard-standard):** the newest `@bundu/ui` is 1.5.0, built from registry 4.68. It gives the Profile and Settings pages and the update prompt a little more room, and removes nothing.
+
+### Changed — the CLI is at 0.17.0 (2026-12-26)
+
+- **Changed, `/toolchain/cli`:** the latest published version is 0.17.0, on npm and crates.io, and the version table says what it brings: `mz plan` and `mz chat` plan with skills 0.33.0.
+
+### Changed — the language is at v0.28.0, with the owner's first decisions on modules (2026-12-26)
+
+Refs mzizi-dev/mzizi#110.
+
+- **[Status](/status):** a section for the releases of 25 December, `v0.25.0` to `v0.28.0`. One line of the compiler changed, so the measured figures stay at `v0.24.0`.
+- **[RFCs](/rfcs):** RFC-0014 lists the seven questions that the owner decided, on modules and on Rust crates. None of it is built.
+- **Roadmap and Ecosystem:** `mzizi-roadmap` is superseded. Both pages said that it is archived, and GitHub says that it is not.
+
+### Changed — the pages describe Mzizi 4.67.0 (2026-12-26)
+
+Refs mzizi-dev/mzizi-registry#866.
+
+- **Component registry:** 710 components, 28 of them in the shell node, and 89 component contracts, 45 of them for the Dashboard Standard.
+- **Product shell, Profile and settings:** a site with no React can use the same header, phone menu, Profile and Settings, from `@bundu/ui`. The pages name the components and the first version of each.
+- **Product shell:** in Astro, each place in the phone menu can say for itself whether it is the current one.
+- **Dashboard Standard:** the newest `@bundu/ui` is 1.4.0, and app buttons, one-line fields and the quick search are pills.
+- **Mzizi Roots:** the crates are at 0.20.0. That release is breaking for Rust code that builds a `BottomNavItem`, and the page says what to change.
+- **MCP server, skills and API:** the MCP server is at 0.33.0, and npm, the MCP server and the API all serve skills 0.33.0.
+- **Icons on these pages** are drawn from registry 4.67.0. None changed its shape.
+
+### Added — what to do when a ChatGPT sign-in stops (2026-12-25)
+
+- **[Connect a client](/toolchain/connect#chatgpt):** the ChatGPT section says what "Unknown client_id" and "Missing OAuth callback data" mean, and what to do about each.
+
+### Changed — the phone menu holds four places in its pill, with a fifth as a round button beside it (2026-12-25)
+
+Refs mzizi-dev/mzizi-registry#890.
+
+- **The product shell and Mobile first:** they describe the new menu: four places in equal slots of a pill, a fifth as a round button to its right showing its icon only, on a solid strip in the page's own colour, 62px tall, 18px from the sides (8px under 360px) and 16px off the bottom.
+
+### Fixed — which version each copy of the skills serves (2026-12-25)
+
+Refs mzizi-dev/mzizi-registry#838.
+
+- **Skills:** npm and the MCP server serve 0.32.0. The API still serves 0.31.0 until the next registry release.
+- **Tokens:** the values are from brand version 4.2.0.
+
+### Changed — the helix tables read on a phone (2026-12-25)
+
+Refs mzizi-dev/mzizi-registry#838.
+
+- **The helix:** the node and rung tables have fewer columns, so that each covenant shows on a phone. On a phone the covenant started off the screen. No fact changed.
+- **Product shell and Television:** two code samples are whole components that you can paste.
+
+### Added — the product shell, reading page, profile and settings, and television pages (2026-12-25)
+
+Refs mzizi-dev/mzizi-registry#838. Registry 4.56 to 4.62 gave every product one header, one phone menu and one Profile and Settings page, and no page here showed how to use them.
+
+- **[Product shell](/patterns/product-shell):** the header, the sidebar, the floating phone menu and the layout that holds them, with a page to copy.
+- **[Reading page](/patterns/reading-page):** one page shape for guides, support, privacy and forms.
+- **[Profile and settings](/patterns/profile-and-settings):** N13 identity: the card, the tabs, the parts, and the rules for who can see a profile.
+- **[Television](/patterns/television):** the menu, settings and focus for a remote.
+- **Icons:** the page icons `circle-user` and `monitor` are Mzizi's own.
+
+### Changed — the docs follow registry 4.62 (2026-12-25)
+
+Refs mzizi-dev/mzizi-registry#838.
+
+- **The helix:** five rungs, with N13 identity, and the new number of components in each node. The placing guide says where a person's own pages go.
+- **Counts:** 706 items in the registry (was 698), with a fourth hook, and 247 of Mzizi's own icons (was 212). The semantic icons gain an Economy group.
+- **Tokens:** `/v1/brand` publishes ink for `--primary` and `--ring`, not tanzanite and cobalt. Bundu Family joins the brands, in baobab.
+- **Mzizi Roots:** the crates are at 0.19.0, and the page says what each release since 0.15.0 carried.
+- **Skills and the MCP server:** 0.32.0.
+- **Mobile-first:** the phone menu places itself, so the example no longer wraps it in a fixed box, and each item has its `id`.
+
+### Fixed — the Connect page names everything that needs sign-in (2026-12-24)
+
+Refs mzizi-dev/mzizi-registry#838.
+
+- **Connect:** docs reports and the docs file search (`docs_query_docs_filesystem_mzizi`) need sign-in with a free account. The page named only `fundi` and issue reports.
+
+### Changed — tables that read on a phone (2026-12-24)
+
+Refs mzizi-dev/mzizi-registry#838.
+
+- **Kweli Address, Discover detail, Doctrine and Pilots:** the tables with a long last column have fewer columns. On a phone, that column started off the screen, so the rows looked empty. No fact changed.
+
+### Fixed — every page checked against what is live, and the CLI's 0.16.0 (2026-12-24)
+
+Refs mzizi-dev/mzizi-registry#838. All 79 pages were compared with registry 4.55.0, the npm and crates.io packages, the MCP server's own `describe`, the published standards and the language at `v0.24.0`.
+
+- **Dashboard Standard:** 35 components, not 31. `@bundu/ui` 0.3.0 and later are on npm (the page said to wait for them), every component has a React build, and the density table gives the live heights: 33px on a mouse and 45px on touch for rows and menus. No control is under the Bundu floor any more.
+- **Discover Standard:** the components are on npm since `@bundu/ui` 0.3.0, the React builds exist, and the links' real heights replace the note not to copy them.
+- **Component contracts:** 79 contracts in four families (`app/`, `discover/`, `site/`, `ui/`) and seven library contracts in `lib/`. The three hit-region gaps are closed.
+- **Kweli Address:** live on the API and in `@bundu/ui` 0.6.0 and later; its links are 45px on touch, not 44.
+- **The MCP server:** docs feedback and reading the docs' files need sign-in with a free account. The page, the toolchain overview and the ecosystem page said they did not.
+- **Mzizi Roots:** sixteen crates, not fourteen; `mzizi-resilience` and `mzizi-chaos-engine` were missing. The Astro Markdown renderer is on npm, and `/v1/rs/markdown-renderer` names `mzizi-roots`.
+- **The CLI:** the latest version is 0.16.0, with Homebrew among the ways to install it. The ecosystem page lists `mzizi-cli` and `mzizi-plugin`, and no longer says the CLI is built in a private repository.
+- **Server layers:** `@bundu/server` 0.2.0 is on npm.
+- **The Bundu floor:** the published standard is at 1.1.1, and the number rule links its own standard, the Bundu Order 5.1.0.
+- **Counts, sizes and dates:** the item types on the schema page, the components per node on the helix page, the API bundle's size, the page edge on the standards comparison (17 to 42px), and the read dates on the token and type pages.
+
+### Fixed — the Discover Standard example names Mukoko Circles with a capital (2026-12-23)
+
+- **Changed:** on the Discover Standard page, the Astro example's brand slot and home label read `Mukoko Circles` (were `mukoko circles`), as every brand wordmark takes an initial capital (owner, 2026-11-23). The registry's discover-shell contract example and doc comment got the same fix in mzizi-registry#862, merged on 2026-12-23.
+
+### Added — headings for websites, and registry 4.55 (2026-12-23)
+
+Refs mzizi-dev/mzizi-registry#838.
+
+- **Typography:** a new section, Website headings, gives the bigger heading sizes a website turns on with `data-mzizi-headings="site"`, beside the app sizes.
+- **Every page:** the page title and the headings in the text take those sizes, as on mzizi.dev: the title is 48px on a desktop and 35px on a phone.
+- **Versions:** `@nyuchi/mzizi-skills` 0.31.0, `@nyuchi/mzizi-mcp` 0.31.0 and the Mzizi Roots crates 0.15.0.
+- **Icons page:** the 212 glyphs are in registry release 4.55.
+
+### Changed — the last seven borrowed page icons are Mzizi's own (2026-12-22)
+
+Refs mzizi-dev/mzizi-registry#839.
+
+- **Icons:** the brain, chef's hat, chip, DNA, flask, ruler and scale on these pages are Mzizi's drawings. Only the GitHub, Apple and Google marks come from elsewhere.
+- **Icons page:** it says 212 glyphs; it said 205.
+
+### Fixed — the cookie notice's buttons and links in notes (2026-12-22)
+
+Refs mzizi-dev/mzizi-registry#838.
+
+- **The cookie notice's buttons** are drawn as pills. Mintlify's own styles override a plain corner rule, so `style.css` sets the variables the corner is drawn from and clips the button.
+- **Links inside a note, tip or warning** are cobalt, like the links in the rest of the page.
+
+### Changed — language figures measured at v0.24.0, Mzizi's own icons, and mzizi.dev's link colour (2026-12-22)
+
+Refs mzizi-dev/mzizi-registry#838.
+
+- **The language's figures** come from a build of `v0.24.0` (`52cc7c0`), run on 22 December 2026: 742 tests in the compiler and benchmark harness crates, 199 language harness entries with 81 diagnostic codes, twelve primitives with 67 contract clauses, and the IR's sharing over 14 files. They were `v0.12.0` and `v0.13.0` figures.
+- **The compiler, language harness and cookbook pages** use the released `mz` in their commands. The `cargo run --bin mz` commands stopped working when the binary moved to the Mzizi CLI.
+- **The benchmark pages** say every backend arm exists and none has run.
+- **Added:** RFC-0017 (rendering) and RFC-0018 (function values) in the RFC index, `MZ0977` in the compiler's code table, and what changed in the language since 14 November on Status.
+- **Icons:** 23 more page icons are Mzizi's own. Seven have no Mzizi drawing yet and stay Lucide's.
+- **Links in a page's text** are cobalt, as on mzizi.dev, and the cookie notice's buttons are pills.
+
+### Changed — the CLI, skills and Roots pages state today's facts (2026-12-22)
+
+- **Added, CLI:** a row for `0.15.0`, which carries the language commands in the same `mz` binary.
+- **Changed, Mzizi Roots:** ten components render unstyled from `mzizi-roots`, not eight; docs-shell and site-icon are the new two.
+- **Changed, Skills:** npm, the MCP server and the API all serve `0.29.0`, checked today. Refs mzizi-dev/mzizi-registry#838.
+
+### Changed — registry 4.54.0: Tailwind's steps on the Bundu Order, and current versions (2026-12-22)
+
+- **Changed, Design tokens:** Tailwind's numbered steps follow the Bundu Order from registry 4.54, so `p-4` is 17px. The page said they count in 4s.
+- **Changed, versions:** crates 0.14.0, skills 0.29.0 and MCP 0.30.0. Refs mzizi-dev/mzizi-registry#838.
+
+### Changed — content fills the page on a desktop (2026-12-22)
+
+No issue: the owner asked (2026-12-22), "Why is content still half only".
+
+- **Every page:** the content column is up to 959px wide, from 688px, so tables, code and cards use the space beside the menu. A line of text stops at 833px, as on mzizi.dev.
+- **Overview:** it shows its contents list on the right, as every other page does.
+- **Logo:** drawn at mzizi.dev's size.
+
+### Changed — the docs look like mzizi.dev: the same menu, footer, logo, icons and button shapes (2026-12-22)
+
+Refs mzizi-dev/mzizi-registry#838. The owner (2026-12-22): "The mzizi site and beta site need to be fully aligned", "Same as the docs site".
+
+- **Menu:** the tabs read The language, CLI, Components, Platform (they were Language, Toolchain, Components, Platform), and the CLI tab opens on the CLI page. The header links to the org on GitHub and to the Registry API. No page moved, so every link still works.
+- **Footer:** the site's three link columns (Explore, For agents, The org) and Contact, in place of two email addresses.
+- **Look:** the tree mark and wordmark, the mineral strip down the left edge, pill buttons at 42px on touch and 36px on a desktop, 14px card corners, and Mzizi's own icons for 47 of the icon names these pages use (`icons.css`, written by `scripts/generate-icons.mjs`). An icon Mzizi has not drawn stays Lucide's.
+
+### Changed — sizes, spacing and icons follow registry 4.53, and the versions are current (2026-12-22)
+
+Refs mzizi-dev/mzizi-registry#838.
+
+- `foundations/` states the Bundu Order sizes: the spacing ladder, the 5px smallest corner, page margins of 17, 28, 35 and 42px, controls at 42 / 45 / 49 / 56px on touch and 28 / 33 / 36 / 42 / 49px on a desktop, and Mzizi's own 205 icons.
+- The registry's count is 698 on every page that states it (it was 693).
+- The MCP server is 0.29.0, the skills bundle 0.28.0 and the Rust crates 0.13.0. `toolchain/overview` says twelve skills, as `toolchain/skills` does.
+- The site description says that four pilots have run, as the pages do. It said two.
+
+### Changed — the plugins install from mzizi-dev/mzizi-plugin, in Claude Code and Codex (2026-12-22)
+
+`toolchain/skills` and `toolchain/connect` give the plugins' new repository and say what someone who installed from `mzizi-dev/mzizi-registry` should do. The Codex install is documented with the commands that were run, in place of the notes that said to wait for mzizi-registry#520. The top of `toolchain/connect` no longer says that no client was run: the plugin was, in both.
+
+### Fixed — the Kweli lockup example writes Mukoko (2026-12-13)
+
+On `patterns/kweli-address`, the `BrandMark` lockup example's tagline reads `Mukoko · Africa`, as the registry's `app/brand-mark` contract 1.4.0 does (mzizi-dev/mzizi-registry#793). It was the last lowercase wordmark on the site that the 2026-11-23 capitalisation pass left.
+
+### Fixed — Published Roots and toolchain versions (2026-12-14)
+
+Update the Roots installation examples to 0.12, the CLI to 0.15.0 and the skills bundle to 0.25.0.
 
 ### Added — Server layers page (2026-12-08)
 

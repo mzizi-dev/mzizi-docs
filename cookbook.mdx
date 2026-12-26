@@ -8,22 +8,21 @@ icon: "chef-hat"
 <Warning>
   Mzizi is a Phase 0 prototype. These recipes show how the toolchain works today; they do not
   show that Mzizi beats anything. The kill-criterion run has not happened, and four small pilots
-  showed no advantage ([results](/pilots)). Every output below was produced by running `mz` built
-  from the language's `main` at `9766929` (`v0.12.0`) on 29 October 2026, except where a recipe
-  says it was not run.
+  showed no advantage ([results](/pilots)). The outputs below were produced on 29 October 2026 by `mz` built
+  from the language's `v0.12.0` (`9766929`), except where a recipe says it was not run or gives a
+  later version.
 </Warning>
 
 [The Playbook](/playbook) says why the project works this way. This page is the how. You need a
-checkout of [`mzizi-dev/mzizi`](https://github.com/mzizi-dev/mzizi) and a Rust toolchain; the
-compiler has no dependencies.
+checkout of [`mzizi-dev/mzizi`](https://github.com/mzizi-dev/mzizi), a Rust toolchain for `mz build`
+and `mz run`, and the `mz` that comes with the Mzizi CLI.
 
 ```bash
 git clone https://github.com/mzizi-dev/mzizi && cd mzizi
-cargo build --release -p mzizi-lang-compiler    # builds target/release/mz
-export PATH="$PWD/target/release:$PATH"
+npm i -g @nyuchi/mzizi-cli    # or: cargo install mzizi-cli --locked
 ```
 
-All the commands on this page are the ones the binary on `main` dispatches: `check`, `fix`,
+All the language commands on this page are ones the released binary dispatches: `check`, `fix`,
 `contract`, `outline`, `hash`, `ir`, `build`, `run` and `harness`. Commands that are designed but
 not built (`mz refs`, `mz path`, `mz patch`, `mz diff`, `mz test`, `mz fmt`) are not used here.
 
@@ -194,9 +193,8 @@ mz run examples/hello.mz         # prints: hello, world
 mz run --release examples/fib.mz # a release build
 ```
 
-On 29 October 2026 each of the eight example programs (`hello`, `fib`, `numbers`, `control`,
-`errors`, `collections`, `records`, `text`), run with `mz run`, printed exactly its
-`.expected` file. The `.expected` files are CI's oracle; add one for any example you add.
+On 22 December 2026, at `v0.24.0`, each of the twelve example programs with an `.expected` file
+(nine in `examples/`, three in `examples/components/`) printed exactly that file. The `.expected` files are CI's oracle; add one for any example you add.
 
 A program is where the idioms other languages bring get caught with fixes. Writing `x = 2 ** 3`
 inside `fn main` gave two diagnostics on this run:

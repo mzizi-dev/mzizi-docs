@@ -2,6 +2,11 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "sequoia",
   "name": "Mzizi",
+  "logo": {
+    "light": "/images/logo/mzizi-light.svg",
+    "dark": "/images/logo/mzizi-dark.svg",
+    "href": "/"
+  },
   "colors": {
     "primary": "#4A616B",
     "light": "#C9D2D7",
@@ -30,7 +35,7 @@
   "navigation": {
     "tabs": [
       {
-        "tab": "Language",
+        "tab": "The language",
         "groups": [
           {
             "group": "Start here",
@@ -64,15 +69,15 @@
         ]
       },
       {
-        "tab": "Toolchain",
+        "tab": "CLI",
         "groups": [
           {
             "group": "Toolchain",
             "pages": [
+              "toolchain/cli",
               "toolchain/overview",
               "compiler",
               "toolchain/mcp",
-              "toolchain/cli",
               "toolchain/skills",
               "toolchain/connect"
             ]
@@ -132,6 +137,10 @@
               "patterns/observability",
               "patterns/lazy-loading",
               "patterns/mobile-first",
+              "patterns/product-shell",
+              "patterns/reading-page",
+              "patterns/profile-and-settings",
+              "patterns/television",
               "patterns/dashboard",
               "patterns/dashboard-standard",
               "patterns/discover-standard",
@@ -209,7 +218,11 @@
     "links": [
       {
         "label": "GitHub",
-        "href": "https://github.com/mzizi-dev/mzizi"
+        "href": "https://github.com/mzizi-dev"
+      },
+      {
+        "label": "Registry API",
+        "href": "https://api.mzizi.dev/v1/ui"
       }
     ],
     "primary": {
@@ -236,6 +249,101 @@
     },
     "links": [
       {
+        "header": "Explore",
+        "items": [
+          {
+            "label": "Overview",
+            "href": "https://mzizi.dev"
+          },
+          {
+            "label": "The language",
+            "href": "https://mzizi.dev/language"
+          },
+          {
+            "label": "CLI",
+            "href": "https://mzizi.dev/cli"
+          },
+          {
+            "label": "Components",
+            "href": "https://mzizi.dev/components"
+          },
+          {
+            "label": "Playground",
+            "href": "https://mzizi.dev/playground"
+          },
+          {
+            "label": "Architecture",
+            "href": "https://mzizi.dev/architecture"
+          },
+          {
+            "label": "Tokens",
+            "href": "https://mzizi.dev/tokens"
+          },
+          {
+            "label": "Bundu floor",
+            "href": "https://mzizi.dev/bundu-floor"
+          },
+          {
+            "label": "Spacing",
+            "href": "https://mzizi.dev/spacing"
+          },
+          {
+            "label": "Skills",
+            "href": "https://mzizi.dev/skills"
+          },
+          {
+            "label": "Observability",
+            "href": "https://mzizi.dev/observability"
+          },
+          {
+            "label": "Ecosystem",
+            "href": "https://mzizi.dev/ecosystem"
+          }
+        ]
+      },
+      {
+        "header": "For agents",
+        "items": [
+          {
+            "label": "llms.txt",
+            "href": "https://mzizi.dev/llms.txt"
+          },
+          {
+            "label": "MCP server",
+            "href": "https://mcp.mzizi.dev/mcp"
+          },
+          {
+            "label": "Registry API",
+            "href": "https://api.mzizi.dev/v1/ui"
+          }
+        ]
+      },
+      {
+        "header": "The org",
+        "items": [
+          {
+            "label": "github.com/mzizi-dev",
+            "href": "https://github.com/mzizi-dev"
+          },
+          {
+            "label": "mzizi (the language)",
+            "href": "https://github.com/mzizi-dev/mzizi"
+          },
+          {
+            "label": "mzizi-registry",
+            "href": "https://github.com/mzizi-dev/mzizi-registry"
+          },
+          {
+            "label": "Privacy",
+            "href": "https://mzizi.dev/legal/privacy"
+          },
+          {
+            "label": "Terms of use",
+            "href": "https://mzizi.dev/legal/terms"
+          }
+        ]
+      },
+      {
         "header": "Contact",
         "items": [
           {
@@ -250,5 +358,5 @@
       }
     ]
   },
-  "description": "Mzizi is a research language and compiler in Rust whose syntax, type system and compiler feedback loop are designed for machine authorship by small open-weight models. Phase 0 is a prototype front end; two small pilots have run and neither showed an advantage."
+  "description": "Mzizi is a research language and compiler in Rust whose syntax, type system and compiler feedback loop are designed for machine authorship by small open-weight models. Phase 0 is a prototype; four small pilots have run and none showed an advantage."
 }

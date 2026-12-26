@@ -3,13 +3,12 @@ title: "Mzizi: a general-purpose programming language"
 description: "Built to make Rust better, the way TypeScript makes JavaScript better: no borrows, lifetimes or ownership in the language you write, with the language harness as its spine, the layer an agent reads. That is the goal Phase 0 measures, not a result. Its goal is to be used instead of TypeScript, Python and C++. It is a Phase 0 prototype, and none of the four pilots showed an advantage."
 sidebarTitle: "Overview"
 icon: "sprout"
-mode: "wide"
 ---
 
 <Note>
   **Read [Status](/status) first.** Mzizi is a Phase 0 research prototype. Its goal is a
   goal, not a result. The language's front end exists in its toolchain and is tested: a lexer, a recovering parser, a name and type resolver, an
-  agent diagnostic protocol, contract evaluation, a content-addressed IR and nine primitives
+  agent diagnostic protocol, contract evaluation, a content-addressed IR and twelve primitives
   written in Mzizi. A first backend slice is in: a `service` with HTTP routes and handlers,
   which `mz build` lowers to a local Rust + axum package. A [`program`](/programs) slice is in
   too: functions, bindings, numbers, `match`, loops, results, collections, records with methods
@@ -89,10 +88,10 @@ best existing language for each kind of task.** That is
 and [charter v0.4](/charter) §4 states it. Two task families gate, on held-out tasks with a
 ~7B model:
 
-| Family    | What the agent writes                             | Measured against                                                                                                                    |
-| --------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `ui-spec` | UI components, from a language-neutral `spec.md`  | Rust with Dioxus and with Leptos, TypeScript with React (all exist; Leptos has never run, React only in pilots 3 and 4)             |
-| `backend` | HTTP handlers and services, scored by HTTP probes | TypeScript (Hono), Python (FastAPI), Go, C++20 and Rust (axum), none added yet. The Mzizi arm, `mzizi-be`, exists and has never run |
+| Family    | What the agent writes                             | Measured against                                                                                                             |
+| --------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `ui-spec` | UI components, from a language-neutral `spec.md`  | Rust with Dioxus and with Leptos, TypeScript with React (all exist; Leptos has never run, React only in pilots 3 and 4)      |
+| `backend` | HTTP handlers and services, scored by HTTP probes | TypeScript (Hono), Python (FastAPI), Go, C++20 and Rust (axum). All exist, with the Mzizi arm, `mzizi-be`; none has ever run |
 
 Nothing has been measured against that goal yet. The four pilots so far (two on 2026-09-27,
 which ported registry UI components into Mzizi and Dioxus, and two on 2026-10-29, on a
@@ -119,8 +118,8 @@ goal. See [the benchmark](/benchmark) for every arm and its state.
   service's run in process, tested over generated requests, not proven.
 - **A wider benchmark.** The benchmark will extend to TypeScript and React on UI tasks, and to
   TypeScript, Python, Go, C++ and Rust on backend tasks. Today it has Dioxus, Leptos and
-  React arms for UI components and the `mzizi-be` arm for the backend; only the Dioxus and React arms have
-  ever run, and the other-language backend arms are not added yet.
+  React arms for UI components, and `mzizi-be` and all five other-language arms for the backend. Only
+  the Dioxus and React arms have ever run.
 - **M1, a language that computes, is met on `main`.** Every Tier 1 row of the tracker is ✅ since
   the fourth release of 8 October 2026, built in waves under
   [mzizi#69](https://github.com/mzizi-dev/mzizi/issues/69). The design (RFC-0013) and its waves
@@ -158,7 +157,7 @@ goal. See [the benchmark](/benchmark) for every arm and its state.
     Every feature registered once and served to agents by `mz harness`: what is enforced,
     and what is written by hand.
   </Card>
-  <Card title="The nine primitives" icon="layers" href="/primitives">
+  <Card title="The twelve primitives" icon="layers" href="/primitives">
     Real `.mz` source with real contracts, gated in CI, and why primitives are copied files
     and not crates.
   </Card>

@@ -35,7 +35,7 @@ advises the value. **Not set** means the system gives no value.
 | Requirement      | Mzizi, the Bundu floor                                                                                                                                                             | WCAG 2.2                                                | Apple HIG                                        | Material 3                                                  | Anthropic brand |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------ | ----------------------------------------------------------- | --------------- |
 | Line height      | **1.5** body, the default, enforced                                                                                                                                                | Content must survive 1.5 (1.4.12)                       | About 1.29 (17 pt on 22 pt leading)              | 1.5 on Body Large (16 sp on 24 sp)                          | Not set         |
-| Spacing          | **Layered by component level, enforced.** Controls 17 and 12 padding, 9 gap. Cards 21 padding, 14 gap. Containers 28. Page edge 17 to 28. Sections 49, dense 28. Pills 9, chips 12 | Only through 2.5.8 spacing and 1.4.12                   | Layout margins: safe areas and standard margins  | 8 dp grid, 4 dp for small elements                          | Not set         |
+| Spacing          | **Layered by component level, enforced.** Controls 17 and 12 padding, 9 gap. Cards 21 padding, 14 gap. Containers 28. Page edge 17 to 42. Sections 49, dense 28. Pills 9, chips 12 | Only through 2.5.8 spacing and 1.4.12                   | Layout margins: safe areas and standard margins  | 8 dp grid, 4 dp for small elements                          | Not set         |
 | Focus            | **2 px ring, 2 px offset**, enforced. Full keyboard support through Radix primitives                                                                                               | Visible focus (2.4.7 AA); 2.4.13 Focus Appearance (AAA) | System focus rings and Full Keyboard Access      | State layer and focus indicator per component               | Not set         |
 | Who can lower it | **No one.** No brand pack, density layer, component or app. One documented opt-out: `data-mzizi-sizes="legacy"`                                                                    | Conformance: a page meets the level or it does not      | Each app: Guidelines, plus App Review (advisory) | Each app: Guidelines, plus Accessibility Scanner (advisory) | Not set         |
 
@@ -143,7 +143,8 @@ the same split explicit and testable.
 
 ## Sources
 
-- **Mzizi:** mzizi-registry v4.45.0 (`lib/tokens/roles.source.ts`), with the owner's ruling of 19 November 2026.
+- **Mzizi:** mzizi-registry v4.67.0 (`lib/tokens/roles.source.ts`), with the owner's rulings of 19 November and
+  22 December 2026.
 - **WCAG 2.2:** [w3.org/TR/WCAG22](https://www.w3.org/TR/WCAG22/). Criteria 1.4.3, 1.4.6, 1.4.11,
   1.4.12, 2.4.7, 2.4.13, 2.5.5 and 2.5.8.
 - **Apple:** [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines)
@@ -153,6 +154,6 @@ the same split explicit and testable.
 - **Anthropic:** the brand guidelines for colours and typefaces. Contrast ratios are computed with
   the WCAG 2 relative-luminance formula.
 - **Modern web guidance:** [form-factor adaptation and accessibility](https://github.com/GoogleChrome/modern-web-guidance),
-  at 24px by default and 45px under `pointer: coarse`.
+  at 24px by default and 44px under `pointer: coarse`.
 
 For the rule that sets the spacing values, see [the spacing layers](/foundations/spacing-layers).

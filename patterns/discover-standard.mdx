@@ -17,8 +17,7 @@ no framework and no client JavaScript). Their contracts live in the registry, in
 Tracking: [mzizi-registry#413](https://github.com/mzizi-dev/mzizi-registry/issues/413).
 
 <Note>
-  The standard is new. The components ship in the next `@bundu/ui` release; npm serves 0.2.0
-  until the owner publishes it. Every component has a pure `.astro` and a `.tsx` in the
+  The components are on npm, in `@bundu/ui` since 0.3.0 (5 October 2026). Every component has a pure `.astro` and a `.tsx` in the
   registry, both held to its contract, so the Next.js apps (news, events, weather) adopt it
   through the registry's React build (`mz add discover-card --target tsx`, or
   `npx shadcn add https://api.mzizi.dev/v1/ui/discover-card`), and Astro sites through
@@ -120,7 +119,7 @@ actions sit above it and stay separately focusable. `external` marks a link to a
   on a `style` attribute, so a site can run with `script-src 'none'` and `style-src 'self'`, as
   circles.mukoko.com does. JSON-LD is data, not script.
 - **"Open in Mukoko" is one canonical https link**: `https://mukoko.com/open/<service>/<id>`
-  (`OpenInApp` 1.1.0's `service` and `id`). The apps claim it as a universal link and app link,
+  (`OpenInApp`'s `service` and `id`, from contract version 1.1.0). The apps claim it as a universal link and app link,
   and on the web a resolver sends the reader to the service's page for the item (see
   [the detail pattern](/patterns/discover-detail#open-in-mukoko)). An explicit `href` stays as
   an override. A bare `mukoko://` link does nothing without the app, so it is never the `href`.
@@ -155,12 +154,18 @@ Each Discover contract has a `template` state with placeholders where this matte
 
 ## Density, brand and accessibility
 
-Discover pages are public and touch-first. The search field is 49px on touch and 36px on a mouse,
-and its button is 49px on touch and drawn at 36px on a mouse, where the drawn box is the hit
-region, above the 24px desktop floor (the two tiers of the [Bundu floor](/foundations/bundu-floor)). "See all", "Load more", "Open in Mukoko", the
-category chips, the navigation links and the home link are links that predate the floor: their
-contracts record them as gaps until they move onto a size role or take the `hit-area` class,
-so do not copy their heights.
+Discover pages are public and touch-first. The search field is 45px on touch and 36px on a mouse,
+and its button is 42px on touch, inside a 45px hit region, and drawn at 36px on a mouse, where the drawn box is the hit
+region, above the 24px desktop floor (the two tiers of the [Bundu floor](/foundations/bundu-floor)).
+
+The links are on the floor too, as their contracts record at registry 4.67:
+
+| Link                                        | Mouse | Touch                          |
+| ------------------------------------------- | ----- | ------------------------------ |
+| Category chip, navigation link, home link   | 33px  | 45px                           |
+| "See all", and the app link on a card       | 33px  | 42px, inside a 45px hit region |
+| "Load more"                                 | 36px  | 42px, inside a 45px hit region |
+| "Open in Mukoko", the page's call to action | 36px  | 49px                           |
 
 The layout never varies by brand. A brand changes the overlay stylesheet (`--primary` and
 `--ring`, its mineral) and the `brand` slot (its mark). The hero wash, the card monogram, the
@@ -178,7 +183,8 @@ with `aria-current`.
 ## Contracts
 
 The eleven contracts are `contracts/discover/<name>.contract.json` in the registry, in the
-same format as the Dashboard Standard's ([Component contracts](/registry/contracts)):
+same format as the Dashboard Standard's ([Component contracts](/registry/contracts)). The five parts
+of the [detail pattern](/patterns/discover-detail) sit beside them, sixteen contracts in all:
 
 | Contract                    | Component         | Node |
 | --------------------------- | ----------------- | ---- |
@@ -197,8 +203,9 @@ same format as the Dashboard Standard's ([Component contracts](/registry/contrac
 `mzizi-dev/packages-npm` renders every component in every state and evaluates each clause,
 check and density row, the brand-overlay and no-inline-style rule, the no-JS rule, and that the
 `.astro` file's props and slots are exactly the contract's. `src/discover/discover.test.ts`
-also renders a whole Discover page and the server-filled mode. No React or Rust build exists
-yet; a port is done when it passes the same contract.
+also renders a whole Discover page and the server-filled mode. The registry holds the React
+build of every component to the same contract. No Rust build exists yet; a port is done when it
+passes the same contract.
 
 ## How to adopt
 
@@ -223,9 +230,9 @@ yet; a port is done when it passes the same contract.
         canonical={Astro.url.href} siteName="Mukoko Circles" image={og} jsonLd={ld} />
     </head>
     <body>
-      <DiscoverShell homeLabel="mukoko circles, home"
+      <DiscoverShell homeLabel="Mukoko Circles, home"
         nav={[{ label: "All circles", href: "/circles" }]}>
-        <Fragment slot="brand"><Mark /> mukoko circles</Fragment>
+        <Fragment slot="brand"><Mark /> Mukoko Circles</Fragment>
         <a slot="action" class="btn-primary" href="/create">Create a circle</a>
         <slot />
       </DiscoverShell>

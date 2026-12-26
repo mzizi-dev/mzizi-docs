@@ -1,0 +1,105 @@
+---
+title: "Television"
+description: "Menus, settings and focus for a screen that people use with a remote: four arrows, OK and Back."
+sidebarTitle: "Television"
+icon: "monitor"
+---
+
+A television has no pointer and no Tab key. People move with four arrows, choose with OK and leave
+with Back, from across the room. These three registry items make an app work that way. They came on
+24 December 2026, are in
+[the React build](/registry/overview#two-builds-of-the-same-components), and run in a web view on a
+TV or on a sign in a shop window.
+
+| Item                                                                          | What it is                                                    |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| [`mzizi-tv-nav`](https://mzizi.dev/components/mzizi-tv-nav)                   | The app's menu: a floating bar, and a sidebar with everything |
+| [`mzizi-tv-settings`](https://mzizi.dev/components/mzizi-tv-settings)         | Settings, with the sections down the side                     |
+| [`use-remote-navigation`](https://mzizi.dev/components/use-remote-navigation) | A hook that moves focus with the arrow keys                   |
+
+## Install
+
+```bash
+npx shadcn@latest add \
+  https://api.mzizi.dev/v1/ui/mzizi-tv-nav \
+  https://api.mzizi.dev/v1/ui/mzizi-tv-settings
+```
+
+The hook comes with them. Copy the two sheets into your project and load each once in the global
+stylesheet:
+[`mzizi-tv-nav.css`](https://github.com/mzizi-dev/mzizi-registry/blob/main/styles/pattern/mzizi-tv-nav.css)
+and
+[`mzizi-tv-settings.css`](https://github.com/mzizi-dev/mzizi-registry/blob/main/styles/pattern/mzizi-tv-settings.css).
+
+## The menu
+
+```tsx
+import { MziziTvNav } from "@/components/ui/mzizi-tv-nav"
+
+export function TvApp({ screen, settingsOpen }) {
+  return (
+    <MziziTvNav
+      items={mainSections}
+      sidebarItems={everything}
+      activeId="weather"
+      paused={settingsOpen}
+    >
+      {screen}
+    </MziziTvNav>
+  )
+}
+```
+
+- **Five sections at most** in the bar, the same ones as on the phone. Left past its first item opens
+  the sidebar. Right or Back closes it.
+- **The bar fades after ten seconds**, so a TV left alone shows only the picture. The next key only
+  brings it back, OK included, so nobody opens something that they could not see. `hideAfter={0}`
+  keeps the bar.
+- **Focus always has a place.** When the bar fades, focus goes to the current section. The focused
+  item is a full pill with a ring, plain from a sofa.
+- `onSidebarChange` tells a TV app when Back should close the sidebar and not leave the app.
+- A screen that scrolls leaves room at its foot for the bar.
+
+## The screen's own controls
+
+Mark the page and the remote finds its way. No code is needed for each control.
+
+```tsx
+<div data-remote-grid>
+  <div data-remote-row>{/* three cards */}</div>
+  <div data-remote-row>{/* three cards */}</div>
+</div>
+```
+
+| Attribute                    | What it does                                                                   |
+| ---------------------------- | ------------------------------------------------------------------------------ |
+| `data-remote-row`            | One control, or a wrapper around several. Up and down go from row to row       |
+| `data-remote-grid`           | Around rows of equal items. Up and down keep to the same spot                  |
+| `data-remote-column`         | Around rows that stand beside other rows. Left and right cross between columns |
+| `data-remote-column="alone"` | A column that up and down do not lead into from outside                        |
+
+Moving into a row lands on its chosen control, and otherwise on its first one. In a text field, left
+and right still move the cursor. On a right-to-left page, left and right swap.
+
+A dialog outside the menu can use the hook by itself:
+
+```tsx
+const panel = useRef(null)
+useRemoteNavigation(panel, open)
+```
+
+## Settings on a television
+
+`mzizi-tv-settings` takes the place of the tabs on
+[the settings page](/patterns/profile-and-settings) and holds the same parts, which already carry
+their row marks. Up and down show each section, right goes into it, left comes back and Back closes
+the page. Set `paused` on the menu while it is open.
+
+Typing and choosing files are hard with a remote. Use a section's `description` to send people to
+their phone for those.
+
+## Text
+
+People read a television from across the room. Give a [reading page](/patterns/reading-page)
+`screen="tv"` for larger text. A remote scrolls by moving focus, so give each part of a long text
+`data-remote-row` and `tabIndex={0}`.

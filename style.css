@@ -6,7 +6,7 @@
  * See https://www.mintlify.com/docs/customize/custom-scripts.
  *
  * THE SOURCE. docs.mzizi.dev wears mzizi.dev's theme (owner decision,
- * 2026-09-30). mzizi.dev's theme is `@bundu/ui` 0.2.0 — `theme.css`,
+ * 2026-09-30). mzizi.dev's theme is `@bundu/ui`, from 0.2.0 on — `theme.css`,
  * `tokens.css`, `color-scheme.css` and the `brand-mzizi.css` overlay — so every
  * value here and in docs.json's `colors` and `background` is read from that
  * package's `tokens.json` (`resolved.light` / `resolved.dark`) or from canon
@@ -40,9 +40,9 @@
  * canonical hex toward #000000, first step that passes; 12 steps for
  * hematite). In dark mode it is the same value as `-aa`.
  *
- * mzizi.dev itself colours prose links with `--info` (cobalt) and uses
- * hematite for `--primary` and `--ring` (buttons and the focus ring). Mintlify
- * has one accent for both roles, so the docs take the brand one.
+ * Links in a page's text are the exception: they take mzizi.dev's link colour,
+ * `--info` (cobalt), in the "Links" rule below. Hematite stays the accent for
+ * buttons, the menu's current page and the focus ring.
  *
  * scripts/check-contrast.mjs enforces the above in CI.
  *
@@ -109,4 +109,220 @@ html {
   html {
     font-size: 18px;
   }
+}
+
+/*
+ * THE CHROME, matched to mzizi.dev (owner, 2026-12-22: mzizi.dev, its beta and
+ * the docs look the same). The rules below reach Mintlify through the hooks its
+ * docs list for custom CSS (`.nav-tabs-item`, `[data-component-name]`,
+ * `[data-search-item]`, `.card`, `.callout`), so a Mintlify change can only undo
+ * them, not break a page. icons.css swaps the page icons for Mzizi's own.
+ *
+ * Sizes are the registry's (4.53.0, `styles/pattern/tokens.css`), in px here
+ * because this site's root font size is not 16px: a control is drawn at 42px on
+ * a touch screen, inside a 45px hit region, and at 36px with a mouse. A corner
+ * is 14px on a card and 7px on a small part, and every button is a pill.
+ */
+:root {
+  --mz-control: 42px;
+  --mz-hit: 45px;
+  --mz-strip: 6px;
+  --mz-cobalt: #0047ab;
+  --mz-tanzanite: #4b0082;
+  --mz-malachite: #004d40;
+  --mz-gold: #5d4037;
+  --mz-terracotta: #a0522d;
+  --mz-sodalite: #283593;
+  --mz-copper: #bf5a36;
+}
+
+.dark {
+  --mz-cobalt: #00b0ff;
+  --mz-tanzanite: #b388ff;
+  --mz-malachite: #64ffda;
+  --mz-gold: #ffd740;
+  --mz-terracotta: #e1b07e;
+  --mz-sodalite: #3d5afe;
+  --mz-copper: #ff8a65;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --mz-control: 36px;
+    --mz-hit: 36px;
+  }
+}
+
+/* Content fills the space between the menu and the page's contents list
+ * (owner, 2026-12-22: "Why is content still half only"). The column is 959px,
+ * 7 x 137, for tables, code and cards. A line of text stops at mzizi.dev's
+ * 833px. Mintlify's own column is 688px. */
+:root {
+  --content-width: 959px;
+}
+
+#content > :is(span[data-as="p"], ul, ol, blockquote),
+[data-layout-item="page-header"] > :not(:has(h1)) {
+  max-width: 833px;
+}
+
+/* Headings take Mzizi's website sizes, as mzizi.dev draws them (owner, 2026-12-22:
+ * "Headings need to be a bit bigger outdoor readable", for sites only; registry
+ * 4.55.0, `data-mzizi-headings="site"`). First a phone, then 768px and up. The line
+ * heights are the registry's. A heading inside a card or a step keeps its size. */
+#page-title {
+  font-size: 35px;
+  line-height: 1.15;
+}
+
+#content > h2 {
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+#content > h3 {
+  font-size: 27px;
+  line-height: 1.25;
+}
+
+#content > h4 {
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+@media (min-width: 768px) {
+  #page-title {
+    font-size: 48px;
+  }
+
+  #content > h2 {
+    font-size: 36px;
+  }
+
+  #content > h3 {
+    font-size: 30px;
+  }
+}
+
+/* The logo at the size mzizi.dev draws it: the mark is 29px on a phone and 35px
+ * on a desktop, inside a lockup with a margin of its own. */
+:is([data-layout-item="topbar"], [data-layout-item="mobile-nav"]) .nav-logo {
+  height: 35px;
+  width: auto;
+}
+
+@media (min-width: 1024px) {
+  [data-layout-item="topbar"] .nav-logo {
+    height: 42px;
+  }
+}
+
+/* Links in a page's text take mzizi.dev's link colour, `--info` (cobalt), with an
+ * underline of the same colour. Cards, heading anchors and the menus keep their
+ * own colours. Measured as above: #0047AB on #F3F3F1 is Lc 80.9. #00B0FF on
+ * #0E0D0C is Lc -54.7, under the Lc 75 the accent is held to; it is the value
+ * mzizi.dev uses, so a change belongs in `@bundu/ui` first. */
+#content :is(a.link, [data-component-item="link"]) {
+  color: var(--mz-cobalt);
+  border-bottom-color: currentcolor;
+  text-decoration-color: currentcolor;
+}
+
+/* A callout sets its links to the text's own colour. Mintlify marks that important
+ * inside a cascade layer, and an important rule in a layer beats one in this file,
+ * `!important` or not. `color` is therefore out of reach, so this fills the letters
+ * and draws the underline instead. */
+#content :is(.callout, [role="note"]) a {
+  -webkit-text-fill-color: var(--mz-cobalt);
+  border-bottom-color: var(--mz-cobalt);
+  text-decoration-color: var(--mz-cobalt);
+}
+
+/* The cookie notice's buttons are pills too. Their corner is important inside a
+ * layer as well, so this sets the variables the corner is drawn from, and clips the
+ * button to a pill in case Mintlify writes the size out. The clip is off while a
+ * button has keyboard focus, because it would hide the focus ring. */
+button[data-testid*="consent"][data-testid$="-button"],
+:is([aria-label="We value your privacy"], [data-testid*="consent-banner"])
+  button {
+  --button-border-radius: 9999px;
+  --radius-md: 9999px;
+  --radius-lg: 9999px;
+  --radius-xl: 9999px;
+  --radius-2xl: 9999px;
+  border-radius: 9999px;
+  min-height: var(--mz-control);
+}
+
+button[data-testid*="consent"][data-testid$="-button"]:not(:focus-visible),
+:is([aria-label="We value your privacy"], [data-testid*="consent-banner"])
+  button:not(:focus-visible) {
+  clip-path: inset(0 round 9999px);
+}
+
+/* The mineral strip: seven equal bands down the left edge, as mzizi.dev's
+ * `MineralStrip` draws it. Decoration only, so it takes no clicks. */
+body::before {
+  content: "";
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--mz-strip);
+  z-index: 50;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--mz-cobalt) 0 calc(100% / 7),
+    var(--mz-tanzanite) 0 calc(200% / 7),
+    var(--mz-malachite) 0 calc(300% / 7),
+    var(--mz-gold) 0 calc(400% / 7),
+    var(--mz-terracotta) 0 calc(500% / 7),
+    var(--mz-sodalite) 0 calc(600% / 7),
+    var(--mz-copper) 0
+  );
+}
+
+/* Buttons are pills at the standard control height. The "Copy page" button is two
+ * joined halves, so each half rounds its outer side only. */
+[data-component-name="primary-header-button"],
+[data-component-name="primary-header-button"] a,
+[data-search-item="trigger"] {
+  border-radius: 9999px;
+}
+
+a[data-component-name="primary-header-button"],
+[data-component-name="primary-header-button"] a,
+[data-search-item="trigger"] {
+  min-height: var(--mz-control);
+}
+
+#page-context-menu button {
+  min-height: var(--mz-control);
+}
+
+#page-context-menu button:first-of-type {
+  border-start-start-radius: 9999px;
+  border-end-start-radius: 9999px;
+}
+
+#page-context-menu button:last-of-type {
+  border-start-end-radius: 9999px;
+  border-end-end-radius: 9999px;
+}
+
+/* The menu links are drawn at the small control height, with the same tap region. */
+.nav-tabs-item {
+  min-height: var(--mz-hit);
+}
+
+/* Cards and callouts take the card corner, code blocks the same; a chip of
+ * inline code takes the small one. */
+.card,
+.callout,
+.code-block {
+  border-radius: 14px;
+}
+
+:not(pre) > code {
+  border-radius: 7px;
 }

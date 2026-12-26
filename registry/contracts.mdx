@@ -1,6 +1,6 @@
 ---
 title: "Component contracts"
-description: "The machine-readable, versioned contract each Dashboard Standard component carries: where the files are, what a contract states, how it is checked, and how to change one."
+description: "The machine-readable, versioned contract a Mzizi component carries: where the files are, what a contract states, how it is checked, and how to change one."
 sidebarTitle: "Contracts"
 icon: "list-checks"
 ---
@@ -13,12 +13,16 @@ also be updated, same as the mzizi language — every component should have a co
 The contracts live in the registry, in
 [`mzizi-dev/mzizi-registry` `contracts/`](https://github.com/mzizi-dev/mzizi-registry/tree/main/contracts),
 added on 4 October 2026 ([mzizi-registry#406](https://github.com/mzizi-dev/mzizi-registry/pull/406),
-tracking issue [#404](https://github.com/mzizi-dev/mzizi-registry/issues/404)). The first
-family, `app/`, covers the 31 server-rendered app components of `@bundu/ui`
-(`@bundu/ui/app/*.astro`, built in `mzizi-dev/packages-npm`). The second family, `discover/`, covers the
-eleven Discover components (`@bundu/ui/discover/*.astro`): the
-[Mzizi Discover Standard](/patterns/discover-standard), added on 4 October 2026
-([mzizi-registry#413](https://github.com/mzizi-dev/mzizi-registry/issues/413)).
+tracking issue [#404](https://github.com/mzizi-dev/mzizi-registry/issues/404)). At registry 4.67
+there are 89 component contracts in four families, and a fifth family for libraries:
+
+| Family      | Contracts | What it covers                                                                                                                                                                                       |
+| ----------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `app/`      | 45        | The [Dashboard Standard](/patterns/dashboard-standard): the server-rendered app components of `@bundu/ui` (`@bundu/ui/app/*.astro`)                                                                  |
+| `discover/` | 16        | The [Discover Standard](/patterns/discover-standard) and its [detail pattern](/patterns/discover-detail) (`@bundu/ui/discover/*.astro`)                                                              |
+| `site/`     | 9         | The marketing-site components: hero, sections, container, breadcrumb, head metadata, icons and the mineral strip                                                                                     |
+| `ui/`       | 19        | Registry primitives in every format, the [Kweli Address](/patterns/kweli-address) parts, the trust meter and the verified badge                                                                      |
+| `lib/`      | 7         | Libraries with no markup (circuit breaker, retry, bulkhead, rate limiter, fallback chain, deadline, chaos engine), in a format of their own: named invariants, each held by a test in its Rust crate |
 
 <Note>
   A contract is the specification. Read it before you build or change an app component, in
@@ -28,25 +32,26 @@ eleven Discover components (`@bundu/ui/discover/*.astro`): the
 
 ## Where they live
 
-| File                                                                                                                                                       | What it is                                                                        |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| [`contracts/schema/component-contract.schema.json`](https://github.com/mzizi-dev/mzizi-registry/blob/main/contracts/schema/component-contract.schema.json) | The format (JSON Schema 2020-12)                                                  |
-| [`contracts/app/<name>.contract.json`](https://github.com/mzizi-dev/mzizi-registry/tree/main/contracts/app)                                                | One component's contract. The `app/` family is the Dashboard Standard             |
-| [`contracts/discover/<name>.contract.json`](https://github.com/mzizi-dev/mzizi-registry/tree/main/contracts/discover)                                      | One component's contract. The `discover/` family is the Discover Standard         |
-| [`contracts/index.json`](https://github.com/mzizi-dev/mzizi-registry/blob/main/contracts/index.json)                                                       | Every contract, with its version and its React (`.tsx`) and Rust (`.rs`) siblings |
-| [`contracts/README.md`](https://github.com/mzizi-dev/mzizi-registry/blob/main/contracts/README.md)                                                         | The coverage table, the recorded gaps, and how to add or change a contract        |
+| File                                                                                                                                                                                                                                                                         | What it is                                                                        |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| [`contracts/schema/component-contract.schema.json`](https://github.com/mzizi-dev/mzizi-registry/blob/main/contracts/schema/component-contract.schema.json)                                                                                                                   | The format (JSON Schema 2020-12)                                                  |
+| [`contracts/app/<name>.contract.json`](https://github.com/mzizi-dev/mzizi-registry/tree/main/contracts/app)                                                                                                                                                                  | One component's contract. The `app/` family is the Dashboard Standard             |
+| [`contracts/discover/<name>.contract.json`](https://github.com/mzizi-dev/mzizi-registry/tree/main/contracts/discover)                                                                                                                                                        | One component's contract. The `discover/` family is the Discover Standard         |
+| [`contracts/site/`](https://github.com/mzizi-dev/mzizi-registry/tree/main/contracts/site), [`contracts/ui/`](https://github.com/mzizi-dev/mzizi-registry/tree/main/contracts/ui) and [`contracts/lib/`](https://github.com/mzizi-dev/mzizi-registry/tree/main/contracts/lib) | The other three families                                                          |
+| [`contracts/index.json`](https://github.com/mzizi-dev/mzizi-registry/blob/main/contracts/index.json)                                                                                                                                                                         | Every contract, with its version and its React (`.tsx`) and Rust (`.rs`) siblings |
+| [`contracts/README.md`](https://github.com/mzizi-dev/mzizi-registry/blob/main/contracts/README.md)                                                                                                                                                                           | The coverage table, the recorded gaps, and how to add or change a contract        |
 
-The 31 `app/` contracts, by the [helix node](/architecture/nodes) each component belongs to:
+The 35 `app/` contracts, by the [helix node](/architecture/nodes) each component belongs to:
 
-| Node          | Contracts                                                                                                                                                                                                                    |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| N7 shell      | `app-shell`, `side-nav`, `workspace-switcher`, `quick-search`, `command-palette`, `top-bar-action`, `account-menu`                                                                                                           |
-| N6 pages      | `page-header`, `toolbar`, `toolbar-menu`, `stat-tiles`, `stat-tile`, `info-tip`, `empty-state`, `data-table`, `filter-bar`, `pagination`, `detail-panel`, `form-layout`, `form-field`, `state-message`, `toast`, `bar-chart` |
-| N3 brand      | `brand-mark`                                                                                                                                                                                                                 |
-| N2 primitives | `button`, `badge`, `card`, `alert`, `input`, `label`, `skeleton`                                                                                                                                                             |
+| Node          | Contracts                                                                                                                                                                                                                                                                     |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| N7 shell      | `app-shell`, `side-nav`, `workspace-switcher`, `quick-search`, `command-palette`, `top-bar-action`, `account-menu`                                                                                                                                                            |
+| N6 pages      | `page-header`, `toolbar`, `toolbar-menu`, `stat-tiles`, `stat-tile`, `info-tip`, `empty-state`, `data-table`, `filter-bar`, `pagination`, `detail-panel`, `form-layout`, `form-field`, `state-message`, `toast`, `bar-chart`, `confirm-action`, `plan-summary`, `tier-status` |
+| N3 brand      | `brand-mark`                                                                                                                                                                                                                                                                  |
+| N2 primitives | `button`, `badge`, `card`, `alert`, `input`, `label`, `skeleton`, `money`                                                                                                                                                                                                     |
 
-Each name is the file `contracts/app/<name>.contract.json`. Every one is at version 1.0.0 as of
-4 October 2026; `contracts/index.json` is the current list.
+Each name is the file `contracts/app/<name>.contract.json`. Each has its own version, 1.0.0 or
+later; `contracts/index.json` is the current list.
 
 ## What a contract states
 
@@ -77,7 +82,7 @@ Part of
   "kind": "primitive",
   "density": [
     { "part": "md", "select": "button", "fine": 36, "coarse": 48 },
-    { "part": "sm", "state": "link", "select": "a", "fine": 32, "coarse": 44 }
+    { "part": "sm", "state": "link", "select": "a", "fine": 33, "coarse": 42 }
   ],
   "noJs": {
     "script": "none",
@@ -131,11 +136,11 @@ check them once components are written in Mzizi; that is a design intention, not
 Three fields are rules every implementation meets, and the Astro contract test evaluates
 them:
 
-- **No JavaScript.** `noJs.script` is `none` for 29 of the 31. AppShell and CommandPalette are
+- **No JavaScript.** `noJs.script` is `none` for 33 of the 35 `app/` contracts. AppShell and CommandPalette are
   `enhancement`: each ships one script, and everything its `noJs.without` lists works when the
   script does not run. See [Without JavaScript](/patterns/dashboard-standard#without-javascript).
 - **Density.** Every interactive part declares a fine and a coarse height, and each row is
-  evaluated. Controls are dense on a mouse (mostly 32–40px drawn) and 45–49px on touch, and a
+  evaluated. Controls are dense on a mouse (mostly 28 to 42px drawn) and 42 to 49px on touch, and a
   control must keep a 45px hit region on a coarse pointer and 24px on a fine one. See
   [Density](/patterns/dashboard-standard#density).
 - **Theming.** A brand overlay changes colour only (`--primary`, `--ring`, AppShell's
@@ -158,31 +163,29 @@ them:
 ## Coverage and gaps
 
 Every contract has an `.astro` and a `.tsx` in the registry
-([mzizi-registry#397](https://github.com/mzizi-dev/mzizi-registry/issues/397)). The seven app
-primitives' `.tsx` are the registry's own `button`, `badge`, `card`, `alert`, `input`, `label`
-and `skeleton`, which share only their identity; every other `.tsx` keeps the whole contract.
-A `.rs` exists for `button`, `badge`, `card`, `input` and `label`;
+([mzizi-registry#397](https://github.com/mzizi-dev/mzizi-registry/issues/397)). Every `.tsx` keeps
+the whole contract except the app badge, which shares its slot and variants. Twelve contracts have
+a `.rs`: the site icon, the app badge, and `alert`, `button`, `card`, `device-code`, `input`,
+`label`, `markdown-renderer`, `safe-area-frame`, `skeleton` and `status-badge` in `ui/`.
 [#401](https://github.com/mzizi-dev/mzizi-registry/issues/401) tracks Rust ports of the rest. The coverage table in
 [`contracts/README.md`](https://github.com/mzizi-dev/mzizi-registry/blob/main/contracts/README.md#coverage)
 is kept true by the registry's test.
 
-Four contracts record gaps:
+A contract records where its build still falls short, in `gaps`. No contract has a control under
+the Bundu floor any more: the AppShell collapse toggle, the PageHeader "View docs" pill and the
+InfoTip are all 45px on touch. Two gaps in the Dashboard Standard are open:
 
-- **AppShell:** the collapse toggle is 32px on every pointer. On a touch screen at 64rem or
-  wider it is under the 45px hit region the Bundu floor sets (WCAG 2.5.8 is met at 24px;
-  2.5.5 is not).
-- **PageHeader:** the "View docs" pill is 24px on touch.
-- **InfoTip:** 32px on touch.
-- **BrandMark:** the Nyuchi, Mukoko and Kweli marks ship (Kweli on the registry's `staging`
-  branch, [mzizi-registry#544](https://github.com/mzizi-dev/mzizi-registry/pull/544)). Bundu,
-  Mzizi and the other sub-brands need their mark pairs before their dashboards can adopt the
-  standard.
+- **BrandMark:** the Nyuchi, Mukoko and Kweli marks ship. Bundu, Mzizi and the other sub-brands
+  need their mark pairs before their dashboards can adopt the standard.
+- **ConfirmAction:** focus stays on the trigger when the panel opens. Tab reaches the panel next.
+
+The `site/`, `ui/` and `lib/` contracts record theirs in the same field.
 
 ## Adding or changing a contract
 
 <Steps>
   <Step title="Edit the contract in the registry">
-    Edit or add `contracts/app/<name>.contract.json` and bump its `version` by the rules above.
+    Edit or add `contracts/<family>/<name>.contract.json` and bump its `version` by the rules above.
   </Step>
   <Step title="Update the index and the coverage table">
     `contracts/index.json` and the table in `contracts/README.md`. The registry's test fails if

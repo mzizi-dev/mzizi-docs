@@ -122,10 +122,10 @@ Two more pilots ran on 2026-10-29 and were published in the language's `CHANGELO
 `button`, `badge` and `card` tasks of the `ui-spec` family for the `mzizi` and `react` arms,
 three seeds each (18 episodes), in Mode 2: a fresh subagent per episode.
 
-| Pilot | Author                   | Episodes                      | What happened                                                                                                                                                                                   |
-| ----- | ------------------------ | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 3     | A frontier model         | 27 (the 18, and `dioxus` x 3) | 26 of 27 clean at iteration 1 with no defects. One `mzizi` `card` candidate added a slot the spec does not list (1 defect); another failed iteration 1 (`MZ0712`) and was clean at iteration 2. |
-| 4     | A smaller, cheaper model | 18                            | All 18 clean at iteration 1. One `mzizi` `card` candidate declared one slot where the spec lists seven (1 defect).                                                                              |
+| Pilot                                                                 | What happened                                                                                                                                                                                   |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pilot 3: a frontier model<br />27 episodes (the 18, and `dioxus` x 3) | 26 of 27 clean at iteration 1 with no defects. One `mzizi` `card` candidate added a slot the spec does not list (1 defect); another failed iteration 1 (`MZ0712`) and was clean at iteration 2. |
+| Pilot 4: a smaller, cheaper model<br />18 episodes                    | All 18 clean at iteration 1. One `mzizi` `card` candidate declared one slot where the spec lists seven (1 defect).                                                                              |
 
 **Read them as ceiling effects.** At these model sizes, on these public tasks, the metrics
 sit at the ceiling, so the arms are not separated and a difference of one defect in nine
@@ -216,9 +216,9 @@ the run possible; they are not a result. The gating task families are `ui-spec` 
    ([RFC-0011](/rfcs)): `mz check` checks a `service`, `mz contract` runs it, and `mz build`
    lowers it to an axum package that serves locally. The `mzizi-be` arm exists, with the probe
    crate `mzprobe` and B1 as its first task, whose Mzizi and axum references both hold all 59
-   of its facts. Still open: the runner does not score an episode with probes, tasks B2–B5 and
-   the other-language backend arms do not exist, and nothing has been measured. Until they
-   do, the `backend` family has not passed, and so neither has Phase 0.
+   of its facts. The runner now scores an episode with probes, and tasks B2–B5 and the
+   other-language backend arms exist. Still open: none of them has run, and nothing has been
+   measured. Until they do, the `backend` family has not passed, and so neither has Phase 0.
 
 ### The settings the plan is to register
 

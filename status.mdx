@@ -31,16 +31,10 @@ components, against Dioxus (pilots 1 and 2) and React (pilots 3 and 4). They are
 The table below is the language's front end, which lives in its toolchain, the `mz`
 compiler. The compiler implements the language; it is not the language.
 
-Checked against [`mzizi-dev/mzizi`](https://github.com/mzizi-dev/mzizi) at `f9bea2b` on
-11 November 2026, the merge of [mzizi#146](https://github.com/mzizi-dev/mzizi/pull/146), which
-released `staging` to `main` on 1 November and is tagged `v0.13.0`. The release of 29 October,
-[mzizi#140](https://github.com/mzizi-dev/mzizi/pull/140), is `9766929`, tagged `v0.12.0`; nothing under `compiler/` differs between the two. The release of 20 October,
-[mzizi#120](https://github.com/mzizi-dev/mzizi/pull/120), is `effe7c7`, tagged `v0.9.0`; `v0.11.0` (21 October) is `fb26c23`. The release of 8 October,
-[mzizi#109](https://github.com/mzizi-dev/mzizi/pull/109), is `550826a`, tagged `v0.8.0`, the fourth of that
-day. The first,
-[mzizi#91](https://github.com/mzizi-dev/mzizi/pull/91), is `80e01c5`, tagged `v0.5.0`; the
-second, [mzizi#96](https://github.com/mzizi-dev/mzizi/pull/96), is `3928783`, tagged `v0.6.0`; the
-third, [mzizi#104](https://github.com/mzizi-dev/mzizi/pull/104), is `951e36c`, tagged `v0.7.0`. Every row below can be checked
+Checked against [`mzizi-dev/mzizi`](https://github.com/mzizi-dev/mzizi) at `52cc7c0`, tagged
+`v0.24.0` on 21 December 2026, by building it on Linux on 22 December. The newest release is
+[`v0.28.0`](#released-to-main-on-25-december-2026). The sections below keep
+the earlier releases, each with its own date and commit. Every row below can be checked
 in the repository; that is why it is a table and not a paragraph. The language's own list of what is missing, against Python, Go,
 C++, TypeScript and Rust, is
 [`LANGUAGE-TRACKER.md`](https://github.com/mzizi-dev/mzizi/blob/main/LANGUAGE-TRACKER.md),
@@ -48,60 +42,95 @@ summarised on [What still has to be built](/tracker).
 
 ## What exists
 
-| Piece                                                | State                                                                                                                                      | Where                                                                          |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| Lexer                                                | Exists, tested                                                                                                                             | `compiler/src/lex.rs`                                                          |
-| Recovering parser                                    | Exists, tested                                                                                                                             | `compiler/src/parse.rs`                                                        |
-| Name and type resolver                               | Exists, tested (RFC-0008)                                                                                                                  | `compiler/src/resolve.rs`                                                      |
-| `list(T)`, `option(T)`, `record`, `for each`, `else` | Exist, tested (RFC-0008)                                                                                                                   | `compiler/src/parse.rs`, `resolve.rs`                                          |
-| Agent diagnostic protocol (NDJSON)                   | Exists, tested                                                                                                                             | `compiler/src/diagnostic.rs`                                                   |
-| `mz fix`: every `exact` fix in one pass              | Exists, tested                                                                                                                             | `compiler/src/main.rs`, `compiler/src/lib.rs`                                  |
-| Contract evaluation, `mz contract`                   | Exists, tested (RFC-0006). Checks a component against itself                                                                               | `compiler/src/contract.rs`                                                     |
-| Content-addressed IR and SHA-256 store               | Exists, tested, measured                                                                                                                   | `compiler/src/ir.rs`, `compiler/src/hash.rs`                                   |
-| `mz outline`                                         | Exists, tested                                                                                                                             | `compiler/src/outline.rs`                                                      |
-| A nesting cap: past 64 blocks, one `MZ0411`          | Exists, tested. Deep input gives a diagnostic, not a stack overflow; 32 in a program                                                       | `compiler/src/parse.rs`, `compiler/tests/robustness.rs`                        |
-| Nine primitives written in Mzizi                     | Pass `mz check` and `mz contract` in CI; 29 contract clauses                                                                               | `primitives/*.mz`                                                              |
-| Two ported registry components                       | Pass `mz check` and `mz contract` in CI                                                                                                    | `examples/*.mz`                                                                |
-| A `service` with HTTP routes and handlers            | Exists, tested (RFC-0011). Checked by `mz check`                                                                                           | `compiler/src/service.rs`, `examples/registry.mz`                              |
-| `mz contract` on a service                           | Exists, tested. Runs it in process; `ensure` tested, not proven                                                                            | `compiler/src/serve.rs`                                                        |
-| `mz build`: a service lowered to Rust + axum         | Exists, tested. A local package CI compiles, tests and serves                                                                              | `compiler/src/lower.rs`                                                        |
-| A `program`: `fn`, `let` / `var`, `when`, `print`    | Exists, tested (RFC-0013 Wave 0). [Programs](/programs)                                                                                    | `compiler/src/program.rs`, `examples/hello.mz`, `fib.mz`                       |
-| `int`, `float`, `bool`, `text`, numeric methods      | Exist, tested (RFC-0013 §3–§4, C1, C5). Integer overflow traps with exit 101                                                               | `compiler/src/numbers.rs`, `examples/numbers.mz`                               |
-| `match`, `else when`, `for each`, `while`, enums     | Exist, tested in a program (RFC-0013 §7, C4)                                                                                               | `compiler/src/program/control.rs`, `examples/control.mz`                       |
-| `result(T, E)`, `error`, `try`, enum columns         | Exist, tested in a program (RFC-0013 §12, C9)                                                                                              | `compiler/src/program/errors.rs`, `examples/errors.mz`                         |
-| `mz run`: a program lowered to Rust, built and run   | Exists, tested. A dependency-free package; CI runs every example program                                                                   | `compiler/src/run.rs`                                                          |
-| The language harness: `mz harness`                   | **First slice exists.** 197 entries, 80 diagnostic codes, 49 pending; plugin host not built                                                | `compiler/src/harness.rs`, RFC-0012                                            |
-| Benchmark runner and scorer                          | Exist, tested, used for four pilots                                                                                                        | `benchmarks/runner`, `benchmarks/harness`                                      |
-| Benchmark arms                                       | `mzizi`, `dioxus`, `leptos`, `react`, `mzizi-be`; Leptos and `mzizi-be` never run, React only in pilots 3 and 4                            | `benchmarks/arms/`                                                             |
-| Backend probe crate and task B1                      | Exist, tested; the runner does not score with probes yet                                                                                   | `benchmarks/probe`, `benchmarks/tasks/b1-routing`                              |
-| Kill-criterion driver and task checker               | Exist, never run for real; refuse to start without `PLAN.md`                                                                               | `benchmarks/kill-criterion/`                                                   |
-| Phase 0 pilot results                                | **Four pilots, no advantage shown**                                                                                                        | `benchmarks/results/`                                                          |
-| Readiness audit of pilot 2's fixes                   | **Mostly fixed; the run still waits on the items listed there**                                                                            | `benchmarks/READINESS.md`                                                      |
-| Performance suite against hand-written Rust          | Exists. CI checks only that outputs agree; **no timing is committed, none is a result**                                                    | `benchmarks/perf/`                                                             |
-| Kill-criterion benchmark run                         | **Has not happened**                                                                                                                       | —                                                                              |
-| Held-out task set                                    | **Not created**; who writes it is for the owner to confirm                                                                                 | —                                                                              |
-| `mz refs`, `mz path`, `mz patch`, `mz diff`          | **Designed, not built**                                                                                                                    | RFC-0003 §5                                                                    |
-| Text methods in a program (C6)                       | **Exist, tested** in a program; C6 is ✅: length, search, `trim`, case, `replace`, `repeat`, slicing, `split`, `chars`, `find` and parsing | `compiler/src/program/text.rs`, `compiler/src/text/ops.rs`, `examples/text.mz` |
-| `list`, `map`, `set`, records and methods (C7, C8)   | **Exist, tested** in a program; C7 and C8 are ✅                                                                                           | `compiler/src/program/collections.rs`, `records.rs`                            |
-| Modules, a standard library                          | **Not built**                                                                                                                              | `LANGUAGE-TRACKER.md` P1, P2                                                   |
-| Local state (`state x: int = 0`)                     | **Unresolved design question**                                                                                                             | RFC-0001 §7, RFC-0002 §6, RFC-0003 §8                                          |
-| Lowering a component to Rust                         | **Not started.** A service and a program lower                                                                                             | `LANGUAGE-TRACKER.md` P3                                                       |
-| Workers, Containers or WebAssembly targets           | **Not started**                                                                                                                            | `LANGUAGE-TRACKER.md` P11                                                      |
-| Rendering, any target                                | **Not started.** Phase 1                                                                                                                   | —                                                                              |
+| Piece                                                | State                                                                                                                                                                            | Where                                                                          |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Lexer                                                | Exists, tested                                                                                                                                                                   | `compiler/src/lex.rs`                                                          |
+| Recovering parser                                    | Exists, tested                                                                                                                                                                   | `compiler/src/parse.rs`                                                        |
+| Name and type resolver                               | Exists, tested (RFC-0008)                                                                                                                                                        | `compiler/src/resolve.rs`                                                      |
+| `list(T)`, `option(T)`, `record`, `for each`, `else` | Exist, tested (RFC-0008)                                                                                                                                                         | `compiler/src/parse.rs`, `resolve.rs`                                          |
+| Agent diagnostic protocol (NDJSON)                   | Exists, tested                                                                                                                                                                   | `compiler/src/diagnostic.rs`                                                   |
+| `mz fix`: every `exact` fix in one pass              | Exists, tested                                                                                                                                                                   | `compiler/src/main.rs`, `compiler/src/lib.rs`                                  |
+| Contract evaluation, `mz contract`                   | Exists, tested (RFC-0006). Checks a component against itself                                                                                                                     | `compiler/src/contract.rs`                                                     |
+| Content-addressed IR and SHA-256 store               | Exists, tested, measured                                                                                                                                                         | `compiler/src/ir.rs`, `compiler/src/hash.rs`                                   |
+| `mz outline`                                         | Exists, tested                                                                                                                                                                   | `compiler/src/outline.rs`                                                      |
+| A nesting cap: past 64 blocks, one `MZ0411`          | Exists, tested. Deep input gives a diagnostic, not a stack overflow; 32 in a program                                                                                             | `compiler/src/parse.rs`, `compiler/tests/robustness.rs`                        |
+| Twelve primitives written in Mzizi                   | Pass `mz check` and `mz contract` in CI; 67 contract clauses                                                                                                                     | `primitives/*.mz`                                                              |
+| Two ported registry components                       | Pass `mz check` and `mz contract` in CI                                                                                                                                          | `examples/*.mz`                                                                |
+| A `service` with HTTP routes and handlers            | Exists, tested (RFC-0011). Checked by `mz check`                                                                                                                                 | `compiler/src/service.rs`, `examples/registry.mz`                              |
+| `mz contract` on a service                           | Exists, tested. Runs it in process; `ensure` tested, not proven                                                                                                                  | `compiler/src/serve.rs`                                                        |
+| `mz build`: a service lowered to Rust + axum         | Exists, tested. A local package CI compiles, tests and serves                                                                                                                    | `compiler/src/lower.rs`                                                        |
+| A `program`: `fn`, `let` / `var`, `when`, `print`    | Exists, tested (RFC-0013 Wave 0). [Programs](/programs)                                                                                                                          | `compiler/src/program.rs`, `examples/hello.mz`, `fib.mz`                       |
+| `int`, `float`, `bool`, `text`, numeric methods      | Exist, tested (RFC-0013 §3–§4, C1, C5). Integer overflow traps with exit 101                                                                                                     | `compiler/src/numbers.rs`, `examples/numbers.mz`                               |
+| `match`, `else when`, `for each`, `while`, enums     | Exist, tested in a program (RFC-0013 §7, C4)                                                                                                                                     | `compiler/src/program/control.rs`, `examples/control.mz`                       |
+| `result(T, E)`, `error`, `try`, enum columns         | Exist, tested in a program (RFC-0013 §12, C9)                                                                                                                                    | `compiler/src/program/errors.rs`, `examples/errors.mz`                         |
+| `mz run`: a program lowered to Rust, built and run   | Exists, tested. A dependency-free package; CI runs every example program                                                                                                         | `compiler/src/run.rs`                                                          |
+| The language harness: `mz harness`                   | **First slice exists.** 199 entries, 81 diagnostic codes, 49 pending; plugin host not built                                                                                      | `compiler/src/harness.rs`, RFC-0012                                            |
+| Benchmark runner and scorer                          | Exist, tested, used for four pilots                                                                                                                                              | `benchmarks/runner`, `benchmarks/harness`                                      |
+| Benchmark arms                                       | UI: `mzizi`, `dioxus`, `leptos`, `react`. Backend: `mzizi-be`, `ts`, `python`, `go`, `cpp`, `rust`. Leptos and all six backend arms have never run; React only in pilots 3 and 4 | `benchmarks/arms/`                                                             |
+| Backend probe crate and tasks B1 to B5               | Exist, tested; the runner scores a clean backend candidate with the probes. B4 and B5 have no Mzizi reference                                                                    | `benchmarks/probe`, `benchmarks/tasks`                                         |
+| Kill-criterion driver and task checker               | Exist, never run for real; refuse to start without `PLAN.md`                                                                                                                     | `benchmarks/kill-criterion/`                                                   |
+| Phase 0 pilot results                                | **Four pilots, no advantage shown**                                                                                                                                              | `benchmarks/results/`                                                          |
+| Readiness audit of pilot 2's fixes                   | **Mostly fixed; the run still waits on the items listed there**                                                                                                                  | `benchmarks/READINESS.md`                                                      |
+| Performance suite against hand-written Rust          | Exists. CI checks only that outputs agree; **no timing is committed, none is a result**                                                                                          | `benchmarks/perf/`                                                             |
+| Kill-criterion benchmark run                         | **Has not happened**                                                                                                                                                             | —                                                                              |
+| Held-out task set                                    | **Not created**; who writes it is for the owner to confirm                                                                                                                       | —                                                                              |
+| `mz refs`, `mz path`, `mz patch`, `mz diff`          | **Designed, not built**                                                                                                                                                          | RFC-0003 §5                                                                    |
+| Text methods in a program (C6)                       | **Exist, tested** in a program; C6 is ✅: length, search, `trim`, case, `replace`, `repeat`, slicing, `split`, `chars`, `find` and parsing                                       | `compiler/src/program/text.rs`, `compiler/src/text/ops.rs`, `examples/text.mz` |
+| `list`, `map`, `set`, records and methods (C7, C8)   | **Exist, tested** in a program; C7 and C8 are ✅                                                                                                                                 | `compiler/src/program/collections.rs`, `records.rs`                            |
+| Modules, a standard library                          | **Not built**                                                                                                                                                                    | `LANGUAGE-TRACKER.md` P1, P2                                                   |
+| Function values (K5)                                 | **Partly built** in a program: a function type on a parameter or a `let`, and a named `fn` as a value. No inline functions                                                       | `examples/fn_values.mz`, RFC-0018                                              |
+| Local state (`state x: int = 0`)                     | **Unresolved design question**                                                                                                                                                   | RFC-0001 §7, RFC-0002 §6, RFC-0003 §8                                          |
+| Lowering a component to Rust                         | **Not started.** A service and a program lower                                                                                                                                   | `LANGUAGE-TRACKER.md` P3                                                       |
+| Workers, Containers or WebAssembly targets           | **Not started**                                                                                                                                                                  | `LANGUAGE-TRACKER.md` P11                                                      |
+| Rendering to a browser or a server                   | **Not started.** A compiler function turns a view into a markup string so `mz contract` can check it (U1, U7). No `mz` command prints it                                         | RFC-0017                                                                       |
 
-The compiler source is 35,315 lines across `compiler/src` at `00a1f49`. The workspace has **765 tests in 29 suites**,
-634 of them in the compiler crate and the rest in the benchmark harness, runner and probe crate
-(the counts the language's README states at `f9bea2b`, where `compiler/` is the same as at `v0.12.0`). A full `cargo test --workspace` run at `f9bea2b` on Linux, 12 November 2026, found 771 tests across 38 result blocks, 636 of them in the compiler crate: 770 passed, none failed, and one is ignored because it needs `axum` and `tokio` in the cargo cache. The README lags that run. CI gates on
+The compiler source is 35,315 lines across `compiler/src`. At `v0.24.0` the compiler and
+benchmark harness crates have 742 tests in 32 suites: 694 in the compiler crate and 48 in the
+harness crate. All 742 passed on Linux on 22 December 2026, with none ignored. That run left out
+the benchmark runner and probe crates, so it is not comparable with the 771 tests a run of the
+whole workspace found at `v0.13.0`. The language's README still states **765 tests in 29 suites**
+for the whole workspace, a count from before `v0.13.0`. CI gates on
 `cargo fmt --check`, `cargo clippy --all-targets -D warnings`, `cargo test`, `mz check` and
 `mz contract` over every primitive and example, and a `lowering` job that builds, tests and
 serves the example service, runs every example program through `mz run` against its
 `.expected` output, and builds the performance suite and checks that its outputs agree.
 
-The compiler crate is `version = "0.0.0"` with `publish = false`. Each release of the
-repository to `main` is tagged (`v0.4.0` is `d1a8ea5`, `v0.5.0` is `80e01c5` and `v0.6.0` is
-`3928783`, both of 8 October 2026, `v0.7.0` is `951e36c`, the third release of that day, and `v0.8.0` is `550826a`, the fourth, and `v0.9.0` is `effe7c7`, of 20 October), but that tags the repository, not a
-published compiler: there is no `cargo install mz` and no published crate. You build it from
-the repository or you do not have it.
+The language's `mz` commands are released inside the Mzizi CLI: `npm i -g @nyuchi/mzizi-cli`,
+or `cargo install mzizi-cli --locked`. The compiler library is on crates.io as
+`mzizi-lang-compiler`. Each release of the repository to `main` is tagged; the tag names the
+repository, and the crate carries its own version. See [the compiler](/compiler#getting-it).
+
+## Released to `main` on 25 December 2026
+
+`v0.25.0` to `v0.28.0` change one line of the compiler, so the figures on this page stay as measured
+at `v0.24.0`.
+
+- **The smallest `int` may carry leading zeros.** `-09223372036854775808` is now read as the smallest
+  `int`. It was reported as `MZ0103` ([mzizi#201](https://github.com/mzizi-dev/mzizi/pull/201)).
+- **First decisions on modules and Rust crates.** The owner answered seven of the nineteen questions in
+  [RFC-0014](/rfcs). Nothing in it is built.
+
+## Released to `main` since 14 November 2026
+
+From `v0.14.0` (14 November) to `v0.24.0` (21 December), from the language's `CHANGELOG.md`:
+
+- **A view becomes markup, for contracts.** The compiler evaluates a component's `view` to an
+  element tree and serialises it with escaping, and `mz contract` checks `render` clauses
+  against that string ([RFC-0017](/rfcs), a draft). Integer arithmetic works inside a view's
+  text, and an attribute can depend on a prop. Nothing is drawn in a browser.
+- **Three more primitives.** `label`, `progress` and `skeleton`, which makes
+  [twelve](/primitives).
+- **Function values, the first wave.** A program can take a named `fn` as a parameter or bind it
+  with `let` ([RFC-0018](/rfcs), a draft). `MZ0977` reports a function type where it is not
+  allowed yet.
+- **Three server components.** `base64url`, `circuit_breaker` and `rate_gate`, in
+  `examples/components/`, run by CI against their expected output.
+- **Every backend arm.** TypeScript, Python, Go, C++ and Rust arms have manifests and scripts.
+  None has run, so there is no result against any of them.
+- **The touch floor is 45.** `button` and `input` hold every size to at least 45, the Bundu
+  floor, where they held 48. The sizes themselves did not change.
+- **`mz` is released in the Mzizi CLI.** The compiler repository keeps a test driver only,
+  `mz-driver`.
 
 ## Released to `main` on 1 November 2026
 
@@ -282,12 +311,13 @@ slower on the other two. No pass removes an overflow check yet.
 ## What `mz contract` does, and what it does not
 
 `mz contract <file>` evaluates a component's own `contract` block against the component's
-own declarations, and exits 1 if a clause does not hold. Across the nine primitives there are
-29 clauses, and every one is evaluated. A variant row that leaves out `height` takes the
+own declarations, and exits 1 if a clause does not hold. Across the twelve primitives there are
+67 clauses, and every one is evaluated. A variant row that leaves out `height` takes the
 height its `h-N` or `size-N` class renders, and a row whose `height` disagrees with its class
 fails `mz check` with `MZ0313`.
 
-It checks nothing rendered, and it does not compare a component with a reference
+It checks nothing drawn in a browser: a `render` clause reads the markup string the compiler
+makes from the view. It does not compare a component with a reference
 implementation. That comparison is the other half of the Phase 0 defect metric, and it
 lives outside the compiler, in the benchmark harness. See [the compiler](/compiler) and
 RFC-0006.
@@ -313,9 +343,9 @@ has not been measured.
 - A win counts only if a paired bootstrap gives a **95% interval** for the difference that
   excludes zero.
 - **Phase 0 passes only when both families pass.** A Mzizi `service` and its `mzizi-be` arm
-  now exist, but no backend episode has run: the runner does not score with probes yet, and
-  tasks B2–B5 and the other-language arms do not exist. Until they do, the `backend` family
-  cannot pass.
+  now exist, and the runner scores with probes, but no backend episode has run.
+  Tasks B1–B5 and every other-language arm exist too. Until they run, the `backend` family cannot
+  pass.
 
 As first written in the charter, the Phase 0 criterion compared Mzizi with raw Dioxus and
 Leptos on UI components only. That was a test, and it is superseded as the goal:
@@ -346,20 +376,19 @@ retired.
 
 ## What has been measured about the IR
 
-From `compiler/tests/ir_measured.rs`, over the nine primitives and the two component
-examples. Services have no IR yet, so the example service is not in it. Eleven files is a tiny
+From `compiler/tests/ir_measured.rs`, over the twelve primitives and the two component
+examples. Services have no IR yet, so the example service is not in it. Fourteen files is a tiny
 corpus, and the numbers should be read that way.
 
-| Property                | Measured at `9a88e1d`                                                                                     |
+| Property                | Measured at `v0.24.0`                                                                                     |
 | ----------------------- | --------------------------------------------------------------------------------------------------------- |
-| Structural sharing      | 242 shared nodes against 248 isolated: 6 saved across 11 files                                            |
+| Structural sharing      | 295 shared nodes against 301 isolated: 6 saved across 14 files                                            |
 | `mz outline` cost       | Worst case **38% of source** (`spinner.mz`); the test fails above 75%                                     |
-| Parse and lower, all 11 | About 10 ms in a debug build on a shared machine; the test budget is 400 ms                               |
+| Parse and lower, all 14 | About 7 ms in a debug build on a shared machine; the test budget is 400 ms                                |
 | Identity stability      | Same source, same root hash; blank-line changes do not alter it; a variant column change reaches the root |
 | Rename cost             | Renaming every component in the store changes **zero** nodes                                              |
 
-The sharing figure is smaller than it was when the corpus had ten files, which is what a
-small corpus does. RFC-0003 §7 says the ratio should improve at registry scale, and labels
+The sharing figure is small, which is what a small corpus does. RFC-0003 §7 says the ratio should improve at registry scale, and labels
 that as a prediction until the registry is lowered.
 
 ## Where the RFCs and the implementation disagree

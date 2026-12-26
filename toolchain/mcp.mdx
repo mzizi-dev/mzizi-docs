@@ -1,6 +1,6 @@
 ---
 title: "The MCP server"
-description: "mcp.mzizi.dev: three tools (search, execute, feedback) over the registry, tokens, doctrine, skills and these docs. Free with no sign-in, except the sign-in operations."
+description: "mcp.mzizi.dev: three tools (search, execute, feedback) over the registry, tokens, doctrine, skills and these docs. Reading is free with no sign-in; feedback and Fundi need a free account."
 sidebarTitle: "MCP server"
 icon: "plug"
 ---
@@ -9,7 +9,7 @@ The Mzizi MCP server gives agents the registry, the brand tokens, the architectu
 the doctrine, the agent skills and these docs over the
 [Model Context Protocol](https://modelcontextprotocol.io). It is the `mzizi-mcp` Cloudflare
 Worker, published as [`@nyuchi/mzizi-mcp`](https://www.npmjs.com/package/@nyuchi/mzizi-mcp).
-The latest published version is `0.26.0`, checked on npm on 23 November 2026. In the
+The latest published version is `0.33.0`, checked on npm on 26 December 2026. In the
 [MCP Registry](https://registry.modelcontextprotocol.io) it is
 `io.github.mzizi-dev/mzizi-mcp`, listing both the hosted endpoint and the npm package.
 
@@ -59,7 +59,7 @@ ship inside the package.
 | ---------------- | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `mzizi_search`   | `query`, `limit?`, `offset?` | Searches components, conventions, releases, the toolchain, the Rust crates, the skills and the docs. Returns the hits, the docs matches, and the **operations** you may run, each with its JSON Schema `arguments`, its `permission` and `mayRun`. |
 | `mzizi_execute`  | `operation`, `arguments?`    | Runs one operation by name with its arguments. The result is that operation's own answer.                                                                                                                                                          |
-| `mzizi_feedback` | `target?`, and report fields | Files an issue on your issue desk, which needs sign-in. With `target: "docs"` it reports a problem with a docs page, which is free.                                                                                                                |
+| `mzizi_feedback` | `target?`, and report fields | Files an issue on your issue desk. With `target: "docs"` it reports a problem with a docs page. Both need sign-in.                                                                                                                                 |
 
 The pattern is always the same: **search, then execute**. `mzizi_search` tells you what
 exists and what each operation takes. `mzizi_execute` runs it.
@@ -96,39 +96,43 @@ hit. Use `mzizi_search` to find the name and `mzizi_execute` to read it.
 
 These need no account:
 
-| Operation                          | What it answers                                                                                                                                                                             |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `get_component`                    | One component in full, Rust first, then Astro, then React; optional docs and version history                                                                                                |
-| `list_components`                  | The paged index, filterable by node, owner, collection, type, `rust` and `astro`                                                                                                            |
-| `get_tokens`                       | The brand system, including all 21 colour families. `family=floors` gives the floor                                                                                                         |
-| `get_architecture`                 | The DNA helix, or one node or rung                                                                                                                                                          |
-| `get_doctrine`                     | Ubuntu pillars and principles, the seven engineering constraints (`topic=engineering-constraints`, 0.24.0 and later), conventions, AI instruction sets. `topic=bundu-floor` gives the floor |
-| `get_skills`                       | The agent skills: listed, one in full, or one category in full                                                                                                                              |
-| `check_accessibility`              | Contrast against the Mzizi floor, computed locally, with optional spacing inputs                                                                                                            |
-| `list_crates`                      | Every Mzizi Roots crate, with its version, dependencies and components                                                                                                                      |
-| `describe`                         | This server's operations, what each replaces, and its data sources                                                                                                                          |
-| `docs_search_mzizi`                | Search these docs (federated)                                                                                                                                                               |
-| `docs_query_docs_filesystem_mzizi` | Read-only `rg`, `cat` and `tree` over these docs' pages (federated)                                                                                                                         |
-| `docs_submit_feedback`             | Report a problem with these docs (federated)                                                                                                                                                |
+| Operation             | What it answers                                                                                                                                                                             |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `get_component`       | One component in full, Rust first, then Astro, then React; optional docs and version history                                                                                                |
+| `list_components`     | The paged index, filterable by node, owner, collection, type, `rust` and `astro`                                                                                                            |
+| `get_tokens`          | The brand system, including all 21 colour families. `family=floors` gives the floor                                                                                                         |
+| `get_architecture`    | The DNA helix, or one node or rung                                                                                                                                                          |
+| `get_doctrine`        | Ubuntu pillars and principles, the seven engineering constraints (`topic=engineering-constraints`, 0.24.0 and later), conventions, AI instruction sets. `topic=bundu-floor` gives the floor |
+| `get_skills`          | The agent skills: listed, one in full, or one category in full                                                                                                                              |
+| `check_accessibility` | Contrast against the Mzizi floor, computed locally, with optional spacing inputs                                                                                                            |
+| `list_crates`         | Every Mzizi Roots crate, with its version, dependencies and components                                                                                                                      |
+| `describe`            | This server's operations, what each replaces, and its data sources                                                                                                                          |
+| `docs_search_mzizi`   | Search these docs (federated)                                                                                                                                                               |
 
-The sign-in operation is `fundi`. It needs a signed-in console user, and a refused call says
-how to sign in.
+Three operations need sign-in, and a refused call says how to sign in:
+
+| Operation                          | What it does                                                        |
+| ---------------------------------- | ------------------------------------------------------------------- |
+| `fundi`                            | Delegates a long run to Fundi, as a signed-in console user          |
+| `docs_query_docs_filesystem_mzizi` | Read-only `rg`, `cat` and `tree` over these docs' pages (federated) |
+| `docs_submit_feedback`             | Reports a problem with these docs (federated)                       |
 
 `mzizi_search` returns each operation's own `arguments`, so the table above does not have to
 be kept in step with the server. Ask the server, not a page.
 
 ## Who can use it
 
-The MCP server is free, with no gate, as the owner decided on 29 September 2026. Every
-operation except `fundi` is served without sign-in, and so is `mzizi_feedback` with
-`target: "docs"`.
+The MCP server is free, with no gate, as the owner decided on 29 September 2026. Everything that
+reads the registry, the tokens, the doctrine, the skills or the docs search is served without
+sign-in. What runs a command, writes, or acts as you needs a free account. This is what the server's
+`describe` operation said on 26 December 2026, at version `0.33.0`.
 
-| Call                                                        | Sign-in                                        |
-| ----------------------------------------------------------- | ---------------------------------------------- |
-| `mzizi_search`, `mzizi_execute` (free operations), `docs_*` | **None.** Free                                 |
-| `mzizi_feedback` with `target: "docs"`                      | **None.** Free                                 |
-| `mzizi_execute` with `operation: "fundi"`                   | A signed-in console user, through WorkOS OAuth |
-| `mzizi_feedback` filing an issue                            | A signed-in console user, through WorkOS OAuth |
+| Call                                                                              | Sign-in                                        |
+| --------------------------------------------------------------------------------- | ---------------------------------------------- |
+| `mzizi_search`, `mzizi_execute` (free operations, `docs_search_mzizi` among them) | **None.** Free                                 |
+| `mzizi_execute` with `docs_query_docs_filesystem_mzizi` or `docs_submit_feedback` | A free account, through WorkOS OAuth           |
+| `mzizi_feedback`, for an issue or with `target: "docs"`                           | A free account, through WorkOS OAuth           |
+| `mzizi_execute` with `operation: "fundi"`                                         | A signed-in console user, through WorkOS OAuth |
 
 The sign-in calls stay gated because they tie into the console at `app.mzizi.dev`. Filing an
 issue and running `fundi` both act for a user, so the server needs to know who that is. The
@@ -143,7 +147,7 @@ tool.
 You sign in with a **Mukoko Account**, the same account [the console](/console) uses. On
 23 November 2026, approving a client on the server's sign-in page sent it to "Sign in to Mukoko
 Account" at `accounts.mukoko.com`, which signs in with an email address and offers to create an
-account. Nothing on this page except `fundi` and filing an issue needs it.
+account. Only the sign-in calls in the table above need it.
 
 Anonymous requests are rate-limited to 120 per 60 seconds per IP address, according to the
 server's `catalogue.json`. Signed-in requests are not.
@@ -282,8 +286,8 @@ docs change. You can also connect to `https://docs.mzizi.dev/mcp` directly.
 drafts an issue with what the reproduction returned, and logs it to Fundi. Fundi files the
 GitHub issue and tracks it. `action: "get"` shows where your report got to, and `"list"`
 shows your reports. Filing needs sign-in. Without it, you get the pre-filled GitHub issue
-described above. With `target: "docs"`, it reports a problem with a page on docs.mzizi.dev, and
-needs no account.
+described above. With `target: "docs"`, it reports a problem with a page on docs.mzizi.dev, which
+needs sign-in too.
 
 **`fundi`**, run through `mzizi_execute`, delegates long runs, such as a security, chaos or
 accessibility run, to Fundi, the self-healing agent behind the console, which runs under
@@ -319,5 +323,6 @@ client or to the CLI.
 
 ### Answering a question about Mzizi
 
-`mzizi_search` finds the docs match. Then `mzizi_execute` with `docs_query_docs_filesystem_mzizi`
-reads the page it found.
+`mzizi_search` finds the docs match, with the passage. To read the whole page, sign in and run
+`docs_query_docs_filesystem_mzizi` through `mzizi_execute`, or open the page's address with `.md` on
+the end, which needs no account.

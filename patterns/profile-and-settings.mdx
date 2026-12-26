@@ -1,0 +1,143 @@
+---
+title: "Profile and settings"
+description: "A person is the same person in every app: one profile, one settings page, and rules that keep what others see in that person's hands."
+sidebarTitle: "Profile and settings"
+icon: "circle-user"
+---
+
+> A person is the same person in every app, and what others see is theirs to choose.
+
+That is the covenant of **N13 identity**, the newest rung of [the helix](/architecture/overview). In
+practice, someone sets their name, photo and theme once, finds them in the same place in every app,
+and can tell who sees them. No product designs its own profile page.
+
+N13 came to the registry on 24 December 2026, and holds thirteen items at registry 4.67. They are in
+[the React build](/registry/overview#two-builds-of-the-same-components). A site with no React gets the
+same page from [`@bundu/ui`](https://www.npmjs.com/package/@bundu/ui) 1.2.0 or later, as Astro
+components: `ProfileCard`, `ProfileTabs`, `ProfilePage`, `SettingsGroup` and `SettingsRow`, under
+`@bundu/ui/app/`. There is no Rust build yet.
+
+## Install
+
+```bash
+npx shadcn@latest add \
+  https://api.mzizi.dev/v1/ui/mzizi-profile-page-layout \
+  https://api.mzizi.dev/v1/ui/mzizi-profile-card \
+  https://api.mzizi.dev/v1/ui/mzizi-profile-parts
+```
+
+The card, the tabs and the parts carry structure and no styling. Copy their sheet,
+[`mzizi-profile.css`](https://github.com/mzizi-dev/mzizi-registry/blob/main/styles/pattern/mzizi-profile.css),
+into your project and load it once in the global stylesheet, beside `mzizi-theme.css`. The comment at
+the top of the sheet lists the tokens it reads.
+
+## A person's own page
+
+Profile and Settings are one page with two views. The card at the top is the same card, shorter in
+Settings, and a button in its corner moves between them.
+
+```tsx
+import { MziziProfileCard } from "@/components/ui/mzizi-profile-card"
+import { MziziProfilePageLayout } from "@/components/ui/mzizi-profile-page-layout"
+
+export function SettingsPage({ person, tab, setTab, saveName }) {
+  return (
+    <MziziProfilePageLayout
+      card={
+        <MziziProfileCard
+          view="settings"
+          name={person.name}
+          photo={person.photo}
+          email={person.email}
+          switchHref="/profile"
+          onNameSave={saveName}
+        />
+      }
+      tabs={[
+        { id: "account", label: "Account" },
+        { id: "look", label: "Look" },
+        { id: "devices", label: "Devices" },
+      ]}
+      activeTab={tab}
+      onTabChange={setTab}
+    >
+      {/* the open tab's sections */}
+    </MziziProfilePageLayout>
+  )
+}
+```
+
+- **Four tabs at most.** That is what fits a phone 360px wide. Keep the open tab in the address, so
+  that Back works.
+- **Leave a callback out and its control is not drawn.** An app that takes no photo leaves out
+  `onPhotoChange`.
+- **Saving is said out loud.** When `onNameSave` returns a promise, the card shows that it is
+  saving, then that it saved or did not, to a screen reader too.
+- **Nobody signed in?** Pass `signIn`. The card says so and offers the button, so no app invents a
+  name for a guest.
+
+Put the page inside [the product shell](/patterns/product-shell). Leave `card` out and the same
+layout draws somebody else's public page, or a business or a group: a cover, a picture, numbers and
+buttons.
+
+## The parts
+
+`mzizi-profile-parts` holds the sections that go in the tabs. The lists show their
+own loading, empty and failed states.
+
+| Part               | What a person does with it                                                  |
+| ------------------ | --------------------------------------------------------------------------- |
+| `ThemeChoice`      | Chooses light, dark or the device's own setting                             |
+| `DeviceList`       | Sees where they are signed in, and signs a device out                       |
+| `OrganizationList` | Sees which organisations they belong to, and what each role allows          |
+| `InterestPicker`   | Chooses what they care about                                                |
+| `ActivityPicker`   | Chooses what they do, grouped under their interests                         |
+| `AddressForm`      | Saves or removes a home or work address, or uses where they are             |
+| `AppList`          | Opens another app with the same account                                     |
+| `WelcomeStep`      | Gives a name, and a photo if the app takes one, the first time they sign in |
+
+## The rules, as functions
+
+`mzizi-identity` holds the rules as plain functions, with no screen, network or storage. A server and
+every app can then give the same answer.
+
+```bash
+npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-identity
+```
+
+| Function            | The rule it keeps                                                           |
+| ------------------- | --------------------------------------------------------------------------- |
+| `personName`        | Every app shows one name. The full name wins over its two parts             |
+| `profileInitials`   | No photo shows the first letters of the first and last word                 |
+| `isChild`           | Under 18 on the day given, and `undefined` when the birthdate can't be read |
+| `profileVisibility` | **A child's profile is never public**, whatever was chosen                  |
+| `canSeeProfile`     | Whether this viewer can open that profile                                   |
+| `withChoice`        | One press changes one choice and leaves the rest                            |
+| `activityGroups`    | Activities under the chosen interests, with those left over last            |
+
+```ts
+import { canSeeProfile, isChild, profileVisibility } from "@/lib/mzizi-identity"
+
+const child = isChild(person.birthdate, new Date())
+
+const visibility = profileVisibility(person.visibility, {
+  child: child ?? true, // no birthdate: this app takes the careful answer
+  whenUnset: "private", // what your server does for someone who never chose
+})
+
+canSeeProfile(visibility, "anyone")
+```
+
+- A public profile that belongs to a child is open to connections only.
+- A visibility that this version does not know counts as private.
+- `isChild` returns `undefined` when it can't tell, so your app has to decide what that means.
+- `whenUnset` has no default, so the settings page and the server can't say two different things.
+
+Run the check on the server that sends the profile. Hiding a page in the browser does not keep it
+private.
+
+## Replaced
+
+`mzizi-profile-settings` is deprecated. Use `mzizi-profile-page-layout` with a card, and the parts
+above. On a television, use `mzizi-tv-settings` in place of the tabs: see
+[Television](/patterns/television).

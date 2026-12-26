@@ -47,7 +47,7 @@ All in the [`mzizi-dev`](https://github.com/mzizi-dev) org.
 <CardGroup cols={2}>
   <Card title="mzizi" icon="sprout" href="https://github.com/mzizi-dev/mzizi">
     **The language.** The charter (v0.4), the RFCs, `LANGUAGE-TRACKER.md`, the `mz`
-    compiler, the nine primitives and an example service, the benchmark harness and the pilot
+    compiler, the twelve primitives and an example service, the benchmark harness and the pilot
     results. Rust, Apache-2.0, public.
 
     _Phase 0 prototype front end; a service lowers to a local Rust + axum package. Four pilots
@@ -55,7 +55,7 @@ All in the [`mzizi-dev`](https://github.com/mzizi-dev) org.
 
   </Card>
   <Card title="mzizi-registry" icon="library" href="https://github.com/mzizi-dev/mzizi-registry">
-    **The component registry, brand system and DNA-helix architecture.** 693 components in
+    **The component registry, brand system and DNA-helix architecture.** 710 components in
     `registry.json` and the files beside it, the 21-family palette, and the Rust crates
     that [Mzizi Roots](/roots/overview) grows from. **No database**: its files are the data
     layer.
@@ -87,6 +87,20 @@ All in the [`mzizi-dev`](https://github.com/mzizi-dev) org.
     _Live._
 
   </Card>
+  <Card title="mzizi-cli" icon="square-terminal" href="https://github.com/mzizi-dev/mzizi-cli">
+    **`mz`, the one Mzizi command line.** Rust. It installs components, checks the spacing floor and
+    carries the language's own commands. Published to npm and crates.io.
+
+    _Live. See [the CLI](/toolchain/cli)._
+
+  </Card>
+  <Card title="mzizi-plugin" icon="plug" href="https://github.com/mzizi-dev/mzizi-plugin">
+    **The agent plugins.** The public `mzizi` plugin (seven skills and the MCP server) and the
+    `mzizi-dev` plugin for work on Mzizi's own repositories.
+
+    _Live. See [the skills](/toolchain/skills#as-a-plugin)._
+
+  </Card>
   <Card title="mzizi-console" icon="layout-dashboard" href="https://github.com/mzizi-dev/mzizi-console">
     **`app.mzizi.dev`.** Astro, with Rust (WebAssembly) islands over the registry API today, behind
     AuthKit sign-in. It keeps no database of its own today. Decided, not built: one Rust Worker serving Astro's output, and Cloudflare D1 for any state it keeps. **Run under Nyuchi.**
@@ -97,9 +111,9 @@ All in the [`mzizi-dev`](https://github.com/mzizi-dev) org.
 </CardGroup>
 
 The org also holds a private tooling repository, `mzizi-dev/agent-tools`. It builds the MCP
-server (`mzizi-mcp`, at `mcp.mzizi.dev`), the CLI and the skills bundle, which are
+server (`mzizi-mcp`, at `mcp.mzizi.dev`) and the skills bundle, which are
 documented under [the toolchain](/toolchain/overview) by their published npm packages.
-`mzizi-roadmap` is archived; the plans live in
+`mzizi-roadmap` is superseded; the plans live in
 [`design/ROADMAP.md`](https://github.com/mzizi-dev/mzizi/blob/main/design/ROADMAP.md).
 
 ## The addresses
@@ -134,7 +148,7 @@ Mukoko and the other projects sit inside it.
 
 For anything about Mzizi that is not a security report, write to
 [`support@bundu.org`](mailto:support@bundu.org): questions, the docs, the API, the MCP server,
-the CLI and the components. To report a problem with a docs page, you can also use `mzizi_feedback` with `target: "docs"` on [the MCP server](/toolchain/mcp), which needs no account.
+the CLI and the components. To report a problem with a docs page, you can also use `mzizi_feedback` with `target: "docs"` on [the MCP server](/toolchain/mcp), once you sign in with a free account.
 
 ### Reporting a security problem
 
@@ -161,7 +175,7 @@ instead. The language repository asks for it first: its
 </CardGroup>
 
 The components are built to support the language: its UI layer, and where its output is
-meant to land. They also supply the ground truth for the benchmark's UI tasks: the nine
+meant to land. They also supply the ground truth for the benchmark's UI tasks: the twelve
 [primitives](/primitives) are hand ports of registry components whose React and Rust
 implementations serve as references. That is one of their jobs, not the relationship's
 whole.

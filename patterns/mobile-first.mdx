@@ -22,22 +22,25 @@ Put app-level navigation in the thumb zone on mobile, and in a sidebar on deskto
 
 ```tsx
 <div className="hidden md:block">
-  <MziziSidebar />
+  <MziziSidebar sections={sections} />
 </div>
-<div className="fixed inset-x-0 bottom-0 md:hidden">
-  <MziziBottomNav
-    items={[
-      { label: "Home", href: "/", icon: Home },
-      { label: "Search", href: "/search", icon: Search },
-      { label: "Events", href: "/events", icon: Calendar },
-      { label: "Profile", href: "/profile", icon: User },
-    ]}
-  />
-</div>
+<MziziBottomNav
+  items={[
+    { id: "home", label: "Home", href: "/", icon: Home },
+    { id: "search", label: "Search", href: "/search", icon: Search },
+    { id: "events", label: "Events", href: "/events", icon: Calendar },
+    { id: "profile", label: "Profile", href: "/profile", icon: User },
+  ]}
+/>
 ```
 
-Four or five items maximum. Beyond that the targets get too small, which defeats the reason
-for putting them there.
+The menu places itself at the foot of the screen, on a solid strip in the page's own colour, and
+gives way to the sidebar from a tablet up. [The product shell](/patterns/product-shell) puts both
+around a page for you.
+
+Four items in the pill, and at most one more, which stands outside it to the right as a round button
+showing its icon only. Beyond that the targets get too small, which defeats the reason for putting
+them there.
 
 ```bash
 npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-bottom-nav

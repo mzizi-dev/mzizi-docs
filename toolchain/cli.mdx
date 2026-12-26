@@ -17,13 +17,14 @@ starts only at Fundi, which ties into the console.
 
 ## Install
 
-Pick one route. They all give you the same `mz`. The latest published version is `0.14.1`,
-checked on npm and crates.io on 23 November 2026.
+Pick one route. They all give you the same `mz`. The latest published version is `0.17.0`,
+checked on npm and crates.io on 26 December 2026.
 
 ```bash
 npx @nyuchi/mzizi-cli add button     # npm, one shot (Node 18 or later)
 npm i -g @nyuchi/mzizi-cli           # npm, global; then: mz --help
 cargo install mzizi-cli --locked     # from crates.io; installs mz
+brew install mzizi-dev/tap/mz        # Homebrew, on macOS and Linux
 ```
 
 The npm package [`@nyuchi/mzizi-cli`](https://www.npmjs.com/package/@nyuchi/mzizi-cli) is a
@@ -40,14 +41,17 @@ note; use `mz`.
 
 What changed in the Rust CLI, and before it:
 
-| Version  | Change                                                                                                                                                                                                                                          |
-| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `0.14.1` | The npm launcher repairs a binary that lost its execute bit; the release is smoke-tested from npm and crates.io                                                                                                                                 |
-| `0.14.0` | The CLI is a Rust binary, `mz`, ported from the TypeScript CLI with no behaviour change except the names. `mzizi check` is `mz floor`, because `mz check` belongs to the language compiler. The floor thresholds are read from the Mzizi tokens |
-| `0.13.0` | The last TypeScript release                                                                                                                                                                                                                     |
-| `0.9.0`  | `add` takes `--type` and installs five types: `mzizi`, `tsx`, `astro`, `swift` and `kotlin`, with `rust` and `typescript` accepted as spellings of `mzizi` and `tsx`                                                                            |
-| `0.8.0`  | Adds the spacing check, now `mz floor` (see [the spacing layers](/foundations/spacing-layers))                                                                                                                                                  |
-| `0.7.0`  | Adds `--target astro`, and infers it in an Astro project                                                                                                                                                                                        |
+| Version  | Change                                                                                                                                                                                                                                                     |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `0.17.0` | `mz plan` and `mz chat` plan with skills `0.33.0`: one header, phone menu, Profile and Settings for every product, and app buttons and fields as pills. `mz floor` checks the same numbers as before                                                       |
+| `0.16.0` | `mz plan` and `mz chat` plan with skills `0.31.0`: a standard button drawn at 42px on touch, a 5px smallest corner, page margins of 17, 28, 35 and 42px, bigger headings on a website, and Mzizi's own icons. `mz floor` checks the same numbers as before |
+| `0.15.0` | The Mzizi language commands (`mz check`, `contract`, `fix`, `build`, `run`) are in the same binary; `pnpm dlx` and `bunx` run the package; `--help` works for every subcommand                                                                             |
+| `0.14.1` | The npm launcher repairs a binary that lost its execute bit; the release is smoke-tested from npm and crates.io                                                                                                                                            |
+| `0.14.0` | The CLI is a Rust binary, `mz`, ported from the TypeScript CLI with no behaviour change except the names. `mzizi check` is `mz floor`, because `mz check` belongs to the language compiler. The floor thresholds are read from the Mzizi tokens            |
+| `0.13.0` | The last TypeScript release                                                                                                                                                                                                                                |
+| `0.9.0`  | `add` takes `--type` and installs five types: `mzizi`, `tsx`, `astro`, `swift` and `kotlin`, with `rust` and `typescript` accepted as spellings of `mzizi` and `tsx`                                                                                       |
+| `0.8.0`  | Adds the spacing check, now `mz floor` (see [the spacing layers](/foundations/spacing-layers))                                                                                                                                                             |
+| `0.7.0`  | Adds `--target astro`, and infers it in an Astro project                                                                                                                                                                                                   |
 
 ## Commands
 
