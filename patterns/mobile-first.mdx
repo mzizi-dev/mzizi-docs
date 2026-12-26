@@ -38,9 +38,10 @@ The menu places itself at the foot of the screen, on a solid strip in the page's
 gives way to the sidebar from a tablet up. [The product shell](/patterns/product-shell) puts both
 around a page for you.
 
-Four items in the pill, and at most one more, which stands outside it to the right as a round button
-showing its icon only. Beyond that the targets get too small, which defeats the reason for putting
-them there.
+Up to five items share the pill evenly, each with its icon and its name. Use four, or five when each is
+a main part of the app. Beyond that the targets get too small, which defeats the reason for putting them
+there. Give an item `aside: true` and it stands to the right of the pill as a round button instead, showing
+its icon only: use it for something that is not a place like the others, such as search.
 
 ```bash
 npx shadcn@latest add https://api.mzizi.dev/v1/ui/mzizi-bottom-nav

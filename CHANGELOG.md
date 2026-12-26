@@ -30,6 +30,13 @@ Refs mzizi-dev/mzizi-registry#866, mzizi-dev/mzizi#122.
 - **[Tracker](/tracker):** four designs join Tier 2, from RFC-0016: the container, bare-metal and Workers targets, and connectivity (P13 to P16). None is built.
 - **Compiler size:** 35,331 lines on `main`. The other measured figures stay at `v0.24.0`.
 
+### Changed — the phone menu holds five places evenly (2026-12-26)
+
+Refs mzizi-dev/mzizi-registry#901.
+
+- **The product shell** and **Mobile first:** up to five places share the phone menu's pill evenly, each with its icon and its name. A place stands outside as a round button only when it has `aside: true`. The pages say when to use four places, when five, and what larger text does.
+- **The product shell:** the header's icons are plain on one capsule, each can be left out, and a product's own mark is 33px, with a `logo` slot in Astro.
+
 ### Added — a place card with a photo, its credit and facts with an icon (2026-12-26)
 
 Refs mzizi-dev/mzizi-registry#866, mzizi-dev/mzizi-registry#894.
