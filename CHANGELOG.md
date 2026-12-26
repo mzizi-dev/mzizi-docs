@@ -32,6 +32,10 @@ Refs mzizi-dev/mzizi-registry#866.
 - **MCP server, skills and CLI:** the MCP server and the skills are at 0.33.0, and the CLI is at 0.17.0.
 - **Icons on these pages** are drawn from registry 4.65.0. None changed its shape.
 
+### Added — what to do when a ChatGPT sign-in stops (2026-12-25)
+
+- **[Connect a client](/toolchain/connect#chatgpt):** the ChatGPT section says what "Unknown client_id" and "Missing OAuth callback data" mean, and what to do about each.
+
 ### Changed — the phone menu holds four places in its pill, with a fifth as a round button beside it (2026-12-25)
 
 Refs mzizi-dev/mzizi-registry#890.
