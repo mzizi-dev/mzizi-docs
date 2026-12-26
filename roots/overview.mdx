@@ -1,6 +1,6 @@
 ---
 title: "Mzizi Roots"
-description: "Mzizi Roots: Mzizi's own UI and server components for the agentic web, being rebuilt in Rust. Sixteen crates on crates.io at 0.19.0, a first batch of twelve brand components, and a Markdown renderer that is safe by construction. The React components keep working as the React build."
+description: "Mzizi Roots: Mzizi's own UI and server components for the agentic web, being rebuilt in Rust. Sixteen crates on crates.io at 0.20.0, a first batch of twelve brand components, and a Markdown renderer that is safe by construction. The React components keep working as the React build."
 sidebarTitle: "Mzizi Roots"
 icon: "component"
 ---
@@ -55,12 +55,12 @@ language for each kind of task ([the benchmark](/benchmark)).
 
 The Rust half of the registry lives in `mzizi-rs/` in
 [`mzizi-dev/mzizi-registry`](https://github.com/mzizi-dev/mzizi-registry), a Cargo workspace.
-All sixteen of its published crates are on crates.io at `0.19.0` (checked 24 December 2026): ten node
+All sixteen of its published crates are on crates.io at `0.20.0` (checked 26 December 2026): ten node
 crates, two umbrella crates that re-export most of them, and four
 supporting crates (`mzizi-harness`, `mzizi-data`, `mzizi-mongodb` and `mzizi-activitypub`). The
 crates move together. `0.1.0` was the first release (29 September 2026); `0.2.0` and `0.3.0` were
 published on 7 October 2026, `0.4.0` on 20 October for registry release v4.9.0, `0.5.0` with
-registry release v4.16.0, `0.6.0` with v4.17.0 (published 25 October 2026) `0.7.0` on 1 November 2026, and `0.8.0` on 17 November 2026. The `0.8.0` release carried the work in registry release 4.42.0; registry release 4.43.0 fixed crate publishing. `0.13.0` came with registry release 4.53.0 on 22 December 2026: `mzizi_roots::components::site_icon` draws [Mzizi's own icons](/foundations/icons), and `mzizi-tokens` carries the Bundu Order sizes. `0.14.0` came with 4.54.0 the same day: the meta tile and the bottom nav follow the Order too. `0.15.0` came with 4.55.0 on 23 December 2026: seven more icons, and the alert banner has a full outline in place of its side stripe. Four releases followed on 24 December 2026: `0.16.0` with 4.56.0 (the floating phone menu, the brand marks and more icons), `0.17.0` with 4.57.0 (the menu's focus ring), `0.18.0` with 4.58.0 (two icons) and `0.19.0` with 4.60.0 (18 icons, for events, voting and places to go). `0.4.0` was
+registry release v4.16.0, `0.6.0` with v4.17.0 (published 25 October 2026) `0.7.0` on 1 November 2026, and `0.8.0` on 17 November 2026. The `0.8.0` release carried the work in registry release 4.42.0; registry release 4.43.0 fixed crate publishing. `0.13.0` came with registry release 4.53.0 on 22 December 2026: `mzizi_roots::components::site_icon` draws [Mzizi's own icons](/foundations/icons), and `mzizi-tokens` carries the Bundu Order sizes. `0.14.0` came with 4.54.0 the same day: the meta tile and the bottom nav follow the Order too. `0.15.0` came with 4.55.0 on 23 December 2026: seven more icons, and the alert banner has a full outline in place of its side stripe. Four releases followed on 24 December 2026: `0.16.0` with 4.56.0 (the floating phone menu, the brand marks and more icons), `0.17.0` with 4.57.0 (the menu's focus ring), `0.18.0` with 4.58.0 (two icons) and `0.19.0` with 4.60.0 (18 icons, for events, voting and places to go). `0.20.0` came with 4.63.0 on 25 December 2026: the Rust phone menu draws its icons. It is **breaking** for code that builds a `BottomNavItem`: give each one an `icon`, and end it in `..BottomNavItem::default()`. `0.4.0` was
 **breaking** for code that builds or matches `Inline::Link` (links now carry a `title`) or
 `ListItem::children` (now `Vec<ListChild>`), and `0.5.0` was **breaking** for `mzizi-mongodb`,
 which refuses cross-collection `$lookup`, `$graphLookup` and `$unionWith` in `aggregate` (use
@@ -129,15 +129,15 @@ cargo add mzizi-brand
 
 The node crates are the ones that compile each component, and they keep their names.
 
-`cargo add` takes the newest release, `0.19.0`. To write the dependency by hand, use the
+`cargo add` takes the newest release, `0.20.0`. To write the dependency by hand, use the
 requirement the crate READMEs use:
 
 ```toml
 [dependencies]
-mzizi-roots = "0.19"
+mzizi-roots = "0.20"
 ```
 
-To turn the defaults off on the same line, write `mzizi-roots = { version = "0.19", default-features = false }`.
+To turn the defaults off on the same line, write `mzizi-roots = { version = "0.20", default-features = false }`.
 
 ## The first batch: twelve brand components
 

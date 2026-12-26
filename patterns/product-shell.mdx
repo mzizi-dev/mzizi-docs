@@ -10,7 +10,9 @@ the phone menu look and behave the same everywhere. A product brings its own nam
 sections, and nothing else changes.
 
 These components came to the registry in 4.56 to 4.62, on 24 December 2026. They are part of
-[the React build](/registry/overview#two-builds-of-the-same-components). In Rust, only the phone
+[the React build](/registry/overview#two-builds-of-the-same-components). A site with no React gets the
+header and the phone menu from [`@bundu/ui`](https://www.npmjs.com/package/@bundu/ui) 1.0.0 or later,
+as `@bundu/ui/app/Header.astro` and `@bundu/ui/app/BottomNav.astro`. In Rust, only the phone
 menu has a build, in [`mzizi-shell`](/roots/overview).
 
 ## The parts
@@ -102,6 +104,10 @@ add another `main`.
   bottom, on a solid strip in the page's own colour, so no row shows through or beside it.
   `variant="docked"` draws a full-width bar.
 - From a tablet up the sidebar takes over. `hideFrom` moves that point.
+- In Astro, a place can say for itself whether it is the current one, from `@bundu/ui` 1.4.0:
+  `current: true` marks it, `false` leaves it plain, and a string is written as it is, for a page
+  built once whose server fills the value in. Leave `current` out and the menu reads the page's
+  address.
 - When you use the menu without the layout, give the page `BOTTOM_NAV_CLEARANCE`, so that its last
   row is never behind the menu.
 
