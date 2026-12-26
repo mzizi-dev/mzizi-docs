@@ -21,6 +21,12 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Changed — the phone menu holds four places in its pill, with a fifth as a round button beside it (2026-12-25)
+
+Refs mzizi-dev/mzizi-registry#890.
+
+- **The product shell and Mobile first:** they describe the new menu: four places in equal slots of a pill, a fifth as a round button to its right showing its icon only, on a solid strip in the page's own colour, 62px tall, 18px from the sides (8px under 360px) and 16px off the bottom.
+
 ### Fixed — which version each copy of the skills serves (2026-12-25)
 
 Refs mzizi-dev/mzizi-registry#838.
