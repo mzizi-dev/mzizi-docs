@@ -388,6 +388,18 @@ generated Rust (P5); and Rust crates through an exact pin and a hand-written com
 (P6). It opens the `MZ1001`–`MZ1099` range, proposes six waves with their tests, and asks the owner nineteen
 questions.
 
+**Seven of them are decided**, on 25 December 2026 ([mzizi#202](https://github.com/mzizi-dev/mzizi/pull/202)):
+
+- Modules are files next to each other. Folder paths wait.
+- `import` brings in a module, `module` opens a library file, and `public` marks what it exports.
+- An imported name is always written with its module: `module.name`.
+- A Rust crate comes in at one exact version, through typed `extern fn` declarations that `rustc` checks.
+- Each module's Rust code lives in a companion file next to it, with no unsafe code.
+- A program with no crates builds offline. One with crates needs an explicit first fetch.
+- A C interface waits until after M2.
+
+The other twelve questions are open.
+
 **Designed, not built.** `mz check` does not accept `import`, `module`, `public` or `extern` today, and no
 test reads the draft. Its rows on the tracker are still ❌, 🟡 or 📝.
 

@@ -21,6 +21,14 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Changed — the language is at v0.28.0, with the owner's first decisions on modules (2026-12-26)
+
+Refs mzizi-dev/mzizi#110.
+
+- **[Status](/status):** a section for the releases of 25 December, `v0.25.0` to `v0.28.0`. One line of the compiler changed, so the measured figures stay at `v0.24.0`.
+- **[RFCs](/rfcs):** RFC-0014 lists the seven questions that the owner decided, on modules and on Rust crates. None of it is built.
+- **Roadmap and Ecosystem:** `mzizi-roadmap` is superseded. Both pages said that it is archived, and GitHub says that it is not.
+
 ### Changed — the pages describe Mzizi 4.67.0 (2026-12-26)
 
 Refs mzizi-dev/mzizi-registry#866.
