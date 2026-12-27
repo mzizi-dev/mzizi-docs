@@ -154,7 +154,7 @@ them:
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`mzizi-registry` `__tests__/astro/contracts.test.ts`](https://github.com/mzizi-dev/mzizi-registry/blob/main/__tests__/astro/contracts.test.ts)                   | Renders every contract's `.astro` (`implementations.astro.registry`) in every state through Astro's container, with no framework renderer, and evaluates the clauses, checks and density, the brand-overlay rule, the no-JS rule, and that the `.astro` file's props and slots are exactly the contract's. |
 | [`mzizi-registry` `__tests__/contracts/tsx-contracts.test.tsx`](https://github.com/mzizi-dev/mzizi-registry/blob/main/__tests__/contracts/tsx-contracts.test.tsx) | Renders every `.tsx` whose `identity` is `contract` in every state and holds it to the whole contract with the same runner (`contracts/runner.ts`).                                                                                                                                                        |
-| `mzizi-dev/packages-npm`, `src/app/contracts.test.ts`                                                                                                             | Runs the same contracts again on the built `@bundu/ui`, which is built from the registry (`pnpm registry:sync`) and fails CI on drift (`pnpm registry:check`).                                                                                                                                             |
+| `mzizi-dev/bundu-sdk`, `src/app/contracts.test.ts`                                                                                                                | Runs the same contracts again on the built `@bundu/ui`, which is built from the registry (`pnpm registry:sync`) and fails CI on drift (`pnpm registry:check`).                                                                                                                                             |
 | [`mzizi-registry` `__tests__/contracts/contracts.test.tsx`](https://github.com/mzizi-dev/mzizi-registry/blob/main/__tests__/contracts/contracts.test.tsx)         | Validates every contract against the schema and the clause grammar, keeps `index.json` and the README's coverage table honest, renders each declared `.tsx` sibling and checks its identity, and checks each declared `.rs` sibling emits the same `data-slot`, variants and role.                         |
 
 `identity` is what a sibling shares with the contract: the whole `contract`, or only `slot`,
@@ -192,11 +192,11 @@ The `site/`, `ui/` and `lib/` contracts record theirs in the same field.
     a file or version is missing from the index, or a coverage row disagrees.
   </Step>
   <Step title="Test both sides">
-    `pnpm test` in the registry, then in `mzizi-dev/packages-npm`
+    `pnpm test` in the registry, then in `mzizi-dev/bundu-sdk`
     `pnpm contracts:fetch <your branch>` and `pnpm test`. The Astro build must pass the new
     contract before either side merges.
   </Step>
 </Steps>
 
-Never edit the copy of `contracts/` in packages-npm. Change the contract in the registry, and
+Never edit the copy of `contracts/` in bundu-sdk. Change the contract in the registry, and
 the package follows.

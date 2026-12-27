@@ -21,6 +21,11 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Changed — Bundu SDK repository references (2026-12-27, #171)
+
+Updated the active SDK repository links in the contract and standard guides to
+`mzizi-dev/bundu-sdk`. Historical pull request citations remain unchanged.
+
 ### Changed — the pages describe registry 4.69.0 (2026-12-26)
 
 Refs mzizi-dev/mzizi-registry#866, mzizi-dev/mzizi#122.
