@@ -149,12 +149,18 @@ together they make the card for a city or a place:
 The card fetches nothing: the page passes in every fact. Icons are decorative, so the words beside
 them carry the meaning.
 
+With `mediaPosition="end"` the facts stand under the title, beside the picture, from registry 4.71.0 and
+`@bundu/ui` 1.8.0. Before that they came below the picture.
+
 ## A deck of cards
 
 `CardDeck` (`card-deck`, React) puts a few cards in a stack, such as cities beside a page's heading.
 A finger, a mouse, two buttons or the arrow keys turn it. It goes round and never moves by itself,
 a finger that goes up or down scrolls the page, and a swipe never opens the card. Give the cards
 `as="div"`, since a deck isn't a list.
+
+On a phone, a deck of cards with a picture on top has its two buttons on the picture, one on each side,
+and a swipe can start on either of them. A tap on one still turns one card. This is from registry 4.71.0.
 
 ```tsx
 <CardDeck label="Cities to explore">
