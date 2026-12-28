@@ -21,12 +21,17 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
-### Changed — the Discover card and the card deck as they are in registry 4.71.0 (2026-12-27)
+### Changed — the Discover card and the card deck as they are in registry 4.71.0 (2026-12-28)
 
 Refs mzizi-dev/mzizi-registry#866.
 
 - **[Discover Standard](/patterns/discover-standard):** beside a square picture, a card's facts stand under its title. On a phone, a deck's two buttons stand on the picture, and a swipe can start on one.
-- **[Dashboard Standard](/patterns/dashboard-standard):** the newest `@bundu/ui` is 1.8.0, built from registry 4.71.
+- **[Dashboard Standard](/patterns/dashboard-standard):** the newest `@bundu/ui` is 1.9.0, built from the registry just after 4.71.0.
+
+### Changed — Bundu SDK repository references (2026-12-27, #171)
+
+Updated the active SDK repository links in the contract and standard guides to
+`mzizi-dev/bundu-sdk`. Historical pull request citations remain unchanged.
 
 ### Changed — the pages describe registry 4.69.0 (2026-12-26)
 
