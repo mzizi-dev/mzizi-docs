@@ -29,7 +29,8 @@ icon: "play"
 A **program** is a Mzizi file that runs. Its first line is `program <name>` and its last is
 `end program <name>`. It holds `fn`s and, since control flow landed, `enum`s; every statement
 lives inside a `fn`. Exactly one `fn main`, with no parameters, is the entry point, and a
-program's output is what it prints. One program per file.
+program's output is what it prints. One program per file; since `v0.35.0` a program can import the
+`module` files beside it ([status](/status#released-to-main-on-28-december-2026)).
 
 `mz run` checks a program, lowers it to a Rust package with no dependencies, builds it with
 Cargo and runs it. `mz build` writes the same package. A program is the second thing in Mzizi
@@ -798,7 +799,7 @@ says the form is designed and not built; some, such as `via`, fall to generic co
   (`MZ0955`), and a `match` stub as the fix for `MZ0950`.
 - A program's `contract` block, `mz test`, `mz run --agent`, and `mz outline`, `mz ir` and
   `mz hash` on a program, which exit 2.
-- Modules: one program per file, and nothing is imported.
+- `mz fix` and `mz contract` on a program with modules, and modules that hold components.
 
 The benchmark's prompts do not describe programs yet, so no benchmark arm knows about them, and
 nothing has been measured. Whether an agent writes these forms well is for the benchmark to

@@ -21,6 +21,16 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Changed — the pages describe registry 4.82.0, and modules in a program (2026-12-29)
+
+Refs mzizi-dev/mzizi-registry#935, mzizi-dev/mzizi#110.
+
+- **Counts:** 732 items in the registry, and 103 component contracts, 55 of them for the Dashboard Standard. The [contracts page](/registry/contracts) lists all 55, with the header, the profile and settings parts, and the parts of a workspace and a chat.
+- **[Mzizi Roots](/roots/overview):** the crates are at 0.26.0. Fifteen components render unstyled from `mzizi-roots`, among them the parts of a pay page: the order summary, the ways to pay, the payment's status and the receipt. The page says what 0.22.0 breaks in the footer.
+- **[Dashboard Standard](/patterns/dashboard-standard):** the newest `@bundu/ui` is 2.8.0, built from registry 4.82.
+- **Modules:** a program can span files that import each other, since the language's v0.35.0 on 28 December ([Status](/status#released-to-main-on-28-december-2026)). The pages said Mzizi has no modules. Tracker rows P1 and P5 are 🟡. There is still no standard library and no concurrency.
+- **Tools:** the [CLI](/toolchain/cli) is 0.18.0 and the [skills](/toolchain/skills) are 0.36.0.
+
 ### Changed — the Discover card and the card deck as they are in registry 4.71.0 (2026-12-28)
 
 Refs mzizi-dev/mzizi-registry#866.

@@ -1,13 +1,13 @@
 ---
 title: "What still has to be built"
-description: "A summary of LANGUAGE-TRACKER.md, the language's one tracker of what Mzizi still needs before it is a working programming language, against Python, Go, C++, TypeScript and Rust. Mzizi has no modules, standard library or concurrency yet, and every Tier 1 row is ✅."
+description: "A summary of LANGUAGE-TRACKER.md, the language's one tracker of what Mzizi still needs before it is a working programming language, against Python, Go, C++, TypeScript and Rust. Mzizi has no standard library or concurrency yet, modules work in part, and every Tier 1 row is ✅."
 sidebarTitle: "What still has to be built"
 icon: "list-checks"
 ---
 
 <Warning>
-  **Mzizi is not yet a working programming language.** Mzizi has no modules, standard library
-  or concurrency yet. A [`program`](/programs) has expressions, bindings, functions, control
+  **Mzizi is not yet a working programming language.** Mzizi has no standard library or
+  concurrency yet, and modules work in part. A [`program`](/programs) has expressions, bindings, functions, control
   flow, numbers, results, text, lists, maps, sets and records with methods, in a narrow form.
   C1–C10 are ✅ in the file since the fourth release of 8 October 2026 (`550826a`, tagged
   `v0.8.0`), so M1 is met; M2 is not reached. A `service` lowers to a local
@@ -20,7 +20,7 @@ the root of `mzizi-dev/mzizi`, is the one list of what Mzizi still needs before 
 called a working programming language, stacked against the languages it aims to replace. By
 the owner's decision of 30 September 2026 it is the ultimate tracker: **if a capability is not
 ✅ there, Mzizi does not have it, whatever any other page says.** These docs take every
-capability claim from it. This page summarises it at language `v0.24.0` (`52cc7c0`);
+capability claim from it. This page summarises it at language `v0.35.0` (`293761d`);
 read the file for the evidence behind each row.
 
 Status in the tracker is what the code on `main` does, never what an RFC designs:
@@ -65,8 +65,8 @@ general program cannot be written yet, and the plugin host and the generated ski
 built.
 
 What does not exist yet: `option(T)` written as a type and narrowing it, methods that change
-their record (`changes self`), records that hold themselves, generics, modules, a standard
-library, concurrency, lowering for a component, and most of Tier 2 and Tier 3.
+their record (`changes self`), records that hold themselves, generics, modules for
+components, a standard library, concurrency, lowering for a component, and most of Tier 2 and Tier 3.
 
 ## Against the languages Mzizi aims to replace
 
@@ -81,7 +81,7 @@ Mzizi's column from the tracker, condensed. The tracker also gives each incumben
 | Collections                              | ✅ in a `program` (C7): `list`, `option`, `map` and `set`, with their methods and folds; no tuples                                                 |
 | User types                               | 🟡 enums with data, records with methods and `always` invariants; no methods that change their record, payload enums, traits or generics           |
 | Error handling                           | 🟡 in a `program`: `result(T, E)`, `return error(e)`, `try`, `match` on a result; contracts check behaviour, they are not error handling           |
-| Modules and imports                      | ❌ (one component per file)                                                                                                                        |
+| Modules and imports                      | 🟡 (a program's files import each other; one component per file)                                                                                   |
 | Standard library                         | ❌                                                                                                                                                 |
 | Concurrency                              | ❌                                                                                                                                                 |
 | Compiles to something that runs          | 🟡 a `service` → a local Rust + axum package; a `program` → a dependency-free Rust package that `mz run` builds and runs; no component lowers      |
@@ -121,11 +121,11 @@ on `main` and green.
 
 | ID  | Capability                                                      | Status |
 | --- | --------------------------------------------------------------- | ------ |
-| P1  | Modules and imports across files                                | ❌     |
+| P1  | Modules and imports across files                                | 🟡     |
 | P2  | Standard library                                                | ❌     |
 | P3  | Lowering all code to Rust (a `service` and a `program`)         | 🟡     |
 | P4  | `mz build` / `mz run` produce a runnable program                | 🟡     |
-| P5  | Errors mapped back to `.mz`                                     | 📝     |
+| P5  | Errors mapped back to `.mz`                                     | 🟡     |
 | P6  | Rust interop: call crates, mix `.mz` and `.rs`                  | ❌     |
 | P7  | Capabilities enforced                                           | 🟡     |
 | P8  | State and I/O                                                   | ❌     |
@@ -215,7 +215,7 @@ release (mzizi#104, tagged `v0.7.0`) carried collections (C7, mzizi#99), records
 mzizi#101 and mzizi#102) and the first text methods (C6, mzizi#98), and made C7 and C8 ✅. The
 fourth release (mzizi#109, tagged `v0.8.0`) carried the rest of the text operations (C6,
 mzizi#106) and made C6 ✅, so every Tier 1 row is ✅ on `main` and M1 is met. Still to build:
-modules (P1) and the standard library (P2), which the public suites wait on, and the follow-ups
+the rest of modules (P1) and the standard library (P2), which the public suites wait on, and the follow-ups
 the RFC lists.
 See [Status](/status#released-to-main-on-8-october-2026) and [the M1 plan](/roadmap#m1-the-plan).
 
