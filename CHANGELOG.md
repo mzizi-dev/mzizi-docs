@@ -21,6 +21,15 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Changed — the pages describe registry 4.84.0 (2026-12-29)
+
+Refs mzizi-dev/mzizi-registry#913.
+
+- **[Dashboard Standard](/patterns/dashboard-standard):** a new section on the menu on a phone: the page that moves aside, one button and a swipe, a search button at the top, and a sidebar a quarter of the screen wide. The newest `@bundu/ui` is 2.10.0, built from registry 4.84.
+- **[One shell for every product](/patterns/product-shell):** pages that fold under their place, and the address of each brand's mark as a picture.
+- **[Contracts](/registry/contracts):** 105 component contracts, 57 of them for the Dashboard Standard. `icon-picker` and `copy-button` are new.
+- **Counts:** 734 items in the registry.
+
 ### Changed — the pages describe registry 4.83.0 (2026-12-29)
 
 Refs mzizi-dev/mzizi-registry#940.

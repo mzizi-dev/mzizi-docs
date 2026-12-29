@@ -11,14 +11,14 @@ same shell and the same components. Only the brand changes: its mineral colour a
 mark. In the owner's words, "the components should also be updated, same as the mzizi
 language — every component should have a contract."
 
-This page is the standard. The components are the 55 app components of
+This page is the standard. The components are the 57 app components of
 [`@bundu/ui`](https://www.npmjs.com/package/@bundu/ui) (`@bundu/ui/app/*`, pure Astro, no
 framework under them). Their contracts live in the registry, in
 [`mzizi-dev/mzizi-registry` `contracts/`](https://github.com/mzizi-dev/mzizi-registry/tree/main/contracts).
 
 <Note>
   The standard is on npm: `@bundu/ui` has carried it since 0.3.0 (5 October
-  2026), and the newest release, 2.9.0, is built from registry 4.83. Every
+  2026), and the newest release, 2.10.0, is built from registry 4.84. Every
   component has an Astro and a React (`.tsx`) build. In Rust, only the badge
   has one ([coverage](#contracts)).
 </Note>
@@ -81,6 +81,28 @@ actions with the brand mineral (Nyuchi gold) instead of the deep text variant sh
 | Account and money      | `PlanSummary`, `TierStatus`, `Money`, `ConfirmAction`                      | The plan an account is on, where it stands in the trust model, an amount formatted for a locale, and a destructive action that asks before it acts. Added in `@bundu/ui` 0.6.0.                                                                  |
 | Empty and other states | `EmptyState`, `StateMessage`, `Skeleton`, `Toast`                          | Empty, error, not configured, unavailable and loading, worded once; flash messages in a polite live region that waits to be dismissed.                                                                                                           |
 | Footer                 | `AppShell` `footerLinks`                                                   | Support, status, documentation, security, copyright.                                                                                                                                                                                             |
+
+## The menu on a phone
+
+By default the sidebar lies over the page, and a second button at its foot closes it. From registry
+4.84.0 and `@bundu/ui` 2.10.0, `drawer="slide"` on `AppShell` moves the page aside instead:
+
+- The menu takes 85% of the screen. The page's edge stays in view with the menu button on it, and that
+  one button opens and closes the menu. A swipe to the left, Escape and a press on the page close it too.
+- Give `Header` the same `drawer`, so that its button is named for both.
+- The `sidebar-actions` slot holds a small button at the top of the menu. A `SearchField` with `reveal`
+  is a round button there until it is used.
+- `sidebarWidth="quarter"` gives the sidebar a quarter of a desktop. It still folds to the icon rail.
+
+```astro
+<AppShell id="app" navLabel="Menu" drawer="slide" sidebarWidth="quarter">
+  <BrandMark slot="workspace" brand="mukoko" />
+  <SearchField slot="sidebar-actions" label="Search chats" name="q" reveal />
+  <SideNav slot="nav" groups={groups} current={Astro.url.pathname} />
+  <Header slot="header" appName="Mukoko" navLabel="Menu" drawer="slide" />
+  <h1>Chats</h1>
+</AppShell>
+```
 
 ## Density
 
@@ -176,7 +198,8 @@ collapse, disclosures, filters, paging, forms and toast dismissal all use HTML a
 (`<details>`, the Popover API, checkboxes and `:has()`, GET and POST forms). Four components
 carry one small script each, as enhancement only:
 
-- **AppShell**: saves the collapse choice to a cookie, and lets Escape hide tooltips.
+- **AppShell**: saves the collapse choice to a cookie, lets Escape hide tooltips, and with `drawer="slide"` lets a swipe to the left close the menu.
+- **CopyButton**: copies, and says so. It stays hidden until its script runs.
 - **CommandPalette**: the ⌘K shortcut, live filtering with an announced match count, Enter
   for the first match, and arrow keys. Without it, every result is a link and, with
   `action`, the search box submits to your server.

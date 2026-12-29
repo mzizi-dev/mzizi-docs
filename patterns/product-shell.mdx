@@ -153,6 +153,17 @@ full width, such as a map: the sidebar then slides over the page at every size.
 An item takes `locked` when the person can't open it: a few words that say why, such as "Admins only".
 The row shows the reason and a padlock, and it is not a link. The server still has to refuse the page.
 
+From registry 4.84.0 and `@bundu/ui` 2.10.0, `nested="fold"` puts a button beside a place that has pages
+of its own, to show and hide them. The place that holds the page being shown starts open. The layout
+takes `nested` and `linkAs` and passes them on.
+
+## A mark as a picture
+
+An email, a store page or a sign-in screen needs the address of a picture. From 29 December 2026 the API
+serves each brand's mark as a PNG file: `https://api.mzizi.dev/v1/brand/marks/mukoko-light.png`. The names
+are `nyuchi`, `mukoko`, `kweli`, `bundu` and `bundu-family`, each with `-light` (for a light background) or
+`-dark`.
+
 ## Whose mark it carries
 
 `brand` takes `nyuchi`, `mukoko`, `kweli`, `bundu` or `bundu-family`. A product with a mark of its own
