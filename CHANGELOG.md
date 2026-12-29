@@ -21,6 +21,12 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Added — `mz chaos run` and whole libraries in one word (2026-12-29)
+
+Refs mzizi-dev/mzizi-cli#1.
+
+- **[The CLI](/toolchain/cli):** the page describes `0.19.0`: a section on `mz chaos run`, and `mz add resilience`, `chaos` and `harness`.
+
 ### Changed — the pages describe registry 4.84.0 (2026-12-29)
 
 Refs mzizi-dev/mzizi-registry#913.
