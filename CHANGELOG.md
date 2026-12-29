@@ -21,6 +21,13 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Security — the checks run on pinned actions (2026-12-29)
+
+Refs mzizi-dev/mzizi-docs#46. Nothing on the published pages changes.
+
+- **CI:** every action the workflows use is pinned to the exact commit it was reviewed at.
+- **For contributors:** `pre-commit install` turns on the shared checks at commit time: no secret, and no new Semgrep finding, in what is about to be committed.
+
 ### Changed — the pages describe registry 4.84.0 (2026-12-29)
 
 Refs mzizi-dev/mzizi-registry#913.
