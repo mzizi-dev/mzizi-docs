@@ -93,7 +93,7 @@ Facts that inherited prose often gets wrong:
 - **Mzizi's brand mineral is hematite**, a heritage tone, not one of the Seven African
   Minerals. It is the default `--primary` of the registry's `mzizi-tokens-globals.css`;
   `/v1/brand`'s semantic `--primary` is still tanzanite.
-- **The Roots crates are on crates.io**: sixteen crates at 0.26.0 (read on 29 December 2026),
+- **The Roots crates are on crates.io**: sixteen crates at 0.27.0 (read on 29 December 2026),
   installed with `cargo add mzizi-roots`.
 - **`nyuchi-*` components are `mzizi-*`**, and the old names 308 to the new ones.
 

@@ -130,10 +130,28 @@ export function Page({ children, menu }) {
 }
 ```
 
+## Links that don't reload the page
+
+From registry 4.83.0 and `@bundu/ui` 2.9.0, the header, the sidebar and the phone menu take `linkAs`.
+Give it your framework's own link, such as Next.js's `Link`, and a tap changes the page with no full
+load. Without it they draw a plain `<a>`. A header section marked `external` stays a plain link.
+
+```tsx
+import Link from "next/link"
+import { MziziBottomNav } from "@/components/ui/mzizi-bottom-nav"
+
+export function Menu({ items }) {
+  return <MziziBottomNav items={items} linkAs={Link} />
+}
+```
+
 ## The sidebar
 
 It stands beside the page by default. Set `sidebar="over"` on the layout for a page that needs its
 full width, such as a map: the sidebar then slides over the page at every size.
+
+An item takes `locked` when the person can't open it: a few words that say why, such as "Admins only".
+The row shows the reason and a padlock, and it is not a link. The server still has to refuse the page.
 
 ## Whose mark it carries
 
