@@ -10,8 +10,8 @@ icon: "gauge"
   showed an advantage** for Mzizi ([results](/pilots)). The run that tests the charter's
   kill criterion has not happened. A `service` lowers to a local Rust + axum package, and a
   [`program`](/programs) in RFC-0013's first slice lowers to a Rust package that `mz run`
-  builds and runs; no component lowers, and nothing renders. Mzizi has no modules, standard
-  library or concurrency yet. By the tracker's marks, the bar these docs use, a program has
+  builds and runs; no component lowers, and nothing renders. Mzizi has no standard
+  library or concurrency yet, and modules work in part ([below](#released-to-main-on-28-december-2026)). By the tracker's marks, the bar these docs use, a program has
   expressions, bindings, functions, control flow, numbers, results, text, lists, maps, sets and
   records with methods, in a narrow form. See
   [what still has to be built](/tracker).
@@ -84,7 +84,7 @@ summarised on [What still has to be built](/tracker).
 | Workers, Containers or WebAssembly targets           | **Not started**                                                                                                                                                                  | `LANGUAGE-TRACKER.md` P11                                                      |
 | Rendering to a browser or a server                   | **Not started.** A compiler function turns a view into a markup string so `mz contract` can check it (U1, U7). No `mz` command prints it                                         | RFC-0017                                                                       |
 
-The compiler source is 35,331 lines across `compiler/src`. At `v0.24.0` the compiler and
+The compiler source is 38,160 lines across `compiler/src`. At `v0.24.0` the compiler and
 benchmark harness crates have 742 tests in 32 suites: 694 in the compiler crate and 48 in the
 harness crate. All 742 passed on Linux on 22 December 2026, with none ignored. That run left out
 the benchmark runner and probe crates, so it is not comparable with the 771 tests a run of the
@@ -100,6 +100,22 @@ or `cargo install mzizi-cli --locked`. The compiler library is on crates.io as
 `mzizi-lang-compiler`. Each release of the repository to `main` is tagged; the tag names the
 repository, and the crate carries its own version. See [the compiler](/compiler#getting-it).
 
+## Released to `main` on 28 December 2026
+
+`v0.35.0` ([mzizi#203](https://github.com/mzizi-dev/mzizi/pull/203),
+[#207](https://github.com/mzizi-dev/mzizi/pull/207),
+[#208](https://github.com/mzizi-dev/mzizi/pull/208)) carries the first slice of Tier 2. `mz` has the
+slice from CLI `0.18.0`.
+
+- **A program can span files.** Files next to each other `import` one another, and a file uses what
+  another marks `public`, by its module's name: `geometry.area(…)`. `mz check`, `mz build` and `mz run`
+  take the whole program. A private, missing or indirectly imported name is an error (`MZ1001` to
+  `MZ1009`). The tracker marks P1 🟡.
+- **An error from `rustc` names the `.mz` line it came from,** in a program with modules (P5 🟡). For a
+  program in one file it names the program and not the line.
+- **Not built:** modules for components, and `mz fix` and `mz contract` on a whole program. The test and
+  harness figures on this page stay as measured at `v0.24.0`.
+
 ## Released to `main` on 25 December 2026
 
 `v0.25.0` to `v0.28.0` change one line of the compiler, so the figures on this page stay as measured
@@ -108,7 +124,7 @@ at `v0.24.0`.
 - **The smallest `int` may carry leading zeros.** `-09223372036854775808` is now read as the smallest
   `int`. It was reported as `MZ0103` ([mzizi#201](https://github.com/mzizi-dev/mzizi/pull/201)).
 - **First decisions on modules and Rust crates.** The owner answered seven of the nineteen questions in
-  [RFC-0014](/rfcs). Nothing in it is built.
+  [RFC-0014](/rfcs).
 
 ## Released to `main` since 14 November 2026
 
@@ -178,8 +194,8 @@ merged as `effe7c7` and tagged `v0.9.0`) carries no new language construct. What
   `compiler/tests/program_collections.rs` and `program_text.rs`.
 - **Tier 2, as a draft.** [RFC-0014](/rfcs) (mzizi#111) designs modules and imports across files (P1), the
   standard library (P2), lowering and runnable builds (P3, P4), errors mapped back to `.mz` (P5), and Rust
-  crates through an exact pin (P6). Nothing in it is implemented: `mz check` does not accept `import`,
-  `module`, `public` or `extern` today.
+  crates through an exact pin (P6). It is a design: when it was released, `mz check` did not accept `import`,
+  `module`, `public` or `extern`. The first slice of modules came with `v0.35.0`.
 - **Tests.** 765 in the workspace, 29 suites, and 634 in the compiler crate, all passing, by the README. A full run at `f9bea2b` on Linux, 12 November 2026, found 771 tests across 38 result blocks, 636 in the compiler crate: 770 passed, none failed, one ignored (it needs `axum` and `tokio` in the cargo cache). `compiler/src` is
   33,540 lines. The language harness holds 197 entries: 79 distinct diagnostic codes (53 `MZ09xx`, 26 shared)
   and 49 pending codes. The 8 October page said 80 codes, with 27 shared; the definition does not give that,

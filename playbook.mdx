@@ -48,10 +48,11 @@ feedback are designed for that reader (charter §3):
 The honest state of the vision today is on [Status](/status) and in the language's own
 [`LANGUAGE-TRACKER.md`](https://github.com/mzizi-dev/mzizi/blob/main/LANGUAGE-TRACKER.md),
 which is the one list of what Mzizi has and lacks. If a row there is not ✅, Mzizi does not have
-it. As of `v0.24.0` it has the Tier 1 core in a narrow form (expressions, functions, control
+it. As of `v0.35.0` it has the Tier 1 core in a narrow form (expressions, functions, control
 flow, results, text, collections, records with methods), a `service` that lowers to a local Rust
 and axum package, and a `program` that `mz run` lowers to a dependency-free Rust package and
-runs. It has no modules, no standard library, no concurrency, and no component lowers.
+runs. Its files can import each other, in part. It has no standard library, no concurrency, and no component
+lowers.
 
 ## Mission
 
