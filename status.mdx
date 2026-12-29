@@ -33,7 +33,7 @@ compiler. The compiler implements the language; it is not the language.
 
 Checked against [`mzizi-dev/mzizi`](https://github.com/mzizi-dev/mzizi) at `52cc7c0`, tagged
 `v0.24.0` on 21 December 2026, by building it on Linux on 22 December. The newest release is
-[`v0.28.0`](#released-to-main-on-25-december-2026). The sections below keep
+[`v0.35.0`](#released-to-main-on-28-december-2026). The sections below keep
 the earlier releases, each with its own date and commit. Every row below can be checked
 in the repository; that is why it is a table and not a paragraph. The language's own list of what is missing, against Python, Go,
 C++, TypeScript and Rust, is
@@ -77,7 +77,8 @@ summarised on [What still has to be built](/tracker).
 | `mz refs`, `mz path`, `mz patch`, `mz diff`          | **Designed, not built**                                                                                                                                                          | RFC-0003 §5                                                                    |
 | Text methods in a program (C6)                       | **Exist, tested** in a program; C6 is ✅: length, search, `trim`, case, `replace`, `repeat`, slicing, `split`, `chars`, `find` and parsing                                       | `compiler/src/program/text.rs`, `compiler/src/text/ops.rs`, `examples/text.mz` |
 | `list`, `map`, `set`, records and methods (C7, C8)   | **Exist, tested** in a program; C7 and C8 are ✅                                                                                                                                 | `compiler/src/program/collections.rs`, `records.rs`                            |
-| Modules, a standard library                          | **Not built**                                                                                                                                                                    | `LANGUAGE-TRACKER.md` P1, P2                                                   |
+| Modules in a program (P1)                            | **Partly built** since `v0.35.0`: files import each other. None for components                                                                                                   | `LANGUAGE-TRACKER.md` P1                                                       |
+| A standard library                                   | **Not built**                                                                                                                                                                    | `LANGUAGE-TRACKER.md` P2                                                       |
 | Function values (K5)                                 | **Partly built** in a program: a function type on a parameter or a `let`, and a named `fn` as a value. No inline functions                                                       | `examples/fn_values.mz`, RFC-0018                                              |
 | Local state (`state x: int = 0`)                     | **Unresolved design question**                                                                                                                                                   | RFC-0001 §7, RFC-0002 §6, RFC-0003 §8                                          |
 | Lowering a component to Rust                         | **Not started.** A service and a program lower                                                                                                                                   | `LANGUAGE-TRACKER.md` P3                                                       |
