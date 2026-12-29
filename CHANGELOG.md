@@ -21,6 +21,12 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Fixed — two more pages say modules are partly built (2026-12-29)
+
+Refs mzizi-dev/mzizi#110.
+
+- **[Status](/status) and [RFC-0014](/rfcs):** they still said modules are not built, and that the newest release is `v0.28.0`. A program's files can import each other since `v0.35.0`.
+
 ### Changed — the pages describe registry 4.82.0, and modules in a program (2026-12-29)
 
 Refs mzizi-dev/mzizi-registry#935, mzizi-dev/mzizi#110.
