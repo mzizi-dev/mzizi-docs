@@ -30,6 +30,7 @@ Refs mzizi-dev/mzizi-registry#940.
 - **[Dashboard Standard](/patterns/dashboard-standard):** the newest `@bundu/ui` is 2.9.0, built from registry 4.83.
 - **[One shell for every product](/patterns/product-shell):** how to give the header, the sidebar and the phone menu your framework's own link, and how to show a place that a person can't open.
 - **[Doctrine](/foundations/doctrine):** the API serves the seven engineering constraints at `/v1/engineering-constraints`. The page said it had no such route.
+- **[Status](/status):** the language's newest release is `v0.36.0`.
 - **Tools:** the [MCP server](/toolchain/mcp) is 0.35.0, whose contrast check takes what the colour is for, and the [skills](/toolchain/skills) are 0.38.0.
 
 ### Fixed — two more pages say modules are partly built (2026-12-29)
