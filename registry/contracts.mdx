@@ -13,16 +13,16 @@ also be updated, same as the mzizi language — every component should have a co
 The contracts live in the registry, in
 [`mzizi-dev/mzizi-registry` `contracts/`](https://github.com/mzizi-dev/mzizi-registry/tree/main/contracts),
 added on 4 October 2026 ([mzizi-registry#406](https://github.com/mzizi-dev/mzizi-registry/pull/406),
-tracking issue [#404](https://github.com/mzizi-dev/mzizi-registry/issues/404)). At registry 4.82
+tracking issue [#404](https://github.com/mzizi-dev/mzizi-registry/issues/404)). At registry 4.83
 there are 103 component contracts in four families, and a fifth family for libraries:
 
-| Family      | Contracts | What it covers                                                                                                                                                                                       |
-| ----------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `app/`      | 55        | The [Dashboard Standard](/patterns/dashboard-standard): the server-rendered app components of `@bundu/ui` (`@bundu/ui/app/*.astro`)                                                                  |
-| `discover/` | 16        | The [Discover Standard](/patterns/discover-standard) and its [detail pattern](/patterns/discover-detail) (`@bundu/ui/discover/*.astro`)                                                              |
-| `site/`     | 9         | The marketing-site components: hero, sections, container, breadcrumb, head metadata, icons and the mineral strip                                                                                     |
-| `ui/`       | 23        | Registry primitives in every format, the [Kweli Address](/patterns/kweli-address) parts, the parts of a pay page, the trust meter and the verified badge                                             |
-| `lib/`      | 7         | Libraries with no markup (circuit breaker, retry, bulkhead, rate limiter, fallback chain, deadline, chaos engine), in a format of their own: named invariants, each held by a test in its Rust crate |
+| Family      | Contracts | What it covers                                                                                                                                                                                                                      |
+| ----------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `app/`      | 55        | The [Dashboard Standard](/patterns/dashboard-standard): the server-rendered app components of `@bundu/ui` (`@bundu/ui/app/*.astro`)                                                                                                 |
+| `discover/` | 16        | The [Discover Standard](/patterns/discover-standard) and its [detail pattern](/patterns/discover-detail) (`@bundu/ui/discover/*.astro`)                                                                                             |
+| `site/`     | 9         | The marketing-site components: hero, sections, container, breadcrumb, head metadata, icons and the mineral strip                                                                                                                    |
+| `ui/`       | 23        | Registry primitives in every format, the [Kweli Address](/patterns/kweli-address) parts, the parts of a pay page, the trust meter and the verified badge                                                                            |
+| `lib/`      | 9         | Libraries with no markup (circuit breaker, breaker set, retry, bulkhead, rate limiter, fallback chain, deadline, last good answer, chaos engine), in a format of their own: named invariants, each held by a test in its Rust crate |
 
 <Note>
   A contract is the specification. Read it before you build or change an app component, in
