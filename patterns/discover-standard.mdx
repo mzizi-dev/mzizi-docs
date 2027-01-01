@@ -19,9 +19,8 @@ Tracking: [mzizi-registry#413](https://github.com/mzizi-dev/mzizi-registry/issue
 <Note>
   The components are on npm, in `@bundu/ui` since 0.3.0 (5 October 2026). Every component has a pure `.astro` and a `.tsx` in the
   registry, both held to its contract, so the Next.js apps (news, events, weather) adopt it
-  through the registry's React build (`mz add discover-card --target tsx`, or
-  `npx shadcn add https://api.mzizi.dev/v1/ui/discover-card`), and Astro sites through
-  `@bundu/ui` or `mz add --target astro`. The page for one item is the
+  through the registry's React build, and Astro sites through the Astro one: `mz add discover-card`
+  picks the right one. `@bundu/ui` has the Astro build as a package. The page for one item is the
   [Discover detail pattern](/patterns/discover-detail).
 </Note>
 

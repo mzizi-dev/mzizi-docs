@@ -1,6 +1,6 @@
 ---
 title: "The component registry"
-description: "How the Mzizi component registry works: 734 items in files, a Rust path that leads, a React build installable with the shadcn CLI, all served over a public API with no database."
+description: "How the Mzizi component registry works: 741 items in files, a Rust path that leads, every build installed with mz add, all served over a public API with no database."
 sidebarTitle: "Overview"
 icon: "library"
 ---
@@ -30,34 +30,35 @@ served over the public API at [`api.mzizi.dev`](/platform/api-gateway) and the
 
 Every primitive with a Rust sibling has a contract test in the registry asserting that the
 `.tsx` and the `.rs` agree on variants, `data-slot` names and classes. Where both exist,
-present the Rust one first. 105 components also carry a versioned JSON contract
+present the Rust one first. 110 components also carry a versioned JSON contract
 each, in the registry's `contracts/`, among them the whole of the
 [Dashboard Standard](/patterns/dashboard-standard) and the
 [Discover Standard](/patterns/discover-standard): see [Component contracts](/registry/contracts).
 
-The React build installs with the shadcn CLI, one command per component:
+[`mz add`](/toolchain/cli#mz-add-the-registry-installer) puts a component into your project, in the
+build that fits it:
 
 ```bash
-npx shadcn@latest add https://api.mzizi.dev/v1/ui/button
+npx @nyuchi/mzizi-cli add button
 ```
 
-That fetches the component JSON, resolves its dependencies, and writes the source into your
-project as a file you own. See [consuming the registry](/registry/consuming).
+That fetches the component, brings the registry parts it needs, and writes the source into your
+project as files you own. In a Rust project it names the crate to add instead. See [consuming the registry](/registry/consuming).
 
 ## What it holds
 
-Read from `GET https://api.mzizi.dev/v1/ui` on 29 December 2026:
+Read from `GET https://api.mzizi.dev/v1/ui` on 1 January 2027:
 
 | Item type        | Count   | Installs to                            |
 | ---------------- | ------- | -------------------------------------- |
-| `registry:ui`    | 533     | `components/ui/`                       |
+| `registry:ui`    | 538     | `components/ui/`                       |
 | `registry:block` | 105     | composed page sections                 |
-| `registry:lib`   | 81      | `lib/`                                 |
+| `registry:lib`   | 83      | `lib/`                                 |
 | `registry:hook`  | 4       | `hooks/`                               |
 | `registry:item`  | 9       | `public/brand/` and other brand assets |
 | `registry:base`  | 1       | the base layer                         |
 | `registry:theme` | 1       | the theme                              |
-| **Total**        | **734** |                                        |
+| **Total**        | **741** |                                        |
 
 Counts move. `GET /v1/ui` is the live answer; prefer it to a number written down anywhere,
 including here.

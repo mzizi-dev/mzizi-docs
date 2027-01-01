@@ -8,6 +8,29 @@ icon: "download"
 This guide covers installing components from the Mzizi registry, customising them after
 installation, and keeping them updated.
 
+## Start with `mz add`
+
+`mz`, the [Mzizi CLI](/toolchain/cli), adds a component to any project. It works the way shadcn does:
+the source lands in your project, with every registry part it needs, and it is yours to edit.
+
+```bash
+npx @nyuchi/mzizi-cli add button --dry-run   # shows the files, writes nothing
+npx @nyuchi/mzizi-cli add button             # writes them
+```
+
+It picks the build from what your project is:
+
+| Your project has                          | What `mz add button` does                                                 |
+| ----------------------------------------- | ------------------------------------------------------------------------- |
+| `astro`                                   | writes pure `.astro` into `src/components/mzizi/`                         |
+| `react` or `next`, or a `components.json` | writes `.tsx` into `components/ui/`, and helpers into `lib/` and `hooks/` |
+| only a `Cargo.toml`                       | names the crate and prints the `cargo add` line to run                    |
+| anything else                             | asks for `--type` instead of guessing                                     |
+
+Use the package [`@bundu/ui`](https://www.npmjs.com/package/@bundu/ui) instead for what several
+products share and should change together: the stylesheets, the brand overlays, and the shared shell,
+header and Profile.
+
 ## Rust first, where it exists
 
 Mzizi's components are being rebuilt in Rust as [Mzizi Roots](/roots/overview), and where a
@@ -45,10 +68,10 @@ JavaScript unless its contract allows one enhancement script. The Dashboard Stan
 (`site-*`) all have one.
 
 ```bash
-npx @nyuchi/mzizi-cli add app-data-table --target astro
+npx @nyuchi/mzizi-cli add app-data-table
 ```
 
-The installer infers `--target astro` in an Astro project, even one with React islands. It
+In an Astro project, even one with React islands, it
 reads `https://api.mzizi.dev/v1/astro/<name>` and writes the component, every registry file it
 imports and any brand asset into `src/components/mzizi/`, then prints the npm dependencies to
 add. A component in the closure with no `.astro` is refused by name, never replaced by its
@@ -60,33 +83,30 @@ it drifts.
 
 ## The React build
 
-The React and TypeScript components are **the React build**. They keep working and install
-with the shadcn CLI, but they are deprioritised: not the lead, and not where new work goes.
+The React and TypeScript components are **the React build**. They keep working, but they are
+deprioritised: not the lead, and not where new work goes.
 
 ## Prerequisites
 
 Before installing components, your project needs:
 
-1. A `components.json` file — created by `npx shadcn@latest init`.
-2. The `cn()` utility in `lib/utils.ts`.
-3. Tailwind CSS with the Mzizi design tokens in your global stylesheet. See
-   [design tokens](/foundations/tokens).
+1. `react` or `next` in `package.json`, so that `mz add` knows which build to write.
+2. Tailwind CSS with the Mzizi design tokens in your global stylesheet. See
+   [design tokens](/foundations/tokens). In a new Next.js project,
+   `npx @nyuchi/mzizi-cli add mzizi-tokens-globals` writes `app/globals.css` with them.
 
 ## Installing
 
 ### A single component
 
 ```bash
-npx shadcn@latest add https://api.mzizi.dev/v1/ui/button
+npx @nyuchi/mzizi-cli add button
 ```
 
 ### Several at once
 
 ```bash
-npx shadcn@latest add \
-  https://api.mzizi.dev/v1/ui/card \
-  https://api.mzizi.dev/v1/ui/badge \
-  https://api.mzizi.dev/v1/ui/dialog
+npx @nyuchi/mzizi-cli add card badge dialog
 ```
 
 ### Hooks and libraries
@@ -95,21 +115,23 @@ Hooks and library utilities install the same way — the item type in the manife
 the file lands.
 
 ```bash
-npx shadcn@latest add https://api.mzizi.dev/v1/ui/use-toast
-npx shadcn@latest add https://api.mzizi.dev/v1/ui/utils
-npx shadcn@latest add https://api.mzizi.dev/v1/ui/circuit-breaker
+npx @nyuchi/mzizi-cli add use-toast utils circuit-breaker
 ```
 
 ## Dependency resolution
 
-Installing a component makes the CLI do two things automatically:
+1. **Registry dependencies** come with the component. Adding `dialog` brings `button`.
+2. **npm packages**, such as `radix-ui` or `class-variance-authority`, are named in an `npm install`
+   line at the end. `mz` leaves running it to you.
 
-1. **Install npm dependencies** — packages such as `radix-ui`, `class-variance-authority` or
-   `recharts`.
-2. **Install registry dependencies** — other registry items the component needs. Installing
-   `dialog` pulls in `button`.
+### With the shadcn CLI
 
-You do not resolve dependencies by hand.
+A project that already installs everything through the shadcn CLI can keep doing so, and that CLI
+also runs the `npm install`. Give it the full address: a bare name installs shadcn's own component.
+
+```bash
+npx shadcn@latest add https://api.mzizi.dev/v1/ui/button
+```
 
 ## What you get
 
@@ -156,13 +178,13 @@ interface ButtonProps
 
 ## Updating
 
-To take the latest registry version of a component, run the same add command again:
+To take the latest registry version of a component, add it again with `--overwrite`:
 
 ```bash
-npx shadcn@latest add https://api.mzizi.dev/v1/ui/button
+npx @nyuchi/mzizi-cli add button --overwrite
 ```
 
-This **overwrites** the local file. If you have customised it:
+Without `--overwrite`, `mz` leaves a file that exists alone. With it, the local file is replaced. If you have customised it:
 
 1. Commit your current state.
 2. Run the update.

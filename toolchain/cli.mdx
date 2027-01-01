@@ -132,7 +132,9 @@ or `react` or `next` in `package.json`, is `tsx`; `astro.config.*` or `astro` in
 dependencies is `astro` (even with React islands); `Package.swift` is `swift`; a Gradle build file
 is `kotlin`. If the project has none of these, `mz add` takes the only type the component has,
 and otherwise refuses and asks for `--type` rather than guess. A project with both a `Cargo.toml`
-and a `package.json` is ambiguous, so it refuses too.
+and a `package.json` asks too, unless it is an Astro project, which gets `.astro`. Almost every
+component is `mzizi`, `tsx` and `astro` only, so in a Swift or Android project `mz add button` asks,
+while the tokens (`mz add mzizi-tokens-swift`, `mz add mzizi-tokens-kotlin`) install.
 
 The Astro build (from `0.7.0`) installs a component's pure `.astro` from
 `api.mzizi.dev/v1/astro/<name>`, with every registry file it imports and any brand asset, into

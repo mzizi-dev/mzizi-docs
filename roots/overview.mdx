@@ -208,7 +208,7 @@ The Rust build is one of three under one contract,
 [`contracts/ui/markdown-renderer`](https://github.com/mzizi-dev/mzizi-registry/blob/main/contracts/ui/markdown-renderer.contract.json)
 (1.2.1): the React build and a pure Astro build are held to the same states, including a hostile
 one, and the TypeScript and Rust suites run the same 81 shared cases. The Astro build installs
-from the registry (`mz add markdown-renderer --target astro`) or from npm, as
+from the registry (`mz add markdown-renderer --type astro`) or from npm, as
 `@bundu/ui/MarkdownRenderer.astro` in `@bundu/ui` 0.6.0 and later. The Rust source is at [`/v1/rs/markdown-renderer`](https://api.mzizi.dev/v1/rs/markdown-renderer), which names `mzizi-roots` as its crate. `api.mzizi.dev` serves the safe React and Astro builds too.
 
 ## Reading the Rust source

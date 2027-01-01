@@ -9,7 +9,7 @@ The Mzizi MCP server gives agents the registry, the brand tokens, the architectu
 the doctrine, the agent skills and these docs over the
 [Model Context Protocol](https://modelcontextprotocol.io). It is the `mzizi-mcp` Cloudflare
 Worker, published as [`@nyuchi/mzizi-mcp`](https://www.npmjs.com/package/@nyuchi/mzizi-mcp).
-The latest published version is `0.36.0`, checked on npm on 1 January 2027. In the
+The latest published version is `0.37.0`, checked on npm on 1 January 2027. In the
 [MCP Registry](https://registry.modelcontextprotocol.io) it is
 `io.github.mzizi-dev/mzizi-mcp`, listing both the hosted endpoint and the npm package.
 
@@ -201,6 +201,8 @@ this order:
 `rust` is the registry's `GET /v1/rs/{name}` answer, with the install before the source:
 
 - `crate`: `{ name, registry, git }`, the crate the component ships in, such as `mzizi-brand`;
+- `install.mz`: `npx @nyuchi/mzizi-cli add <name> --type mzizi`, which names the crate and prints
+  the next line (from `0.37.0`);
 - `install.cargo`: `cargo add <crate>`, the crates.io release;
 - `install.pinned`: the same `cargo add` with `--git` and `--rev` at the server's registry
   pin, which builds exactly the source shown;
@@ -208,12 +210,13 @@ this order:
 - `contract`: the component's `contract … end` block, or `null` when its source declares none;
 - `files`: the `.rs` source, inline.
 
-`astro` is `build: "astro"`, `install` (`npx @nyuchi/mzizi-cli add <name> --target astro`),
+`astro` is `build: "astro"`, `install` (`npx @nyuchi/mzizi-cli add <name> --type astro`),
 `api` (`https://api.mzizi.dev/v1/astro/<name>`), `installsTo` (`src/components/mzizi/`), the
 `files` it installs, and their `dependencies` and `registryDependencies`. See
 [the CLI](/toolchain/cli) for the Astro target.
 
-`react.install` is `npx shadcn@latest add https://api.mzizi.dev/v1/ui/<name>`. If the registry
+`react.install` is `npx @nyuchi/mzizi-cli add <name> --type tsx`, and `react.shadcn` the same
+install through the shadcn CLI (from `0.37.0`; before that it was `react.install`). If the registry
 refuses the React build but Rust exists, `react` is `{ build, error }` and the Rust still leads.
 
 <Warning>
