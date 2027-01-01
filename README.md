@@ -76,7 +76,7 @@ Checked 2026-11-17. Most inherited prose gets at least one of these wrong.
 - **The install form is `https://api.mzizi.dev/v1/ui/<name>`.** `mzizi.dev/api/v1/*`
   redirects there.
 - **The palette is 21 colour families**: 7 minerals, 7 heritage, 7 experimental.
-- **The architecture is the DNA helix**: 8 nodes, 4 rungs, 6 strands. "Axis", "axes" and
+- **The architecture is the DNA helix**: 8 nodes, 5 rungs, 6 strands. "Axis", "axes" and
   "layer" are retired vocabulary.
 - **`nyuchi-*` components are `mzizi-*`**, with 308 redirects from the old names.
 - **Security contact:** `security@nyuchi.com`, for the console and everything else Mzizi.
