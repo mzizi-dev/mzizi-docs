@@ -17,8 +17,8 @@ starts only at Fundi, which ties into the console.
 
 ## Install
 
-Pick one route. They all give you the same `mz`. The latest published version is `0.19.0`,
-checked on npm and crates.io on 29 December 2026.
+Pick one route. They all give you the same `mz`. The latest published version is `0.19.1`,
+checked on npm and crates.io on 1 January 2027.
 
 ```bash
 npx @nyuchi/mzizi-cli add button     # npm, one shot (Node 18 or later)
@@ -43,6 +43,7 @@ What changed in the Rust CLI, and before it:
 
 | Version  | Change                                                                                                                                                                                                                                                     |
 | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `0.19.1` | `mz check` names a wrong number conversion and the smallest int as you wrote them, from compiler `0.37.0`. `mz plan` and `mz chat` plan with skills `0.39.0`                                                                                               |
 | `0.19.0` | `mz chaos run` breaks a dependency on purpose and says whether your service held. `mz add resilience`, `chaos` and `harness` add the whole library in one word. `mz plan` and `mz chat` plan with skills `0.38.0`                                          |
 | `0.18.0` | `mz check`, `mz build` and `mz run` take a program whose files import each other. `mz fix` and `mz contract` still work on single files. Building from source needs Rust 1.95                                                                              |
 | `0.17.0` | `mz plan` and `mz chat` plan with skills `0.33.0`: one header, phone menu, Profile and Settings for every product, and app buttons and fields as pills. `mz floor` checks the same numbers as before                                                       |

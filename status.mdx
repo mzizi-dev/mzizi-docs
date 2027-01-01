@@ -33,7 +33,8 @@ compiler. The compiler implements the language; it is not the language.
 
 Checked against [`mzizi-dev/mzizi`](https://github.com/mzizi-dev/mzizi) at `52cc7c0`, tagged
 `v0.24.0` on 21 December 2026, by building it on Linux on 22 December. The newest release is
-`v0.36.0`, of 29 December, which corrects two compiler messages; the last one to add to the
+`v0.37.0`, of 29 December, which only says in the README and the tracker that `mz` is released;
+`v0.36.0`, the same day, corrects two compiler messages, and the last one to add to the
 language is [`v0.35.0`](#released-to-main-on-28-december-2026). The sections below keep
 the earlier releases, each with its own date and commit. Every row below can be checked
 in the repository; that is why it is a table and not a paragraph. The language's own list of what is missing, against Python, Go,
@@ -86,7 +87,7 @@ summarised on [What still has to be built](/tracker).
 | Workers, Containers or WebAssembly targets           | **Not started**                                                                                                                                                                  | `LANGUAGE-TRACKER.md` P11                                                      |
 | Rendering to a browser or a server                   | **Not started.** A compiler function turns a view into a markup string so `mz contract` can check it (U1, U7). No `mz` command prints it                                         | RFC-0017                                                                       |
 
-The compiler source is 38,160 lines across `compiler/src`. At `v0.24.0` the compiler and
+The compiler source is 38,170 lines across `compiler/src`. At `v0.24.0` the compiler and
 benchmark harness crates have 742 tests in 32 suites: 694 in the compiler crate and 48 in the
 harness crate. All 742 passed on Linux on 22 December 2026, with none ignored. That run left out
 the benchmark runner and probe crates, so it is not comparable with the 771 tests a run of the
