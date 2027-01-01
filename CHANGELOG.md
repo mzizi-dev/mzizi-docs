@@ -21,6 +21,12 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Changed — a client can sign in to the MCP server without registering first (2027-01-01)
+
+Refs mzizi-dev/agent-tools#520.
+
+- **[Connect your client](/toolchain/connect):** says that a client can identify itself with its own client ID metadata document or register automatically, and that the sign-in page shows which site the document came from. The "Unknown client_id" entry says why a newer connection no longer meets it.
+
 ### Changed — `mz add` is the first way to add a component on every page (2027-01-01)
 
 Refs #181, mzizi-dev/agent-tools#523.

@@ -22,7 +22,7 @@ disagree, the vendor's page wins.
 | `https://mcp.mzizi.dev/mcp/signin`                  | The same server behind sign-in. It answers `401` until you sign in, then serves every operation                       |
 | `npx -y @nyuchi/mzizi-mcp` (stdio, on your machine) | Every operation except `fundi`, and the bundled data, offline except the `docs_*` operations. No credential           |
 
-**What needs sign-in.** The `fundi` operation, reports through `mzizi_feedback` (an issue, or a docs page with `target: "docs"`), and the docs file search, `docs_query_docs_filesystem_mzizi`. `fundi` and issue reports act as your Mzizi console user. You sign in with a Mukoko Account ([the MCP server](/toolchain/mcp#who-can-use-it) says how). Called without sign-in, `fundi`, docs reports and the docs file search answer `200` with instructions to sign in, and a `mzizi_feedback` issue (without `target: "docs"`) answers `401` with an OAuth challenge (`WWW-Authenticate`). A client that runs OAuth starts its sign-in flow from that `401`. A client that does not can connect to `/mcp/signin`, which answers `401` until you sign in. The server supports dynamic client registration, so a client that asks how to register should register automatically. It does not publish a client ID metadata document.
+**What needs sign-in.** The `fundi` operation, reports through `mzizi_feedback` (an issue, or a docs page with `target: "docs"`), and the docs file search, `docs_query_docs_filesystem_mzizi`. `fundi` and issue reports act as your Mzizi console user. You sign in with a Mukoko Account ([the MCP server](/toolchain/mcp#who-can-use-it) says how). Called without sign-in, `fundi`, docs reports and the docs file search answer `200` with instructions to sign in, and a `mzizi_feedback` issue (without `target: "docs"`) answers `401` with an OAuth challenge (`WWW-Authenticate`). A client that runs OAuth starts its sign-in flow from that `401`. A client that does not can connect to `/mcp/signin`, which answers `401` until you sign in. A client identifies itself in one of two ways, and neither needs a client ID from you: with the address of its own client ID metadata document, or by registering automatically (dynamic client registration). If a client asks, choose either. With a metadata document, the sign-in page shows the site it came from next to **Identified by**.
 
 **How the skills arrive.** One of three ways, depending on the client:
 
@@ -235,7 +235,8 @@ add a custom server. Skills arrive over MCP.
 If you connect with sign-in and it stops:
 
 - **"Unknown client_id" (`invalid_client`):** the server no longer has ChatGPT's registration. Remove
-  Mzizi from ChatGPT, then add it again. The server used to drop registrations after 90 days.
+  Mzizi from ChatGPT, then add it again. The server used to drop registrations after 90 days. Since 1 January 2027 a
+  client can use its own metadata document instead, and then there is no registration to lose.
 - **"Missing OAuth callback data":** ChatGPT's return page did not find the sign-in it started. Connect
   again in another browser, and stay in the window it opens. On 25 December 2026 this happened in
   Firefox on an iPhone, and the same phone then connected in Safari.
