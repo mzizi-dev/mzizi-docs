@@ -17,8 +17,8 @@ starts only at Fundi, which ties into the console.
 
 ## Install
 
-Pick one route. They all give you the same `mz`. The latest published version is `0.18.0`,
-checked on npm and crates.io on 29 December 2026.
+Pick one route. They all give you the same `mz`. The latest published version is `0.19.1`,
+checked on npm and crates.io on 1 January 2027.
 
 ```bash
 npx @nyuchi/mzizi-cli add button     # npm, one shot (Node 18 or later)
@@ -43,6 +43,8 @@ What changed in the Rust CLI, and before it:
 
 | Version  | Change                                                                                                                                                                                                                                                     |
 | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `0.19.1` | `mz check` names a wrong number conversion and the smallest int as you wrote them, from compiler `0.37.0`. `mz plan` and `mz chat` plan with skills `0.39.0`                                                                                               |
+| `0.19.0` | `mz chaos run` breaks a dependency on purpose and says whether your service held. `mz add resilience`, `chaos` and `harness` add the whole library in one word. `mz plan` and `mz chat` plan with skills `0.38.0`                                          |
 | `0.18.0` | `mz check`, `mz build` and `mz run` take a program whose files import each other. `mz fix` and `mz contract` still work on single files. Building from source needs Rust 1.95                                                                              |
 | `0.17.0` | `mz plan` and `mz chat` plan with skills `0.33.0`: one header, phone menu, Profile and Settings for every product, and app buttons and fields as pills. `mz floor` checks the same numbers as before                                                       |
 | `0.16.0` | `mz plan` and `mz chat` plan with skills `0.31.0`: a standard button drawn at 42px on touch, a 5px smallest corner, page margins of 17, 28, 35 and 42px, bigger headings on a website, and Mzizi's own icons. `mz floor` checks the same numbers as before |
@@ -56,14 +58,15 @@ What changed in the Rust CLI, and before it:
 
 ## Commands
 
-| Command                          | What it does                                                                                                                                                             |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `mz add <name...>`               | Installs components from the registry, with their dependencies. Rust first. No API key and no sign-in                                                                    |
-| `mz floor [path...]`             | Checks your source against [the spacing layers](/foundations/spacing-layers): exit code 1 on a violation. `--json` for a report. Was `mzizi check`                       |
-| `mz explore`                     | Reads a few files (`package.json`, `tsconfig.json`, the global stylesheet, the Tailwind config, `components.json`) and prints a project snapshot. Offline. No model call |
-| `mz plan <goal>`                 | **Read-only.** Plans the minimal edits to wire Mzizi in, and prints them as a dry run                                                                                    |
-| `mz chat <message>`              | One-shot chat scoped to Mzizi doctrine                                                                                                                                   |
-| `mz login` / `logout` / `whoami` | Save, clear or show a console token (kept in the OS keychain when there is one). Only the sign-in operations need one                                                    |
+| Command                          | What it does                                                                                                                                                                                 |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mz add <name...>`               | Installs components from the registry, with their dependencies. Rust first. No API key and no sign-in                                                                                        |
+| `mz floor [path...]`             | Checks your source against [the spacing layers](/foundations/spacing-layers): exit code 1 on a violation. `--json` for a report. Was `mzizi check`                                           |
+| `mz chaos run <plan.json>`       | Puts itself where one of your dependencies would be, breaks it from a seed, and says whether your service held. Refuses production. See [below](#mz-chaos-run-break-a-dependency-on-purpose) |
+| `mz explore`                     | Reads a few files (`package.json`, `tsconfig.json`, the global stylesheet, the Tailwind config, `components.json`) and prints a project snapshot. Offline. No model call                     |
+| `mz plan <goal>`                 | **Read-only.** Plans the minimal edits to wire Mzizi in, and prints them as a dry run                                                                                                        |
+| `mz chat <message>`              | One-shot chat scoped to Mzizi doctrine                                                                                                                                                       |
+| `mz login` / `logout` / `whoami` | Save, clear or show a console token (kept in the OS keychain when there is one). Only the sign-in operations need one                                                                        |
 
 <Note>
   **`mz floor [path...]`.** It fails with exit code 1 on padding, gaps, negative margins and line
@@ -135,6 +138,31 @@ The Astro build (from `0.7.0`) installs a component's pure `.astro` from
 `api.mzizi.dev/v1/astro/<name>`, with every registry file it imports and any brand asset, into
 `src/components/mzizi/`, and refuses by name a component that has no `.astro` rather than
 install its `.tsx`.
+
+**Whole libraries.** From `0.19.0` three words add a library without looking up its name:
+`mz add resilience` (timeout, retry, circuit breaker, bulkhead, rate limiter and fallback),
+`mz add chaos` (seeded faults, with a starting `chaos/plan.json`) and `mz add harness` (the
+wrapper that observes, times and guards a component). A Rust project gets the crate and an
+example; a TypeScript project gets the registry's TypeScript files. `harness` has no Astro build.
+
+## `mz chaos run`: break a dependency on purpose
+
+```bash
+mz add chaos                    # writes chaos/plan.json
+ENVIRONMENT=ci mz chaos run chaos/plan.json --target http://localhost:8787/
+ENVIRONMENT=ci mz chaos run chaos/plan.json --target "npm test"
+```
+
+It listens where one of your service's dependencies would be, and answers late, with a `5xx`,
+or not at all, as the plan says. The same seed breaks the same calls every time, so a failure in
+CI can be replayed on your machine. Point your service's dependency at the address in the plan
+(`127.0.0.1:4010`), or read it from `MZ_CHAOS_URL` when the target is a command.
+
+With a URL as the target, your service holds when every answer comes in time, every error is an
+[RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) problem document, and it serves again once the
+faults stop. With a command, the command's own result decides. It exits `0` when the service
+held, `1` when it did not, and `2` when the run did not happen or proved nothing. It refuses to
+run in production, and an environment nobody named counts as production, so set `ENVIRONMENT`.
 
 ## Model access
 

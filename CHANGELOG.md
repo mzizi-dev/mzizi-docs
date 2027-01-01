@@ -21,6 +21,14 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Added — `mz chaos run` and whole libraries in one word, and the newest versions (2027-01-01)
+
+Refs mzizi-dev/mzizi-cli#1.
+
+- **[The CLI](/toolchain/cli):** the page describes `0.19.0` and `0.19.1`: a section on `mz chaos run`, and `mz add resilience`, `chaos` and `harness`.
+- **Versions:** the MCP server `0.36.0`, the skills `0.39.0` and Mzizi Roots `0.29.0`.
+- **The language:** the pages follow `v0.37.0`. Tracker rows T10 (a published `mz`) and K1 (a component as a library) are partly built.
+
 ### Security — the checks run on pinned actions (2026-12-29)
 
 Refs mzizi-dev/mzizi-docs#46. Nothing on the published pages changes.
