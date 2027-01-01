@@ -1,6 +1,6 @@
 ---
 title: "Placing a component"
-description: "How to decide which node of the DNA helix a new component belongs to, and the rules each node carries."
+description: "How to decide which node of the DNA helix a new component belongs to, which family it is in, and the rules each node carries."
 sidebarTitle: "Placing a component"
 icon: "git-branch"
 ---
@@ -21,10 +21,11 @@ observed.
 **Is it a CSS value, colour, spacing or design token?** → **N1 tokens**
 
 Minerals, semantic colours, spacing, typography, radius, shadow, motion, breakpoints,
-z-index, icon sizes, touch targets, density. N1 is the only node allowed to _define_ a value.
+z-index, icon sizes, touch targets, density. N1 is the only node allowed to _define_ a value. Icons
+and the helpers that every component uses are here too.
 
-**Is it a generic UI element — button, input, card, dialog, segmented control, toolbar?** →
-**N2 primitives**
+**Is it a general UI element that any app could use, with no brand and no one job in it — button,
+input, card, dialog, segmented control, toolbar?** → **N2 primitives**
 
 - Must **not** import `useMziziHarness`.
 - Must carry a `data-slot` attribute.
@@ -34,11 +35,13 @@ z-index, icon sizes, touch targets, density. N1 is the only node allowed to _def
   nothing readable under 14px.
 - Pill-shaped categories (button, input, avatar, badge, toggle) use a `9999` radius.
 
-**Is it a branded component carrying the mineral palette?** → **N3 brand**
+**Is it made for one brand, or for one job — an order summary, a chat message, a ticket, a profile
+card?** → **N3 brand**
 
-- Name carries the brand prefix — `mzizi-` in the current registry. (Former `nyuchi-*`
-  names redirect to their `mzizi-*` names.)
-- Imports `useMziziHarness` and destructures `{ log, motion, LiveRegion }`.
+- A component that carries the brand has the prefix `mzizi-`. (Former `nyuchi-*` names redirect to
+  their `mzizi-*` names.) It imports `useMziziHarness` and destructures
+  `{ log, motion, LiveRegion }`.
+- A component for one job has a plain name, such as `order-summary`, and may do without the harness.
 - Carries an animation style that respects `prefers-reduced-motion`.
 - ARIA, `data-slot`, `focus-visible`, the floor's hit region (45px on touch, 24px on a desktop).
 
@@ -49,7 +52,9 @@ DID and chain gates; the post-quantum crypto gate; the offline gate.
 
 **Is it an error boundary, fallback or degradation pattern?** → **N5 resilience**
 
-**Is it a full-screen page layout or page composition?** → **N6 pages**
+**Is it a whole page?** → **N6 pages**
+
+- A part of a page is not a page: a table or a filter bar is on N2, a chat message on N3.
 
 - Must **not** render its own buttons, cards or badges — those are N2 and N3.
 - Must use semantic CSS variables only (`bg-card`, `text-foreground`, `bg-primary`).
@@ -57,11 +62,9 @@ DID and chain gates; the post-quantum crypto gate; the offline gate.
 
 **Is it navigation, routing or app lifecycle?** → **N7 shell**
 
-**Is it a person's own — their profile, their settings, their name or who can see them?** → **N13
-identity**
-
-N13 is a rung, and the one rung that holds components. An app never draws its own profile or settings
-page: it uses [these](/patterns/profile-and-settings).
+**Is it a person's own — their profile, their settings, their name or who can see them?** → **N3** for a
+part or a rule, **N6** for the whole page, in the `account` family. An app never draws its own profile
+or settings page: it uses [these](/patterns/profile-and-settings).
 
 **Is it monitoring, testing, observability or conformity validation?** → **N8 assurance**
 
@@ -69,9 +72,16 @@ Live examples: `mzizi-a11y-audit`, `mzizi-conformity-check`, `mzizi-api-probe`,
 `mzizi-alert-engine`, `mzizi-chaos`. The shape is a TypeScript module exporting typed
 functions plus a React hook for continuous monitoring.
 
-**None of the above?** It is probably one of the other rungs, not a node — and those are not components
+**None of the above?** It is probably one of the rungs, not a node — and those are not components
 you place in an application. Self-healing is N9, prose is N10, machine-facing metadata is N11,
 agent skills are N12. See [the helix](/architecture/overview).
+
+## Then choose its family
+
+The family says what someone would look for the component under. Choose by the job, not by the look: a
+card that sells something is `commerce`, not `layout`. Every component has exactly one, listed in
+`lib/component-families.json` in the registry, and a test fails when one is missing.
+[The helix](/architecture/overview#the-families) lists all 22.
 
 ## Where source lives
 

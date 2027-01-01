@@ -32,7 +32,7 @@ curl https://api.mzizi.dev/v1/ui              # the component index
 curl https://api.mzizi.dev/v1/ui/button       # one component, source inline (shadcn format)
 curl https://api.mzizi.dev/v1/rs/button       # its Rust source, where one exists
 curl https://api.mzizi.dev/v1/brand           # the brand system: 21 colour families
-curl https://api.mzizi.dev/v1/architecture    # the DNA helix: 8 nodes, 4 rungs, 6 strands
+curl https://api.mzizi.dev/v1/architecture    # the DNA helix: 8 nodes, 5 rungs, 6 strands
 curl "https://api.mzizi.dev/v1/search?q=card&node=3"   # search, filtered by node
 curl https://api.mzizi.dev/openapi            # the OpenAPI 3.1 document
 ```
@@ -133,14 +133,18 @@ when a bump lands any other way it closes its own. [The MCP server's pin](/toolc
 
 ### Search
 
-`/v1/search` searches the registry's files. It takes up to three parameters, which combine,
+`/v1/search` searches the registry's files. It takes up to four parameters, which combine,
 and at least one is required:
 
 | Parameter  | What it matches                                                   |
 | ---------- | ----------------------------------------------------------------- |
 | `q`        | A case-insensitive substring of a component's name or description |
 | `node`     | The component's node on the helix, as a number: `node=3`          |
+| `family`   | What the component is for: `family=commerce`                      |
 | `category` | One of the component's `categories`: `category=brand`             |
+
+`/v1/ui` takes `node` and `family` too. Nodes 9, 10, 11 and 13 hold no components since version 5;
+asking for one answers with the components it held, each with the node it is on now.
 
 `layer` is a **deprecated alias** of `node`, kept so older clients keep their results. A
 request that uses it gets the same results, plus a `Deprecation: true` header and a
@@ -150,8 +154,8 @@ request that uses it gets the same results, plus a `Deprecation: true` header an
 
 `/v1/rs/{name}` answers with a component's Rust source where one exists, and `404`
 where there is none. The document names the crate the component ships in, and the crate
-differs by node: `mzizi-ui` for the primitives, `mzizi-brand` for the brand components,
-`mzizi-shell` for the app chrome, and so on. For example, on 30 September 2026:
+differs by component: `mzizi-ui` for most primitives, `mzizi-brand` for most brand components,
+`mzizi-shell` for the app chrome, and so on. A component keeps its crate when it changes node. For example, on 30 September 2026:
 
 ```bash
 curl -s https://api.mzizi.dev/v1/rs/mzizi-alert-banner | jq .crate

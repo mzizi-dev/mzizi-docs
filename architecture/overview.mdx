@@ -1,6 +1,6 @@
 ---
 title: "The DNA double helix"
-description: "The frontend architecture the Mzizi registry serves — eight nodes on two backbones, six strands, and five cross-cutting rungs. No axes, no layers, no 3D."
+description: "The frontend architecture the Mzizi registry serves — eight nodes on two backbones, six strands, and five cross-cutting rungs, with a family for every component. No axes, no layers, no 3D."
 sidebarTitle: "The helix"
 icon: "dna"
 ---
@@ -25,7 +25,7 @@ Mzizi's frontend architecture is a **DNA double helix**: two entwined backbones 
 | **rung**   | A base pair bridging both backbones, bound to no single strand |
 
 The model is served, not written down. `GET https://api.mzizi.dev/v1/architecture` returns the
-live set, and the tables below are a snapshot of it taken on 24 December 2026 — orientation,
+live set, and the tables below are a snapshot of it at registry version 5, read on 1 January 2027 — orientation,
 not the contract.
 
 ```bash
@@ -38,25 +38,44 @@ Eight, all on the engineering backbone today. The word in code is
 the node's `sub_label`, and the last column is its `component_count`, what the registry held at the time
 of the snapshot; read the endpoint for the current number.
 
-| #   | Node                               | Covenant                                            | Strand         | Components |
-| --- | ---------------------------------- | --------------------------------------------------- | -------------- | ---------- |
-| N1  | Design tokens (`tokens`)           | Design decisions are data, not code.                | swappable      | 20         |
-| N2  | Primitives (`primitive`)           | A primitive does one thing well.                    | core-guarantee | 415        |
-| N3  | Brand components (`brand`)         | A brand component is a primitive with Ubuntu in it. | shipped        | 80         |
-| N4  | Safety rails (`safety`)            | Nothing harmful reaches the user.                   | core-guarantee | 25         |
-| N5  | Resilience patterns (`resilience`) | Failure in one part never breaks the whole.         | core-guarantee | 14         |
-| N6  | Pages (`pages`)                    | A page is a composition, not an implementation.     | shipped        | 94         |
-| N7  | Shell (`shell`)                    | The shell holds the product.                        | shipped        | 28         |
-| N8  | Assurance (`assurance`)            | What breaks is seen before users feel it.           | core-guarantee | 14         |
+| #   | Node                               | Covenant                                                                           | Strand         | Components |
+| --- | ---------------------------------- | ---------------------------------------------------------------------------------- | -------------- | ---------- |
+| N1  | Design tokens (`tokens`)           | Design decisions are data, not code.                                               | swappable      | 30         |
+| N2  | Primitives (`primitive`)           | A primitive does one thing well.                                                   | core-guarantee | 258        |
+| N3  | Brand components (`brand`)         | A brand component is a primitive with Ubuntu in it, made for one brand or one job. | shipped        | 282        |
+| N4  | Safety rails (`safety`)            | Nothing harmful reaches the user.                                                  | core-guarantee | 25         |
+| N5  | Resilience patterns (`resilience`) | Failure in one part never breaks the whole.                                        | core-guarantee | 24         |
+| N6  | Pages (`pages`)                    | A page is a composition, not an implementation.                                    | shipped        | 58         |
+| N7  | Shell (`shell`)                    | The shell holds the product.                                                       | shipped        | 46         |
+| N8  | Assurance (`assurance`)            | What breaks is seen before users feel it.                                          | core-guarantee | 19         |
 
 The node layout is visible on disk as well as over the API: registry components live under
 `components/registry/n1-tokens/`, `n2-primitives/`, `n3-brand/` and so on in
-[`mzizi-dev/mzizi-registry`](https://github.com/mzizi-dev/mzizi-registry).
+[`mzizi-dev/mzizi-registry`](https://github.com/mzizi-dev/mzizi-registry). Since version 5 these eight
+hold every component.
+
+## The families
+
+A node says what a component may do and import. Its **family** says what it is for, and that is how
+most people look for one. Every component has exactly one of each, and they are independent: the
+commerce family has parts in N3 and whole pages in N6.
+
+| Group           | Families                                                                                            |
+| --------------- | --------------------------------------------------------------------------------------------------- |
+| Building blocks | `actions`, `forms`, `layout`, `overlays`, `navigation`, `feedback`, `data`                          |
+| Product parts   | `account`, `chat`, `content`, `commerce`, `events`, `places`, `work`, `health`, `developer`, `site` |
+| The platform's  | `foundations`, `safety`, `server`, `resilience`, `assurance`                                        |
+
+```bash
+curl "https://api.mzizi.dev/v1/ui?family=commerce"
+```
 
 ## The rungs
 
 Five. A rung bridges both backbones and belongs to no strand, so `strand` is `null` on every
-one of them.
+one of them. A rung is a concern, not a place: since version 5 no component is filed under one. A part
+that serves a rung is on the node that fits what it does, so `mzizi-seo` is on N3 and the profile parts
+are on N3 and N6. `?node=13` still answers with the parts that N13 held, and so do 9, 10 and 11.
 
 | #   | Rung                            | Covenant                                                                                           |
 | --- | ------------------------------- | -------------------------------------------------------------------------------------------------- |
@@ -110,7 +129,8 @@ nothing more. Two consequences follow:
 3. **N1 is the only node allowed to define CSS values.** Every other node reads them through
    `var()`.
 4. **N6 pages never hardcode a button, card or SVG** — a page is pure composition of N2 and N3.
-5. N3 destructures `{ log, motion, LiveRegion }` from `useMziziHarness`; **N2 never touches
+5. An N3 component that carries the brand destructures `{ log, motion, LiveRegion }` from
+   `useMziziHarness`; **N2 never touches
    the harness**.
 
 ## The retired axis model

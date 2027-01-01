@@ -21,6 +21,15 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Changed — components are found by family, and eight nodes hold them all (2027-01-01)
+
+Refs mzizi-dev/mzizi-registry#974. Lands with registry version 5.
+
+- **[The helix](/architecture/overview):** says what a family is and lists the 22, gives each node's new count, and says that the rungs N9 to N13 hold no components now.
+- **[Placing a component](/architecture/nodes):** N2 is for general components, N3 for those made for one brand or one job, and N6 for whole pages only. A new step chooses the family.
+- **[API gateway](/platform/api-gateway):** `?family=commerce` on `/v1/search` and `/v1/ui`, and what an old node number such as `?node=13` answers.
+- **[Contracts](/registry/contracts), [Discover Standard](/patterns/discover-standard), [Discover detail](/patterns/discover-detail), [Kweli address](/patterns/kweli-address) and [Profile and settings](/patterns/profile-and-settings):** each component's new node.
+
 ### Changed — a client can sign in to the MCP server without registering first (2027-01-01)
 
 Refs mzizi-dev/agent-tools#520.
