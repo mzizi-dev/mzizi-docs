@@ -88,11 +88,9 @@ The link is never a bare `mukoko://` scheme, which does nothing for someone with
 
 ## Installing
 
-- **Astro:** `@bundu/ui` (above), or copy the source with
-  `npx @nyuchi/mzizi-cli add discover-detail-hero --target astro`, which installs the
-  component and everything it imports into `src/components/mzizi/`.
-- **React and Next.js:** `npx @nyuchi/mzizi-cli add discover-detail-hero --target tsx`, or
-  `npx shadcn@latest add https://api.mzizi.dev/v1/ui/discover-detail-hero`.
+`npx @nyuchi/mzizi-cli add discover-detail-hero` writes the component and everything it imports into
+your project: `.astro` into `src/components/mzizi/` in an Astro project, `.tsx` in a React or Next.js
+one. `@bundu/ui` (above) has the same Astro build as a package, for the sites that share it.
 
 Do not fork, restyle or wrap a part. If a service needs something the pattern lacks, change
 the contract and both builds in the registry, in the same change.

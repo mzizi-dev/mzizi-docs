@@ -21,6 +21,16 @@ entries move under it. Mintlify does not publish this file.
 
 ## [Unreleased]
 
+### Changed — `mz add` is the first way to add a component on every page (2027-01-01)
+
+Refs #181, mzizi-dev/agent-tools#523.
+
+- **[Consuming the registry](/registry/consuming):** opens with `mz add`, which picks the build from what your project is, and says when to use the `@bundu/ui` package instead. The shadcn CLI is a short section for projects that already use it.
+- **Every pattern, block and foundation page** that gave a `shadcn add` command gives `npx @nyuchi/mzizi-cli add` with the same components. Each name was tried with `mz` 0.19.1.
+- **[The CLI](/toolchain/cli):** says what happens in a project with both a `Cargo.toml` and a `package.json`, and in Swift and Android projects.
+- **Versions:** the MCP server `0.37.0` (`react.install` is now the `mz add` line, and `react.shadcn` the shadcn one) and the skills `0.40.0`.
+- **Counts:** 741 components and 110 component contracts, from registry 4.87.0.
+
 ### Added — `mz chaos run` and whole libraries in one word, and the newest versions (2027-01-01)
 
 Refs mzizi-dev/mzizi-cli#1.

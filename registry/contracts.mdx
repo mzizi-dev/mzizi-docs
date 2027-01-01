@@ -13,15 +13,15 @@ also be updated, same as the mzizi language — every component should have a co
 The contracts live in the registry, in
 [`mzizi-dev/mzizi-registry` `contracts/`](https://github.com/mzizi-dev/mzizi-registry/tree/main/contracts),
 added on 4 October 2026 ([mzizi-registry#406](https://github.com/mzizi-dev/mzizi-registry/pull/406),
-tracking issue [#404](https://github.com/mzizi-dev/mzizi-registry/issues/404)). At registry 4.84
-there are 105 component contracts in four families, and a fifth family for libraries:
+tracking issue [#404](https://github.com/mzizi-dev/mzizi-registry/issues/404)). At registry 4.87
+there are 110 component contracts in four families, and a fifth family for libraries:
 
 | Family      | Contracts | What it covers                                                                                                                                                                                                                      |
 | ----------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `app/`      | 57        | The [Dashboard Standard](/patterns/dashboard-standard): the server-rendered app components of `@bundu/ui` (`@bundu/ui/app/*.astro`)                                                                                                 |
+| `app/`      | 59        | The [Dashboard Standard](/patterns/dashboard-standard): the server-rendered app components of `@bundu/ui` (`@bundu/ui/app/*.astro`)                                                                                                 |
 | `discover/` | 16        | The [Discover Standard](/patterns/discover-standard) and its [detail pattern](/patterns/discover-detail) (`@bundu/ui/discover/*.astro`)                                                                                             |
 | `site/`     | 9         | The marketing-site components: hero, sections, container, breadcrumb, head metadata, icons and the mineral strip                                                                                                                    |
-| `ui/`       | 23        | Registry primitives in every format, the [Kweli Address](/patterns/kweli-address) parts, the parts of a pay page, the trust meter and the verified badge                                                                            |
+| `ui/`       | 26        | Registry primitives in every format, the [Kweli Address](/patterns/kweli-address) parts, the parts of a pay page, the trust meter and the verified badge                                                                            |
 | `lib/`      | 9         | Libraries with no markup (circuit breaker, breaker set, retry, bulkhead, rate limiter, fallback chain, deadline, last good answer, chaos engine), in a format of their own: named invariants, each held by a test in its Rust crate |
 
 <Note>
@@ -163,11 +163,12 @@ them:
 
 ## Coverage and gaps
 
-Every contract has an `.astro` and a `.tsx` in the registry
-([mzizi-registry#397](https://github.com/mzizi-dev/mzizi-registry/issues/397)). Every `.tsx` keeps
-the whole contract except the app badge, which shares its slot and variants. Twelve contracts have
-a `.rs`: the site icon, the app badge, and `alert`, `button`, `card`, `device-code`, `input`,
-`label`, `markdown-renderer`, `safe-area-frame`, `skeleton` and `status-badge` in `ui/`.
+Every contract has an `.astro` in the registry, and all but five have a `.tsx` held to it: the
+header, the phone menu and the three Profile parts do not yet
+([mzizi-registry#397](https://github.com/mzizi-dev/mzizi-registry/issues/397)). Each of those `.tsx`
+files keeps the whole contract except the app badge and the update prompt, which share part of it.
+22 contracts have a `.rs`: the update prompt, the app badge, money, the chat message, the site icon
+and 17 in `ui/`, from `button` and `card` to the map and payment parts.
 [#401](https://github.com/mzizi-dev/mzizi-registry/issues/401) tracks Rust ports of the rest. The coverage table in
 [`contracts/README.md`](https://github.com/mzizi-dev/mzizi-registry/blob/main/contracts/README.md#coverage)
 is kept true by the registry's test.
